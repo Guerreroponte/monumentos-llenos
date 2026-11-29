@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"miranda-de-ebro": {
+  "intro": "Miranda de Ebro permite enlazar patrimonio, un paseo junto al río y una pausa gastronómica antes de un evento. Aquende y Allende son las dos orillas que conecta el Puente de Carlos III. Organiza primero la visita al castillo, porque su acceso depende de CIMA, y deja el paseo exterior para el resto del día.",
+  "sections": [
+    [
+      "Qué ver entre el castillo y el río",
+      "Empieza en el [Castillo de Miranda de Ebro](/lugar/castillo-miranda-de-ebro), baja al casco histórico y cruza el [Puente de Carlos III](/lugar/puente-carlos-iii-miranda-de-ebro). En Allende te espera la [Iglesia del Espíritu Santo](/lugar/iglesia-espiritu-santo-miranda-de-ebro). El mapa de esta página sitúa las tres paradas."
+    ],
+    [
+      "Cómo organizar el paseo",
+      "Consulta los horarios de CIMA antes de ir al castillo y cuenta con el desnivel de la subida. La iglesia mantiene su actividad religiosa y Turismo municipal limita la apertura interior a las horas de culto. Puedes disfrutar de la portada, el ábside y el puente sin programar una visita interior."
+    ],
+    [
+      "Dónde encajar una comida",
+      "La sección de gastronomía reúne ideas para probar la delgadilla, los productos de huerta o los pinchos. Consulta el directorio municipal de restaurantes y comprueba la dirección y los horarios antes de reservar. El recorrido monumental y las consumiciones se organizan por separado."
+    ],
+    [
+      "Si vienes por un evento",
+      "Comprueba la ubicación exacta del recinto y la hora de acceso en la ficha del evento. Deja margen para desplazarte desde el centro y revisa el transporte de regreso. El plano municipal y la oficina de turismo ayudan a ampliar el paseo según el tiempo disponible."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · patrimonio",
+      "https://www.mirandadeebro.es/vivir-miranda/turismo/una-miranda-de-patrimonio/"
+    ],
+    [
+      "Castillo y acceso por CIMA",
+      "https://www.mirandadeebro.es/vivir-miranda/turismo/castillodemiranda/"
+    ],
+    [
+      "Plano oficial de la ciudad",
+      "https://www.mirandadeebro.es/wp-content/uploads/2025/06/Plano-Ciudad.-Miranda-de-Ebro.pdf"
+    ],
+    [
+      "Gastronomía municipal",
+      "https://www.mirandadeebro.es/vivir-miranda/turismo/una-miranda-gastronomica/"
+    ]
+  ]
+},
 "el-puerto-de-santa-maria": {
   "intro": "El Puerto de Santa María permite combinar patrimonio, vida comercial y gastronomía en el centro histórico. Esta propuesta enlaza tres edificios y deja espacio para una comida o una visita a una bodega. Si vienes por un evento, localiza primero su recinto: no toda la programación se celebra en el casco histórico.",
   "sections": [

@@ -1,0 +1,19 @@
+import Link from "next/link";
+
+export default function GastronomiaMiranda({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "miranda-de-ebro"} aria-labelledby={ciudad ? "gastronomia-titulo" : "miranda-gastronomia-titulo"} className="mt-14 scroll-mt-32 rounded-3xl border border-orange-200 bg-white p-6 sm:p-8">
+    <p className="text-sm font-bold uppercase tracking-widest text-orange-700">Miranda de Ebro · Gastronomía por libre</p>
+    <h2 id={ciudad ? "gastronomia-titulo" : "miranda-gastronomia-titulo"} className="mt-3 text-3xl font-bold text-slate-900">Qué comer en Miranda de Ebro: delgadilla, huerta y pinchos</h2>
+    <p className="mt-4 leading-7 text-slate-700">La cocina mirandesa reúne influencias castellanas, riojanas y vascas. Después del paseo entre Aquende y Allende, puedes elegir una comida tranquila o una parada de pinchos. Es una propuesta por libre: tú eliges los establecimientos y reservas cuando sea necesario.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      <div><h3 className="text-xl font-bold text-slate-900">Delgadilla y cocina local</h3><p className="mt-2 leading-7 text-slate-700">Turismo municipal destaca la delgadilla, la morcilla local. Pregunta dónde la sirven y cómo se prepara ese día. Consulta ingredientes y alérgenos antes de pedir; la oferta puede variar entre locales y temporadas.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Productos de huerta</h3><p className="mt-2 leading-7 text-slate-700">Los tomates y otros productos de la huerta forman parte de la identidad gastronómica que presenta el municipio. Busca propuestas de temporada en la carta y pregunta por el origen de los ingredientes. Una comida con verduras puede ser una buena pausa entre las visitas y el evento de la tarde.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Pinchos y pincho-pote</h3><p className="mt-2 leading-7 text-slate-700">La web municipal menciona el pincho-pote de los jueves. Confirma los locales participantes, los horarios y las condiciones de la semana antes de organizar el plan. También puedes elegir una parada de pinchos cualquier otro día según la oferta de cada establecimiento.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Chacolí mirandés</h3><p className="mt-2 leading-7 text-slate-700">El chacolí forma parte de la tradición vinícola recuperada de Miranda. Pregunta por su disponibilidad y procedencia si te interesa probarlo con la comida. Puedes hacer todo el recorrido gastronómico con bebidas sin alcohol; no incluye una visita a bodega ni una degustación concertada.</p></div>
+    </div>
+    <p className="mt-6 rounded-xl bg-orange-50 p-4 leading-7 text-slate-700">Para elegir dónde comer, consulta el <a href="https://www.mirandadeebro.es/vivir-miranda/turismo/donde-comer/" className={enlace} target="_blank" rel="noopener noreferrer">directorio municipal de restaurantes</a>. Revisa ubicación, carta y horarios; las consumiciones y reservas se pagan por separado cuando corresponda.</p>
+    <p className="mt-5 leading-7">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#miranda-de-ebro" className={enlace}>Ver Miranda en la guía de turismo gastronómico en España</Link> : <Link href="/que-hacer/miranda-de-ebro#guia-local" className={enlace}>Consultar la guía local y la ruta a pie de Miranda de Ebro</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes: Ayuntamiento de Miranda de Ebro, consultadas el 29/11/2026: <a href="https://www.mirandadeebro.es/vivir-miranda/turismo/una-miranda-gastronomica/" className={enlace} target="_blank" rel="noopener noreferrer">gastronomía mirandesa</a> y directorio municipal de restaurantes.</p>
+  </section>;
+}

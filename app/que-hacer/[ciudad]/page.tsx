@@ -1,3 +1,4 @@
+import GastronomiaMiranda from "../turismo-gastronomico-espana/GastronomiaMiranda";
 import GastronomiaPuerto from "../turismo-gastronomico-espana/GastronomiaPuerto";
 import GastronomiaLorca from "../turismo-gastronomico-espana/GastronomiaLorca";
 import { contarCategoriasCiudad } from "@/lib/categorias-ciudad";
@@ -326,7 +327,7 @@ export default async function CiudadPage({
           <a href="#guia-local" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             📖 Guía local
           </a>
-          {(experienciaGastronomica || ciudadSlug === "lorca" || ciudadSlug === "el-puerto-de-santa-maria") && <a href="#gastronomia" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          {(experienciaGastronomica || ciudadSlug === "miranda-de-ebro" || ciudadSlug === "lorca" || ciudadSlug === "el-puerto-de-santa-maria") && <a href="#gastronomia" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             🍴 Gastronomía
           </a>}
         </div>
@@ -688,6 +689,8 @@ export default async function CiudadPage({
             )}
           </div>
         </section>}
+
+        {ciudadSlug === "miranda-de-ebro" && <GastronomiaMiranda ciudad />}
 
         {ciudadSlug === "lorca" && <GastronomiaLorca ciudad />}
 
