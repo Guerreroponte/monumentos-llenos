@@ -948,14 +948,15 @@ ${url}`;
               {errorCiudadHero && (
                 <p id="error-ciudad-home" role="alert" className="mt-2 text-sm font-semibold text-red-700">{errorCiudadHero}</p>
               )}
-              <div className="mt-3 flex flex-wrap gap-2" aria-label="Ciudades populares">
-                {CIUDADES_SUGERIDAS.map((opcion) => (
-                  <Link key={opcion} href={getRutaCiudad(opcion)!} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-700 transition hover:border-orange-300 hover:bg-orange-100 active:bg-orange-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
-                    {opcion}
-                  </Link>
-                ))}
-              </div>
             </form>
+
+            <div className="mt-4 max-w-xl text-sm leading-6">
+              <p className="font-semibold text-slate-800">Descubre España, ciudad a ciudad.</p>
+              <p className="mt-1 text-slate-600">Encuentra planes en ciudades y pequeños municipios.</p>
+              <Link href="/que-hacer" className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-orange-700 underline-offset-4 hover:text-orange-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+                Explorar todos los destinos <span aria-hidden="true">→</span>
+              </Link>
+            </div>
 
             <AccesosRapidos ciudad={ciudadesDisponiblesHero.find((ciudad) => normalizarTexto(ciudad) === normalizarTexto(ciudadHero)) || ""} />
 
