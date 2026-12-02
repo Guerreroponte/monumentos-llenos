@@ -1,3 +1,4 @@
+import RutaSiguenza from "./RutaSiguenza";
 import RutaMiranda from "./RutaMiranda";
 import RutaPuerto from "./RutaPuerto";
 import RutaLorca from "./RutaLorca";
@@ -36,6 +37,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["siguenza", { ciudad: "Sigüenza", Componente: RutaSiguenza }],
   ["miranda-de-ebro", { ciudad: "Miranda de Ebro", Componente: RutaMiranda }],
   ["el-puerto-de-santa-maria", { ciudad: "El Puerto de Santa María", Componente: RutaPuerto }],
   ["lorca", { ciudad: "Lorca", Componente: RutaLorca }],

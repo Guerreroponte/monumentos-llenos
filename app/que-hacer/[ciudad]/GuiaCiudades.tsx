@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"siguenza": {
+  "intro": "Sigüenza permite combinar una visita monumental con un paseo por el casco histórico y una comida por libre. Elige primero los interiores que quieras visitar y adapta el recorrido a sus horarios. La subida por la calle Mayor tiene pendiente y pavimento de piedra: lleva calzado cómodo y consulta las alternativas de acceso si las necesitas.",
+  "sections": [
+    [
+      "De la catedral a las calles medievales",
+      "Empieza en la [Catedral de Santa María](/lugar/catedral-santa-maria-siguenza), pasa por la Plaza Mayor y sube hasta la [Iglesia de Santiago](/lugar/iglesia-santiago-siguenza). Termina junto a la [Casa del Doncel](/lugar/casa-del-doncel-siguenza). La ruta de esta página enlaza las tres fichas y permite localizar cada parada en el mapa."
+    ],
+    [
+      "Planifica los interiores por separado",
+      "La catedral tiene su propia visita cultural. La Casa del Doncel y Santiago pueden tener horarios y modalidades diferentes: confirma las condiciones con Turismo antes de empezar. El paseo exterior no exige comprar entradas. El sepulcro del Doncel está en la catedral, no en la casa."
+    ],
+    [
+      "Una pausa para comer",
+      "En el apartado de gastronomía puedes consultar las ideas gastronómicas y el enlace a la guía de sabores de España. Reserva tiempo para comer sin encadenar la sobremesa con una entrada de hora fija. Consulta cartas y alérgenos directamente con cada establecimiento."
+    ],
+    [
+      "Amplía el paseo según tu tiempo",
+      "El plano municipal ayuda a situar el castillo, las puertas históricas y la Alameda si quieres ampliar la visita. Son extensiones del recorrido propuesto. Si vienes por un evento, comprueba el recinto, el horario de acceso y el transporte de regreso antes de organizar el día."
+    ]
+  ],
+  "sources": [
+    [
+      "Plano turístico municipal",
+      "https://www.visitasiguenza.es/wp-content/uploads/2022/03/Mapa-turistico-Siguenza-.pdf"
+    ],
+    [
+      "Catedral de Sigüenza",
+      "https://catedralsiguenza.es/"
+    ],
+    [
+      "Casa del Doncel",
+      "https://www.turismocastillalamancha.es/es/cultura-y-patrimonio/monumentos/guadalajara/casa-del-doncel-(palacio-de-los-marqueses-de-bedmar)"
+    ],
+    [
+      "Iglesia de Santiago",
+      "https://www.turismocastillalamancha.es/es/cultura-y-patrimonio/iglesias/guadalajara/iglesia-de-santiago-de-siguenza"
+    ]
+  ]
+},
 "miranda-de-ebro": {
   "intro": "Miranda de Ebro permite enlazar patrimonio, un paseo junto al río y una pausa gastronómica antes de un evento. Aquende y Allende son las dos orillas que conecta el Puente de Carlos III. Organiza primero la visita al castillo, porque su acceso depende de CIMA, y deja el paseo exterior para el resto del día.",
   "sections": [

@@ -1,3 +1,4 @@
+import GastronomiaSiguenza from "./GastronomiaSiguenza";
 import GastronomiaMiranda from "./GastronomiaMiranda";
 import GastronomiaPuerto from "./GastronomiaPuerto";
 import GastronomiaLorca from "./GastronomiaLorca";
@@ -66,7 +67,7 @@ export default function GuiaGastronomica() {
         <nav aria-label="Índice de la guía" className="mt-10 rounded-3xl border border-orange-200 bg-white p-6">
           <h2 className="text-lg font-bold">En esta guía</h2>
           <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-            {[["biteseeing", "Qué es el Biteseeing"], ["comparar", "Elegir una experiencia"], ["experiencias", `${experiencias.length} experiencias en España`], ["lorca", "Lorca: gastronomía por libre"], ["el-puerto-de-santa-maria", "El Puerto: gastronomía por libre"], ["miranda-de-ebro", "Miranda: gastronomía por libre"], ["escapadas", "Cómo organizar tu escapada"], ["reservar", "Qué revisar antes de reservar"], ["preguntas", "Preguntas frecuentes"]].map(([id, texto]) => <a key={id} href={`#${id}`} className={enlace}>{texto} ↓</a>)}
+            {[["biteseeing", "Qué es el Biteseeing"], ["comparar", "Elegir una experiencia"], ["experiencias", `${experiencias.length} experiencias en España`], ["lorca", "Lorca: gastronomía por libre"], ["el-puerto-de-santa-maria", "El Puerto: gastronomía por libre"], ["miranda-de-ebro", "Miranda: gastronomía por libre"], ["siguenza", "Sigüenza: gastronomía por libre"], ["escapadas", "Cómo organizar tu escapada"], ["reservar", "Qué revisar antes de reservar"], ["preguntas", "Preguntas frecuentes"]].map(([id, texto]) => <a key={id} href={`#${id}`} className={enlace}>{texto} ↓</a>)}
           </div>
         </nav>
 
@@ -179,6 +180,7 @@ export default function GuiaGastronomica() {
         <GastronomiaLorca />
         <GastronomiaPuerto />
         <GastronomiaMiranda />
+        <GastronomiaSiguenza />
 
         <section id="escapadas" className="mt-14 scroll-mt-28 max-w-3xl">
           <h2 className={h2}>Cómo organizar una escapada gastronómica sin llenarla de reservas</h2>
