@@ -8,10 +8,10 @@ import { experiencias, enlaceAfiliado, FECHA_REVISION, FECHA_ACTUALIZACION, FUEN
 
 const base = "https://www.monumentosllenos.com";
 const titulo = "Turismo gastronómico en España: experiencias, rutas y sabores que descubrir";
-const descripcion = `Descubre el turismo gastronómico en España: ${experiencias.length} experiencias de tapas, mercados, paella, bodegas, vainilla y salinas, y tres propuestas por libre en Lorca, El Puerto de Santa María y Miranda de Ebro, con consejos prácticos y enlaces de reserva.`;
+const descripcion = `Descubre el turismo gastronómico en España: ${experiencias.length} experiencias de tapas, mercados, paella, bodegas, vainilla y salinas, y cuatro propuestas por libre en Lorca, El Puerto de Santa María, Miranda de Ebro y Sigüenza, con consejos prácticos y enlaces de reserva.`;
 const portada = `${base}/images/gastronomia/portada.jpg`;
 export const metadata: Metadata = {
-  title: { absolute: `Turismo gastronómico en España: ${experiencias.length + 3} propuestas | Lugares Llenos` },
+  title: { absolute: `Turismo gastronómico en España: ${experiencias.length + 4} propuestas | Lugares Llenos` },
   description: descripcion,
   alternates: { canonical: `${base}${RUTA_GUIA}` },
   authors: [{ name: "Equipo de Lugares Llenos" }],
@@ -49,8 +49,8 @@ export default function GuiaGastronomica() {
         <header className="mt-10 max-w-4xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-800">España · Viajar a través de los sabores</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{titulo}</h1>
-          <p className="mt-6 max-w-3xl text-xl leading-8 text-slate-600">Una barra, un mercado, una bodega o un ingrediente pueden ser el principio de un viaje. {experiencias.length} experiencias y tres propuestas por libre en Lorca, El Puerto de Santa María y Miranda de Ebro para conocer España con curiosidad y sentarse a la mesa con algo más que hambre.</p>
-          <p className="mt-6 text-sm text-slate-600">Por <span className="font-semibold">Equipo de Lugares Llenos</span> · Actualizado el <time dateTime={FECHA_ACTUALIZACION}>29 de noviembre de 2026</time> · Miranda de Ebro incorporado como propuesta gastronómica por libre</p>
+          <p className="mt-6 max-w-3xl text-xl leading-8 text-slate-600">Una barra, un mercado, una bodega o un ingrediente pueden ser el principio de un viaje. {experiencias.length} experiencias y cuatro propuestas por libre en Lorca, El Puerto de Santa María, Miranda de Ebro y Sigüenza para conocer España con curiosidad y sentarse a la mesa con algo más que hambre.</p>
+          <p className="mt-6 text-sm text-slate-600">Por <span className="font-semibold">Equipo de Lugares Llenos</span> · Actualizado el <time dateTime={FECHA_ACTUALIZACION}>3 de diciembre de 2026</time> · Sigüenza incorporada como propuesta gastronómica por libre</p>
         </header>
 
         <figure className="mt-8">
@@ -224,7 +224,7 @@ export default function GuiaGastronomica() {
           <Link href="/que-hacer" className={`mt-6 inline-block ${enlace}`}>Ver todas las guías de Qué hacer →</Link>
         </section>
         <footer className="mt-10 border-t border-orange-200 pt-6 text-sm leading-6 text-slate-600">
-          <p><strong>Fuentes y revisión editorial.</strong> Investigación Biteseeing de GetYourGuide, publicada el 4 de noviembre de 2026, y fichas de las nueve actividades originales, consultadas el 11 de noviembre de 2026. La experiencia de Córdoba se incorporó y contrastó con GetYourGuide, Ontdek Córdoba y Turismo de Córdoba el 20 de noviembre de 2026; Granada se añadió ese mismo día, contrastando GetYourGuide, Food Lover Tour y el Ayuntamiento de Granada. Málaga se incorporó el 21 de noviembre de 2026 con fuentes de Turespaña, Mercados de Málaga, Spain Food Sherpas y GetYourGuide. San Sebastián se añadió ese mismo día con fuentes de turismo oficiales, Devour Tours y GetYourGuide. Lorca se añadió como propuesta por libre el 26 de noviembre de 2026, con fuentes de Turismo de Lorca. El Puerto de Santa María se añadió el 27 de noviembre de 2026 con fuentes de Turismo municipal. Miranda de Ebro se añadió el 29 de noviembre de 2026 con fuentes del Ayuntamiento. Estas ampliaciones no suponen una nueva revisión de las nueve actividades originales. Los consejos para organizar el viaje son propuestas editoriales de Lugares Llenos. No se garantizan plazas, precios ni inclusiones fuera de la modalidad confirmada por el proveedor.</p>
+          <p><strong>Fuentes y revisión editorial.</strong> Investigación Biteseeing de GetYourGuide, publicada el 4 de noviembre de 2026, y fichas de las nueve actividades originales, consultadas el 11 de noviembre de 2026. La experiencia de Córdoba se incorporó y contrastó con GetYourGuide, Ontdek Córdoba y Turismo de Córdoba el 20 de noviembre de 2026; Granada se añadió ese mismo día, contrastando GetYourGuide, Food Lover Tour y el Ayuntamiento de Granada. Málaga se incorporó el 21 de noviembre de 2026 con fuentes de Turespaña, Mercados de Málaga, Spain Food Sherpas y GetYourGuide. San Sebastián se añadió ese mismo día con fuentes de turismo oficiales, Devour Tours y GetYourGuide. Lorca se añadió como propuesta por libre el 26 de noviembre de 2026, con fuentes de Turismo de Lorca. El Puerto de Santa María se añadió el 27 de noviembre de 2026 con fuentes de Turismo municipal. Miranda de Ebro se añadió el 29 de noviembre de 2026 con fuentes del Ayuntamiento. Sigüenza se incorporó el 3 de diciembre de 2026 con información de Turismo de Castilla-La Mancha consultada el 2 de diciembre. Estas ampliaciones no suponen una nueva revisión de las nueve actividades originales. Los consejos para organizar el viaje son propuestas editoriales de Lugares Llenos. No se garantizan plazas, precios ni inclusiones fuera de la modalidad confirmada por el proveedor.</p>
           <p className="mt-3">Fotografías procedentes del <a href="https://drive.google.com/drive/folders/1mDhCVwJZc0W1L_r_3OZ-c0ifF8MS-B5n" className={enlace} target="_blank" rel="noopener noreferrer">material de prensa Biteseeing</a>, facilitado para cubrir esta historia. Vainilla: Angelo Dal Bo. Se han adaptado tamaño y encuadre para la web.</p>
           <p className="mt-4 font-semibold">Equipo de Lugares Llenos</p>
         </footer>
