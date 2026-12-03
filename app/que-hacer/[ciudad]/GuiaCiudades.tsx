@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"tudela": {
+  "intro": "Tudela invita a combinar patrimonio y cocina de la huerta en una misma escapada. Este recorrido enlaza la catedral, un palacio renacentista y la iglesia de la Magdalena. Decide primero qué interiores quieres visitar y deja margen para comer: los horarios de los monumentos y las reservas de restaurante se gestionan por separado.",
+  "sections": [
+    [
+      "Tres paradas por el casco histórico",
+      "Empieza en la [Catedral de Santa María](/lugar/catedral-santa-maria-tudela), continúa hacia el [Palacio del Marqués de San Adrián](/lugar/palacio-marques-san-adrian-tudela) y termina ante la [Iglesia de Santa María Magdalena](/lugar/iglesia-santa-maria-magdalena-tudela). El mapa permite localizar las tres paradas y abrir el recorrido a pie en Google Maps."
+    ],
+    [
+      "Cómo organizar las visitas",
+      "La visita cultural a la catedral se realiza a través del Museo de Tudela y se interrumpe durante el culto. Comprueba el horario de temporada antes de ir. El palacio alberga la UNED: consulta sus espacios visitables. Para la Magdalena, pregunta por la apertura o las visitas guiadas. El paseo exterior no incluye entradas ni garantiza acceso a interiores."
+    ],
+    [
+      "Una pausa en la Plaza de los Fueros",
+      "Puedes completar el recorrido acercándote a la Plaza de los Fueros, con su quiosco y la Casa del Reloj. Es una extensión del paseo propuesto y un punto de referencia para orientarte. La oficina de turismo se encuentra en el número 5 de la plaza."
+    ],
+    [
+      "Qué comer después del paseo",
+      "Consulta el apartado de gastronomía para descubrir la menestra, la alcachofa y otros productos de la Ribera. Pregunta por las verduras de temporada y confirma ingredientes y precio con el establecimiento. Si añades una excursión a las Bardenas, planifica el desplazamiento aparte: no forma parte de esta ruta urbana."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Tudela · catedral",
+      "https://www.turismotudela.com/edificios-religiosos/catedral-de-santa-maria/"
+    ],
+    [
+      "Museo de Tudela · visitas y horarios",
+      "https://museodetudela.com/visitar-el-museo-de-tudela/"
+    ],
+    [
+      "Turismo de Tudela · palacio",
+      "https://www.turismotudela.com/espacio-urbanos/palacio-marques-de-san-adriain/"
+    ],
+    [
+      "Turismo de Tudela · Magdalena",
+      "https://www.turismotudela.com/edificios-religiosos/iglesia-de-santa-maria-magdalena/"
+    ],
+    [
+      "Visit Navarra · Tudela",
+      "https://www.visitnavarra.es/es/tudela"
+    ]
+  ]
+},
 "siguenza": {
   "intro": "Sigüenza permite combinar una visita monumental con un paseo por el casco histórico y una comida por libre. Elige primero los interiores que quieras visitar y adapta el recorrido a sus horarios. La subida por la calle Mayor tiene pendiente y pavimento de piedra: lleva calzado cómodo y consulta las alternativas de acceso si las necesitas.",
   "sections": [
