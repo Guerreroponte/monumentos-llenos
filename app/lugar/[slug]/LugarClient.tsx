@@ -61,7 +61,7 @@ function limpiarNombreArchivo(nombre: string) {
     .replace(/^-|-$/g, "");
 }
 
-export default function LugarPage({ initialData, regreso = "/" }: { regreso?: string; initialData: { lugar: Lugar; resenas: Resena[]; fotos?: string[] } }) {
+export default function LugarPage({ initialData, regreso = "/", tieneRuta = false, tieneGastronomia = false }: { tieneRuta?: boolean; tieneGastronomia?: boolean; regreso?: string; initialData: { lugar: Lugar; resenas: Resena[]; fotos?: string[] } }) {
 
   const lugar = initialData.lugar;
   const { resumen: resumenOriginal, creditos } = separarDescripcionLugar(lugar.descripcion);
@@ -300,6 +300,8 @@ ${url}`;
                 <Link href={`/que-hacer/${ciudadSlug}`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">
                   Qué hacer en {ciudad} →
                 </Link>
+                {tieneRuta && <Link href={`/que-hacer/${ciudadSlug}#ruta-a-pie`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">Ruta a pie por {ciudad} →</Link>}
+                {tieneGastronomia && <Link href={`/que-hacer/${ciudadSlug}#gastronomia`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">Gastronomía en {ciudad} →</Link>}
                 <Link href={`/?${new URLSearchParams({ ciudad })}#lugares`} className="rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
                   Más lugares en {ciudad} →
                 </Link>

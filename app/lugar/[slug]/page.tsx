@@ -1,3 +1,6 @@
+import { claveCiudad } from "@/lib/ciudad-identidad";
+import { rutasAPie } from "@/app/que-hacer/[ciudad]/rutas-a-pie";
+import { tieneGastronomiaCiudad } from "@/app/que-hacer/turismo-gastronomico-espana/destinos";
 import { regresoLugares } from "@/lib/lugares-navigation";
 import type { Metadata } from "next";
 import LugarClient from "./LugarClient";
@@ -14,5 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ volver?: string | string[] }> }) {
   const { slug } = await params;
-  return <LugarClient regreso={regresoLugares((await searchParams).volver)} key={slug} initialData={await getLugarDetail(slug)} />;
+  const initialData = await getLugarDetail(slug);
+  const ciudad = claveCiudad(initialData.lugar.ciudad);
+  return <LugarClient tieneRuta={rutasAPie.has(ciudad)} tieneGastronomia={tieneGastronomiaCiudad(ciudad)} regreso={regresoLugares((await searchParams).volver)} key={slug} initialData={initialData} />;
 }

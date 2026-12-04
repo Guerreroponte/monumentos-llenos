@@ -1,3 +1,5 @@
+import NavegacionGastronomica from "./NavegacionGastronomica";
+import { destinosGastronomicos } from "./destinos";
 import GastronomiaTarazona from "./GastronomiaTarazona";
 import GastronomiaTudela from "./GastronomiaTudela";
 import GastronomiaSiguenza from "./GastronomiaSiguenza";
@@ -42,7 +44,7 @@ const enlace = "font-semibold text-orange-800 underline decoration-orange-300 un
 
 export default function GuiaGastronomica() {
   return (
-    <main className="min-h-screen bg-[#fff7ed] text-slate-900">
+    <main className="min-h-screen bg-[#fff7ed] text-slate-900 [&_[id]]:scroll-mt-52">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados).replace(/</g, "\\u003c") }} />
       <article className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Migas de pan" className="flex flex-wrap gap-2 text-sm text-slate-600">
@@ -55,6 +57,8 @@ export default function GuiaGastronomica() {
           <p className="mt-6 text-sm text-slate-600">Por <span className="font-semibold">Equipo de Lugares Llenos</span> · Actualizado el <time dateTime={FECHA_ACTUALIZACION}>4 de diciembre de 2026</time> · Tarazona incorporada como propuesta gastronómica por libre</p>
         </header>
 
+        <NavegacionGastronomica destinos={destinosGastronomicos} />
+
         <figure className="mt-8">
           {/* Imagen editorial del material de prensa Biteseeing, servida localmente sin rastreo externo. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,7 +70,7 @@ export default function GuiaGastronomica() {
           <strong>Transparencia.</strong> Esta es una selección editorial inspirada en la propuesta Biteseeing de GetYourGuide. Los botones de reserva son enlaces de afiliación: Lugares Llenos puede recibir una comisión si reservas a través de ellos. Las reservas se gestionan en GetYourGuide. No hemos probado personalmente todas las actividades; contrastamos sus fichas y señalamos las condiciones relevantes.
         </aside>
 
-        <nav aria-label="Índice de la guía" className="mt-10 rounded-3xl border border-orange-200 bg-white p-6">
+        <nav id="indice-gastronomico" aria-label="Índice de la guía" className="mt-10 rounded-3xl border border-orange-200 bg-white p-6">
           <h2 className="text-lg font-bold">En esta guía</h2>
           <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
             {[["biteseeing", "Qué es el Biteseeing"], ["comparar", "Elegir una experiencia"], ["experiencias", `${experiencias.length} experiencias en España`], ["lorca", "Lorca: gastronomía por libre"], ["el-puerto-de-santa-maria", "El Puerto: gastronomía por libre"], ["miranda-de-ebro", "Miranda: gastronomía por libre"], ["siguenza", "Sigüenza: gastronomía por libre"], ["tudela", "Tudela: gastronomía por libre"], ["tarazona", "Tarazona: gastronomía por libre"], ["escapadas", "Cómo organizar tu escapada"], ["reservar", "Qué revisar antes de reservar"], ["preguntas", "Preguntas frecuentes"]].map(([id, texto]) => <a key={id} href={`#${id}`} className={enlace}>{texto} ↓</a>)}

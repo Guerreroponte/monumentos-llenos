@@ -1,3 +1,4 @@
+import { tieneGastronomiaCiudad } from "../turismo-gastronomico-espana/destinos";
 import GastronomiaTarazona from "../turismo-gastronomico-espana/GastronomiaTarazona";
 import GastronomiaTudela from "../turismo-gastronomico-espana/GastronomiaTudela";
 import GastronomiaSiguenza from "../turismo-gastronomico-espana/GastronomiaSiguenza";
@@ -330,7 +331,7 @@ export default async function CiudadPage({
           <a href="#guia-local" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             📖 Guía local
           </a>
-          {(experienciaGastronomica || ciudadSlug === "tarazona" || ciudadSlug === "tudela" || ciudadSlug === "siguenza" || ciudadSlug === "miranda-de-ebro" || ciudadSlug === "lorca" || ciudadSlug === "el-puerto-de-santa-maria") && <a href="#gastronomia" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          {tieneGastronomiaCiudad(ciudadSlug) && <a href="#gastronomia" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             🍴 Gastronomía
           </a>}
         </div>
@@ -726,7 +727,7 @@ export default async function CiudadPage({
             </Link>
           )}
 
-          {RutaAPie && <RutaAPie />}
+          {RutaAPie && <div id="ruta-a-pie" className="scroll-mt-28"><RutaAPie /></div>}
 
           {tieneGuiaCiudad(ciudadSlug) ? <GuiaCiudades ciudad={ciudadSlug} /> : ciudadSlug === "valencia" ? <GuiaValencia /> : ciudadSlug === "bilbao" || ciudadSlug === "malaga" ? <GuiaBilbaoMalaga ciudad={ciudadSlug} /> : ciudadSlug === "pamplona" || ciudadSlug === "zaragoza" ? <GuiaPamplonaZaragoza ciudad={ciudadSlug} /> : ciudadSlug === "sevilla" || ciudadSlug === "murcia" ? <GuiaSevillaMurcia ciudad={ciudadSlug} /> : ciudadSlug === "a-coruna" || ciudadSlug === "granada" ? <GuiaCorunaGranada ciudad={ciudadSlug} /> : ciudadSlug === "vigo" || ciudadSlug === "santander" ? <GuiaVigoSantander ciudad={ciudadSlug} /> : ciudadSlug === "pontevedra" ? <GuiaPontevedra /> : <>
           <p className="mt-5 text-base leading-8 text-slate-600">

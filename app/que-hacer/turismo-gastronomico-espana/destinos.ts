@@ -1,0 +1,21 @@
+import { claveCiudad } from "@/lib/ciudad-identidad";
+import { experiencias } from "./experiencias";
+
+export const destinosPorLibre = [
+  { id: "lorca", ciudad: "Lorca" },
+  { id: "el-puerto-de-santa-maria", ciudad: "El Puerto de Santa María" },
+  { id: "miranda-de-ebro", ciudad: "Miranda de Ebro" },
+  { id: "siguenza", ciudad: "Sigüenza" },
+  { id: "tudela", ciudad: "Tudela" },
+  { id: "tarazona", ciudad: "Tarazona" },
+];
+
+export const destinosGastronomicos = [
+  ...experiencias.map(({ id, ciudad }) => ({ id, ciudad })),
+  ...destinosPorLibre,
+].sort((a, b) => a.ciudad.localeCompare(b.ciudad, "es"));
+
+export function tieneGastronomiaCiudad(slug: string) {
+  return destinosPorLibre.some(destino => destino.id === slug) ||
+    experiencias.some(experiencia => experiencia.guia === slug && claveCiudad(experiencia.ciudad) === slug);
+}
