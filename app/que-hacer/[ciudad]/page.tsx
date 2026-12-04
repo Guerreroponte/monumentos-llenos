@@ -1,3 +1,4 @@
+import GastronomiaTarazona from "../turismo-gastronomico-espana/GastronomiaTarazona";
 import GastronomiaTudela from "../turismo-gastronomico-espana/GastronomiaTudela";
 import GastronomiaSiguenza from "../turismo-gastronomico-espana/GastronomiaSiguenza";
 import GastronomiaMiranda from "../turismo-gastronomico-espana/GastronomiaMiranda";
@@ -329,7 +330,7 @@ export default async function CiudadPage({
           <a href="#guia-local" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             📖 Guía local
           </a>
-          {(experienciaGastronomica || ciudadSlug === "tudela" || ciudadSlug === "siguenza" || ciudadSlug === "miranda-de-ebro" || ciudadSlug === "lorca" || ciudadSlug === "el-puerto-de-santa-maria") && <a href="#gastronomia" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          {(experienciaGastronomica || ciudadSlug === "tarazona" || ciudadSlug === "tudela" || ciudadSlug === "siguenza" || ciudadSlug === "miranda-de-ebro" || ciudadSlug === "lorca" || ciudadSlug === "el-puerto-de-santa-maria") && <a href="#gastronomia" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             🍴 Gastronomía
           </a>}
         </div>
@@ -692,6 +693,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "tarazona" && <GastronomiaTarazona ciudad />}
         {ciudadSlug === "tudela" && <GastronomiaTudela ciudad />}
         {ciudadSlug === "siguenza" && <GastronomiaSiguenza ciudad />}
         {ciudadSlug === "miranda-de-ebro" && <GastronomiaMiranda ciudad />}

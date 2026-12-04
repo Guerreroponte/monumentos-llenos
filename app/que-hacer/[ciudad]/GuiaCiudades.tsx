@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"tarazona": {
+  "intro": "Tarazona permite enlazar la catedral de Santa María de la Huerta con el patrimonio del barrio alto y una comida de sabores del Queiles y el Moncayo. Organiza primero los interiores que te interesan y deja margen para caminar: la subida hacia el Cinto forma parte del recorrido.",
+  "sections": [
+    [
+      "Tres paradas entre la Seo y el Cinto",
+      "Empieza en la [Catedral de Santa María de la Huerta](/lugar/catedral-santa-maria-huerta-tarazona), continúa hacia el [Palacio Episcopal](/lugar/palacio-episcopal-tarazona) y termina junto a la [Iglesia de Santa María Magdalena](/lugar/iglesia-santa-maria-magdalena-tarazona). El mapa sitúa las paradas y permite abrir el paseo en Google Maps."
+    ],
+    [
+      "Entradas, horarios y desnivel",
+      "La catedral ofrece distintas modalidades; subir al cimborrio no está incluido en todas. En el palacio, revisa qué áreas cubre tu entrada. Para la Magdalena, confirma el mínimo de participantes y si se incluye la torre. Lleva calzado cómodo y consulta con Turismo el itinerario más adecuado si necesitas evitar escalones."
+    ],
+    [
+      "Una pausa para probar la cocina local",
+      "Puedes completar el paseo con verduras de la huerta, un plato de migas o una propuesta de temporada. En el apartado gastronómico encontrarás ideas y el directorio municipal de restaurantes. Confirma horarios, carta y reserva directamente con el establecimiento."
+    ],
+    [
+      "Amplía la visita con tiempo",
+      "El directorio de Tarazona Monumental permite elegir otros edificios y rutas si dispones de más tiempo. No añadas todas las visitas a una sola mañana: reserva margen para los desplazamientos y para disfrutar de las calles del casco histórico. Las excursiones por el Moncayo se planifican aparte del paseo urbano."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Aragón · catedral",
+      "https://www.turismodearagon.com/ficha/catedral-de-santa-maria-de-la-huerta-tarazona/"
+    ],
+    [
+      "Tarazona Monumental · Palacio Episcopal",
+      "https://tarazonamonumental.es/patrimonio/monumentos/palacio-episcopal/"
+    ],
+    [
+      "Tarazona Monumental · Magdalena",
+      "https://tarazonamonumental.es/patrimonio/monumentos/iglesia-de-santa-maria-magdalena/"
+    ],
+    [
+      "Entradas oficiales y modalidades",
+      "https://tienda.tarazonamonumental.es/entradas"
+    ],
+    [
+      "Ayuntamiento · gastronomía",
+      "https://www.tarazona.es/tu-ciudad/conoce-tarazona/gastronomia"
+    ]
+  ]
+},
 "tudela": {
   "intro": "Tudela invita a combinar patrimonio y cocina de la huerta en una misma escapada. Este recorrido enlaza la catedral, un palacio renacentista y la iglesia de la Magdalena. Decide primero qué interiores quieres visitar y deja margen para comer: los horarios de los monumentos y las reservas de restaurante se gestionan por separado.",
   "sections": [
