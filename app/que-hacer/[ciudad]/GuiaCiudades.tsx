@@ -15,7 +15,7 @@ const guias = {
     ],
     [
       "Una pausa para probar Calatayud",
-      "Busca garbanzos con congrio o ternasco al estilo bilbilitano y pregunta por los platos disponibles ese día. La [gastronomía de Calatayud](/que-hacer/calatayud#gastronomia) incluye ideas para elegir y fuentes oficiales. Reserva con el restaurante y deja margen entre la mesa y las entradas culturales."
+      "Busca garbanzos con congrio o ternasco al estilo bilbilitano y pregunta por los platos disponibles ese día. El apartado de gastronomía de esta página incluye ideas para elegir y fuentes oficiales. Reserva con el restaurante y deja margen entre la mesa y las entradas culturales."
     ],
     [
       "Amplía la escapada sin prisas",
