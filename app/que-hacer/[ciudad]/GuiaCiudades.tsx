@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"calatayud": {
+  "intro": "Calatayud combina patrimonio mudéjar, pintura de Goya y una cocina con personalidad propia. Este paseo enlaza tres templos del centro histórico y permite completar la visita con una comida por libre. Revisa primero las aperturas si quieres conocer los interiores.",
+  "sections": [
+    [
+      "Tres paradas por el casco histórico",
+      "Empieza en [San Juan el Real](/lugar/iglesia-san-juan-real-calatayud), continúa hacia la [Colegiata de Santa María la Mayor](/lugar/colegiata-santa-maria-mayor-calatayud) y termina en la [Basílica del Santo Sepulcro](/lugar/basilica-santo-sepulcro-calatayud). La ruta a pie de esta página permite localizar cada parada y abrir el itinerario en Google Maps."
+    ],
+    [
+      "Cómo organizar las visitas",
+      "La apertura al culto y la visita cultural pueden tener condiciones distintas. Comprueba las entradas y los espacios incluidos, especialmente la torre y el museo de Santa María, el museo parroquial de San Juan y el claustro del Santo Sepulcro. No hemos fijado horarios generales porque las celebraciones pueden modificarlos."
+    ],
+    [
+      "Una pausa para probar Calatayud",
+      "Busca garbanzos con congrio o ternasco al estilo bilbilitano y pregunta por los platos disponibles ese día. La [gastronomía de Calatayud](/que-hacer/calatayud#gastronomia) incluye ideas para elegir y fuentes oficiales. Reserva con el restaurante y deja margen entre la mesa y las entradas culturales."
+    ],
+    [
+      "Amplía la escapada sin prisas",
+      "La Oficina de Turismo ofrece información sobre otros recorridos y visitas. Bílbilis, el Monasterio de Piedra o las bodegas del entorno requieren planificación y desplazamientos propios: no forman parte de este paseo urbano de tres paradas. Consulta accesos antes de añadirlos a tu jornada."
+    ]
+  ],
+  "sources": [
+    [
+      "Colegiata de Santa María · visitas",
+      "https://colegiatadesantamaria.es/visitas/"
+    ],
+    [
+      "Ayuntamiento · San Juan el Real",
+      "https://www.calatayud.es/turismo/ficha_visitar/iglesia-de-san-juan-el-real"
+    ],
+    [
+      "Basílica del Santo Sepulcro",
+      "https://www.basilicasantosepulcro.org/"
+    ],
+    [
+      "Turismo municipal · organiza tu visita",
+      "https://www.descubrecalatayud.es/organiza-tu-visita-calatayud/"
+    ],
+    [
+      "Ayuntamiento · gastronomía",
+      "https://www.calatayud.es/turismo/ver/turismo-gastronomico"
+    ]
+  ]
+},
 "tarazona": {
   "intro": "Tarazona permite enlazar la catedral de Santa María de la Huerta con el patrimonio del barrio alto y una comida de sabores del Queiles y el Moncayo. Organiza primero los interiores que te interesan y deja margen para caminar: la subida hacia el Cinto forma parte del recorrido.",
   "sections": [

@@ -1,0 +1,19 @@
+import Link from "next/link";
+
+export default function GastronomiaCalatayud({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "calatayud"} aria-labelledby={ciudad ? "gastronomia-titulo" : "calatayud-gastronomia-titulo"} className="mt-14 scroll-mt-32 rounded-3xl border border-orange-200 bg-white p-6 sm:p-8">
+    <p className="text-sm font-bold uppercase tracking-widest text-orange-700">Calatayud · Gastronomía por libre</p>
+    <h2 id={ciudad ? "gastronomia-titulo" : "calatayud-gastronomia-titulo"} className="mt-3 text-3xl font-bold text-slate-900">Qué comer en Calatayud: congrio, ternasco y sabores bilbilitanos</h2>
+    <p className="mt-4 leading-7 text-slate-700">Combina el paseo por San Juan el Real, Santa María y el Santo Sepulcro con una comida a tu ritmo. Reserva directamente con el establecimiento y deja margen entre los horarios de visita y la mesa.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      <div><h3 className="text-xl font-bold text-slate-900">Garbanzos con congrio</h3><p className="mt-2 leading-7 text-slate-700">El congrio seco es una de las especialidades más singulares de Calatayud. Su tradición se relaciona con los intercambios comerciales entre los fabricantes locales de cuerdas y los marinos gallegos. Búscalo en guisos de garbanzos o patatas y pregunta si necesita encargo previo.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Ternasco al estilo bilbilitano</h3><p className="mt-2 leading-7 text-slate-700">El asado de paletilla con patatas, ajo y hierbas es otra referencia de la cocina local. Confirma la ración y la disponibilidad antes de reservar; las cartas y los menús cambian según el establecimiento.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Huerta y bizcochos</h3><p className="mt-2 leading-7 text-slate-700">Las verduras de temporada permiten completar la comida con propuestas más ligeras. Para el final, busca los bizcochos de Calatayud, dulces esponjosos que acompañan bien un café. Consulta ingredientes y alérgenos en restaurante o pastelería.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Vinos de la D.O. Calatayud</h3><p className="mt-2 leading-7 text-slate-700">Pregunta por vinos de la denominación en el comercio especializado o al elegir la comida. Si te interesa visitar una bodega, reserva aparte y comprueba su ubicación y transporte: las bodegas del entorno no están incluidas en este paseo urbano.</p></div>
+    </div>
+    <p className="mt-6 rounded-xl bg-orange-50 p-4 leading-7 text-slate-700">Consulta la <a href="https://www.descubrecalatayud.es/organiza-tu-visita-calatayud/" className={enlace} target="_blank" rel="noopener noreferrer">información práctica de Turismo de Calatayud</a> para organizar la visita. Confirma carta, precio, horario y alérgenos con cada establecimiento. Las comidas y las visitas a bodegas se pagan por separado.</p>
+    <p className="mt-5 leading-7">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#calatayud" className={enlace}>Ver Calatayud en la guía de turismo gastronómico en España</Link> : <Link href="/que-hacer/calatayud#guia-local" className={enlace}>Consultar la guía local y la ruta a pie de Calatayud</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 04/12/2026: Ayuntamiento de Calatayud, <a href="https://www.calatayud.es/turismo/ver/turismo-gastronomico" className={enlace} target="_blank" rel="noopener noreferrer">turismo gastronómico</a>, y Turismo municipal, <a href="https://www.descubrecalatayud.es/project/ruta-del-vino-y-gastronomia/" className={enlace} target="_blank" rel="noopener noreferrer">ruta del vino y gastronomía</a>. Los consejos para organizar la visita son propuestas editoriales.</p>
+  </section>;
+}
