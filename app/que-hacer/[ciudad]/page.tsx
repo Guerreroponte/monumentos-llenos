@@ -1,3 +1,4 @@
+import GastronomiaEstella from "../turismo-gastronomico-espana/GastronomiaEstella";
 import GastronomiaCalatayud from "../turismo-gastronomico-espana/GastronomiaCalatayud";
 import { tieneGastronomiaCiudad } from "../turismo-gastronomico-espana/destinos";
 import GastronomiaTarazona from "../turismo-gastronomico-espana/GastronomiaTarazona";
@@ -695,6 +696,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "estella-lizarra" && <GastronomiaEstella ciudad />}
         {ciudadSlug === "calatayud" && <GastronomiaCalatayud ciudad />}
         {ciudadSlug === "tarazona" && <GastronomiaTarazona ciudad />}
         {ciudadSlug === "tudela" && <GastronomiaTudela ciudad />}

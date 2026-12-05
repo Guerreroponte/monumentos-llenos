@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"estella-lizarra": {
+  "intro": "Estella-Lizarra invita a caminar entre las dos orillas del Ega, fachadas románicas y calles del Camino de Santiago. Esta propuesta reúne tres paradas del casco histórico y una pausa para descubrir su cocina. Revisa las aperturas y cuenta con las pendientes antes de salir.",
+  "sections": [
+    [
+      "Un paseo por tres joyas del casco histórico",
+      "Empieza en el [Palacio de los Reyes de Navarra](/lugar/palacio-reyes-navarra-estella-lizarra), continúa por [San Pedro de la Rúa](/lugar/iglesia-san-pedro-rua-estella-lizarra) y termina en [San Miguel](/lugar/iglesia-san-miguel-estella-lizarra). El mapa de esta página sitúa las paradas y abre el itinerario a pie en Google Maps."
+    ],
+    [
+      "Museo, claustro y portadas",
+      "El Palacio alberga el Museo Gustavo de Maeztu, cuya entrada es gratuita según su web oficial. Comprueba los horarios antes de ir. Para San Pedro y San Miguel, confirma las condiciones de acceso a los interiores y distingue una visita guiada de la apertura ordinaria."
+    ],
+    [
+      "Escaleras y ritmo del recorrido",
+      "La escalinata de San Pedro y el entorno elevado de San Miguel requieren atención al planificar el paseo. Consulta con la Oficina de Turismo las alternativas de acceso si viajas con carrito o necesitas evitar escalones. El mapa no certifica que todo el recorrido sea accesible."
+    ],
+    [
+      "Dónde hacer una pausa",
+      "La gastronomía de esta página propone verduras, pochas, asados y dulces locales para completar la jornada. Pregunta por la temporada y reserva los platos que requieran preparación. Las bodegas de Tierra Estella y otras excursiones se organizan por separado del paseo urbano."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · San Pedro",
+      "https://estellalizarraturismo.com/patrimonio/san-pedro-de-la-rua/"
+    ],
+    [
+      "Turismo municipal · San Miguel",
+      "https://estellalizarraturismo.com/patrimonio/iglesia-de-san-miguel/"
+    ],
+    [
+      "Turismo municipal · Palacio",
+      "https://estellalizarraturismo.com/patrimonio/palacio-de-los-reyes-de-navarra/"
+    ],
+    [
+      "Museo Gustavo de Maeztu · información práctica",
+      "https://www.museogustavodemaeztu.com/informacion-general/"
+    ],
+    [
+      "Visit Navarra · Estella-Lizarra",
+      "https://www.visitnavarra.es/es/estella-lizarra"
+    ]
+  ]
+},
 "calatayud": {
   "intro": "Calatayud combina patrimonio mudéjar, pintura de Goya y una cocina con personalidad propia. Este paseo enlaza tres templos del centro histórico y permite completar la visita con una comida por libre. Revisa primero las aperturas si quieres conocer los interiores.",
   "sections": [
