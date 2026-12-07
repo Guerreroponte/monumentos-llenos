@@ -1,3 +1,4 @@
+import RutaAlmazan from "./RutaAlmazan";
 import RutaEstella from "./RutaEstella";
 import RutaCalatayud from "./RutaCalatayud";
 import RutaTarazona from "./RutaTarazona";
@@ -41,6 +42,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["almazan", { ciudad: "Almazán", Componente: RutaAlmazan }],
   ["estella-lizarra", { ciudad: "Estella-Lizarra", Componente: RutaEstella }],
   ["calatayud", { ciudad: "Calatayud", Componente: RutaCalatayud }],
   ["tarazona", { ciudad: "Tarazona", Componente: RutaTarazona }],

@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"almazan": {
+  "intro": "Almazán reúne patrimonio medieval y vida de plaza junto al Duero, en la provincia de Soria. Esta propuesta conecta tres lugares del casco histórico con una pausa para probar la cocina local. Ajusta el orden a las aperturas si quieres visitar los interiores.",
+  "sections": [
+    [
+      "Tres paradas para empezar",
+      "La [Puerta del Mercado](/lugar/puerta-del-mercado-almazan) introduce el pasado amurallado de la villa. Continúa hasta [San Miguel](/lugar/iglesia-san-miguel-almazan), en la Plaza Mayor, y termina en la [Ermita de Jesús](/lugar/ermita-jesus-almazan). La ruta de esta página sitúa las tres paradas y enlaza con las indicaciones a pie de Google Maps."
+    ],
+    [
+      "Planifica los interiores",
+      "Consulta con la Oficina de Turismo qué monumentos abren el día de tu visita. El programa de verano de San Miguel no garantiza apertura en invierno y el acceso a las torres de la Puerta del Mercado requiere comprobar su convocatoria. Puedes organizar el paseo exterior sin depender de esas visitas."
+    ],
+    [
+      "Calles, cuestas y tiempo para parar",
+      "El recorrido propuesto enlaza lugares, pero no certifica un itinerario accesible. Revisa las indicaciones de navegación, las pendientes y los posibles escalones según tus necesidades. Respeta las zonas cerradas o señalizadas y deja margen para las visitas y una parada en la plaza."
+    ],
+    [
+      "Una pausa con sabor local",
+      "El apartado de gastronomía de esta página reúne torreznos, somarro, platos de cuchara y dulces como yemas y paciencias. Consulta la carta y reserva los platos por encargo. El directorio municipal permite localizar restaurantes y contactar directamente con ellos."
+    ]
+  ],
+  "sources": [
+    [
+      "Puerta del Mercado de Almazán",
+      "https://almazan.es/turismo-almazan/murallas-de-almazan/"
+    ],
+    [
+      "Iglesia de San Miguel de Almazán",
+      "https://almazan.es/turismo-almazan/iglesia-de-san-miguel/"
+    ],
+    [
+      "Ermita de Jesús de Almazán",
+      "https://almazan.es/turismo-almazan/ermita-de-jesus/"
+    ],
+    [
+      "Oficina de Turismo",
+      "https://almazan.es/turismo/oficina-de-turismo-de-almazan/"
+    ],
+    [
+      "Gastronomía municipal",
+      "https://almazan.es/turismo/gastronomia-de-almazan/"
+    ]
+  ]
+},
 "estella-lizarra": {
   "intro": "Estella-Lizarra invita a caminar entre las dos orillas del Ega, fachadas románicas y calles del Camino de Santiago. Esta propuesta reúne tres paradas del casco histórico y una pausa para descubrir su cocina. Revisa las aperturas y cuenta con las pendientes antes de salir.",
   "sections": [
