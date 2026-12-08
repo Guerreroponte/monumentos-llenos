@@ -2344,37 +2344,45 @@ const guias = {
   ]
 },
   "caceres": {
-  "intro": "Cáceres permite enlazar plazas y patrimonio en un paseo por el casco histórico antes de tu evento. Empieza por la Plaza Mayor y organiza las visitas interiores según su disponibilidad: Bujaco y el museo tienen avisos de cierre que conviene comprobar antes de salir.",
+  "intro": "Cáceres en un día: empieza en la Plaza Mayor, atraviesa el recinto monumental y reserva la tarde para el arte contemporáneo. Esta propuesta une siete paradas con una pausa para descubrir la cocina extremeña. El paseo exterior se adapta al tiempo disponible; si quieres entrar en los monumentos, organiza primero sus horarios y reservas.",
   "sections": [
     [
-      "Plaza Mayor y el exterior de Bujaco",
-      "Empieza en la [Plaza Mayor](/lugar/plaza-mayor-caceres), observa los soportales y acércate a la [Torre de Bujaco](/lugar/torre-de-bujaco-caceres). Puedes disfrutar de su exterior; Google Maps indica cierre temporal del interior en la consulta del 17/10/2026. Confirma la reapertura antes de planear la subida."
+      "La mañana: de la Plaza Mayor a Santa María",
+      "Empieza en la [Plaza Mayor](/lugar/plaza-mayor-caceres) para observar el frente de la muralla y los soportales antes de cruzar el [Arco de la Estrella](/lugar/arco-de-la-estrella-caceres). La puerta enlaza la plaza con el recinto histórico y permite introducir el paseo sin depender de una visita interior. Continúa hacia la [Concatedral de Santa María](/lugar/concatedral-santa-maria-caceres); si decides entrar, comprueba el horario turístico y las modalidades de visita, respetando las celebraciones religiosas."
     ],
     [
-      "Santa María: una visita con entrada propia",
-      "Continúa hacia la [Concatedral de Santa María](/lugar/concatedral-santa-maria-caceres). Revisa el horario turístico y distingue la visita con audioguía de las modalidades especiales. Las celebraciones religiosas pueden afectar al acceso; comprueba también las condiciones si quieres subir al campanario."
+      "Palacios y plazas: elige una visita interior",
+      "El [Palacio de los Golfines de Abajo](/lugar/palacio-golfines-de-abajo-caceres) añade una visita guiada al recorrido. Reserva el pase que encaje con tu mañana y llega con margen: no lo plantees como un interior al que entrar libremente a cualquier hora. Sigue hacia la [plaza de San Jorge](/lugar/plaza-san-jorge-caceres) y detente para observar las fachadas y la perspectiva de sus escaleras. El acceso a los edificios de la plaza se consulta por separado del paseo exterior."
     ],
     [
-      "Las Veletas y el museo: comprobar las obras",
-      "El [Museo de Cáceres y su aljibe](/lugar/museo-de-caceres) añaden una parada patrimonial al recorrido. Hay avisos de cierre y obras: llama al 927 010 877 para confirmar las salas disponibles y el acceso al aljibe. Si no abre, puedes contemplar el entorno exterior de la plaza de las Veletas."
+      "La Judería Vieja, sin prisas",
+      "Continúa hacia la [Judería Vieja](/lugar/juderia-vieja-caceres) para cambiar las plazas abiertas por calles y rincones del barrio de San Antonio. Dedica tiempo a pasear y orientarte antes de seguir: la propuesta enlaza lugares, pero no obliga a completar todos los desvíos. Lleva calzado cómodo para el pavimento del casco histórico y revisa pendientes y posibles escalones según tus necesidades."
     ],
     [
-      "Del paseo al evento, con margen",
-      "Consulta la dirección exacta del recinto y la apertura de puertas antes de elegir tu última parada. Usa «Cómo llegar» en la ficha del evento y reserva tiempo para desplazarte. Si necesitas un itinerario sin escalones, confirma los accesos de los monumentos; no todas las visitas interiores ofrecen las mismas condiciones."
+      "Una pausa para comer y una tarde de museo",
+      "El apartado gastronómico de esta página reúne productos y platos locales, además de restaurantes con información directa para consultar sus cartas. Reserva tiempo para sentarte a la mesa antes de terminar en el [Museo Helga de Alvear](/lugar/museo-helga-de-alvear-caceres), que permite cambiar el patrimonio histórico por arte contemporáneo. La visita por libre es gratuita; comprueba el horario estacional y las condiciones de las visitas comentadas si prefieres acompañamiento."
+    ],
+    [
+      "Cómo adaptar el día",
+      "Puedes hacer el paseo exterior sin comprar entradas para todas las paradas. Si añades la [Torre de Bujaco](/lugar/torre-de-bujaco-caceres) o el [Museo de Cáceres y su aljibe](/lugar/museo-de-caceres), consulta antes qué espacios están abiertos y sus condiciones actuales. Para combinar la escapada con un evento, localiza el recinto y calcula el desplazamiento desde tu última visita. La comida y los interiores se organizan por separado; evita encadenarlos sin margen."
     ]
   ],
   "sources": [
     [
-      "patrimonio en Vive Cáceres",
-      "https://vivecaceres.com/plaza-mayor-caceres.php"
+      "ruta histórica de Turismo de Cáceres",
+      "https://turismo.caceres.es/sites/default/files/multimedia/54.%20F_ES.%20RUTA%20UN%20PASEO%20POR%20LA%20HISTORIA_WEB.pdf"
     ],
     [
       "visitas a la concatedral",
       "https://concatedralcaceres.com/horarios-y-precios-de-la-visita/"
     ],
     [
-      "aviso del Museo de Cáceres en Spain.info",
-      "https://www.spain.info/es/lugares-interes/museo-caceres/"
+      "visitas a los Golfines de Abajo",
+      "https://palaciogolfinesdeabajo.com/horarios-tarifas/"
+    ],
+    [
+      "Museo Helga de Alvear",
+      "https://www.museohelgadealvear.com/es/planea-tu-visita/"
     ]
   ]
 },
