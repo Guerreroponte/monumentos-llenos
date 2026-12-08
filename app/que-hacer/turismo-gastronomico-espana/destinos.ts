@@ -2,6 +2,7 @@ import { claveCiudad } from "@/lib/ciudad-identidad";
 import { experiencias } from "./experiencias";
 
 export const destinosPorLibre = [
+  { id: "daroca", ciudad: "Daroca" },
   { id: "almazan", ciudad: "Almazán" },
   { id: "estella-lizarra", ciudad: "Estella-Lizarra" },
   { id: "calatayud", ciudad: "Calatayud" },

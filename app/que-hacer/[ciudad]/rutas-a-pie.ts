@@ -1,3 +1,4 @@
+import RutaDaroca from "./RutaDaroca";
 import RutaAlmazan from "./RutaAlmazan";
 import RutaEstella from "./RutaEstella";
 import RutaCalatayud from "./RutaCalatayud";
@@ -42,6 +43,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["daroca", { ciudad: "Daroca", Componente: RutaDaroca }],
   ["almazan", { ciudad: "Almazán", Componente: RutaAlmazan }],
   ["estella-lizarra", { ciudad: "Estella-Lizarra", Componente: RutaEstella }],
   ["calatayud", { ciudad: "Calatayud", Componente: RutaCalatayud }],

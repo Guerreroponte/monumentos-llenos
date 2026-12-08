@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"daroca": {
+  "intro": "Daroca, en la provincia de Zaragoza, invita a caminar entre puertas monumentales, calles históricas y plazas. Esta propuesta une tres paradas cercanas y una pausa para descubrir la cocina del Jiloca. Puedes adaptarla a las aperturas del día sin recorrer todo el recinto amurallado.",
+  "sections": [
+    [
+      "Un paseo desde la entrada monumental",
+      "Empieza en la [Fuente de los Veinte Caños](/lugar/fuente-veinte-canos-daroca), contempla la [Puerta Baja](/lugar/puerta-baja-daroca) y continúa por la calle Mayor hasta la [basílica de los Corporales](/lugar/basilica-santa-maria-corporales-daroca). El mapa de esta página sitúa las paradas y abre las indicaciones a pie en Google Maps."
+    ],
+    [
+      "Interiores y visitas guiadas",
+      "Consulta con Turismo de Daroca las visitas disponibles y sus condiciones. La entrada a un templo durante el culto no equivale a una visita cultural al museo o las capillas. Organiza los interiores antes de reservar mesa y deja margen para posibles cambios."
+    ],
+    [
+      "Caminar a tu ritmo",
+      "El paseo propuesto se concentra en el casco urbano. Lleva calzado cómodo y revisa pendientes, pavimentos y posibles escalones según tus necesidades. La ruta no certifica accesibilidad; si quieres ampliarla hacia las murallas, consulta el trazado y su estado por separado."
+    ],
+    [
+      "Completar la visita con gastronomía",
+      "El apartado gastronómico de esta página propone huerta del Jiloca, ternasco, bacalao de feria y dulces locales. Consulta el directorio de Turismo para elegir dónde comer y confirma la carta y los platos por encargo con el establecimiento."
+    ]
+  ],
+  "sources": [
+    [
+      "Fuente de los Veinte Caños de Daroca",
+      "https://darocaturismo.es/que-ver/daroca-monumental/fuente-de-los-20-canos/"
+    ],
+    [
+      "Puerta Baja de Daroca",
+      "https://darocaturismo.es/que-ver/daroca-monumental/puerta-baja/"
+    ],
+    [
+      "Basílica de Santa María de los Sagrados Corporales de Daroca",
+      "https://darocaturismo.es/que-ver/daroca-monumental/basilica-parroquial-de-santa-maria-de-los-corporales/"
+    ],
+    [
+      "Visitas guiadas",
+      "https://darocaturismo.es/que-hacer/visitas-guiadas/"
+    ],
+    [
+      "Turismo · dónde comer",
+      "https://darocaturismo.es/organiza-tu-viaje/donde-comer/"
+    ]
+  ]
+},
 "almazan": {
   "intro": "Almazán reúne patrimonio medieval y vida de plaza junto al Duero, en la provincia de Soria. Esta propuesta conecta tres lugares del casco histórico con una pausa para probar la cocina local. Ajusta el orden a las aperturas si quieres visitar los interiores.",
   "sections": [

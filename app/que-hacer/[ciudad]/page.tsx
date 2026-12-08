@@ -1,3 +1,4 @@
+import GastronomiaDaroca from "../turismo-gastronomico-espana/GastronomiaDaroca";
 import GastronomiaAlmazan from "../turismo-gastronomico-espana/GastronomiaAlmazan";
 import GastronomiaEstella from "../turismo-gastronomico-espana/GastronomiaEstella";
 import GastronomiaCalatayud from "../turismo-gastronomico-espana/GastronomiaCalatayud";
@@ -697,6 +698,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "daroca" && <GastronomiaDaroca ciudad />}
         {ciudadSlug === "almazan" && <GastronomiaAlmazan ciudad />}
         {ciudadSlug === "estella-lizarra" && <GastronomiaEstella ciudad />}
         {ciudadSlug === "calatayud" && <GastronomiaCalatayud ciudad />}
