@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { diaMadrid, eventoVigente, etiquetaEnlace, faseComentariosEvento } from "@/lib/agenda-ui";
 import Link from "next/link";
 import { claveCiudad, nombreCiudad } from "@/lib/ciudad-identidad";
+import VideoEvento from "@/components/VideoEvento";
 import OpcionesTransporte from "@/components/OpcionesTransporte";
 import { enlaceComoLlegarEvento } from "@/lib/eventos-directions";
 import { supabase } from "@/lib/supabase";
@@ -648,7 +649,9 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
                     🎥 Vídeo del evento
                   </p>
                   <h2 className="mt-2 text-xl font-extrabold text-white">
-                    Corazón Inverso en Brisa Festival
+                    {evento.slug === "brisa-festival-malaga-2026"
+                      ? "Corazón Inverso en Brisa Festival"
+                      : evento.nombre || "Vídeo del evento"}
                   </h2>
                   {evento.creado_por?.trim() && (
                     <p className="mt-2 text-sm text-[#cbd5e1]">
@@ -657,15 +660,11 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
                   )}
                 </div>
 
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="max-h-[720px] w-full bg-black object-contain"
-                >
-                  <source src={evento.video_url.trim()} />
-                  Tu navegador no puede reproducir este vídeo.
-                </video>
+                <VideoEvento
+                  key={evento.video_url.trim()}
+                  url={evento.video_url.trim()}
+                  titulo={evento.nombre || "Vídeo del evento"}
+                />
               </section>
             )}
 
