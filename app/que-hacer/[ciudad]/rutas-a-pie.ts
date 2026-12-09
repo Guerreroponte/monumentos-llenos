@@ -1,3 +1,4 @@
+import RutaManresa from "./RutaManresa";
 import RutaCaceres from "./RutaCaceres";
 import RutaDaroca from "./RutaDaroca";
 import RutaAlmazan from "./RutaAlmazan";
@@ -44,6 +45,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["manresa", { ciudad: "Manresa", Componente: RutaManresa }],
   ["caceres", { ciudad: "Cáceres", Componente: RutaCaceres }],
   ["daroca", { ciudad: "Daroca", Componente: RutaDaroca }],
   ["almazan", { ciudad: "Almazán", Componente: RutaAlmazan }],

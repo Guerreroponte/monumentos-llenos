@@ -2,6 +2,61 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"manresa": {
+  "intro": "Manresa en un día: empieza junto al Cardener, conoce la Cova y el Museu del Barroc y continúa hacia la Seu y el centro histórico. Termina en el Passeig Pere III, ante el Casino modernista, con una pausa para descubrir la cocina del Bages. Puedes elegir los interiores que más te interesen y adaptar el orden a sus aperturas.",
+  "sections": [
+    [
+      "El paisaje de llegada: Pont Vell y la Cova",
+      "Comienza en el [Pont Vell](/lugar/pont-vell-manresa), junto al Cardener, para observar la relación entre el puente, la silueta de la Seu y el santuario. Continúa hacia la [Cova de Sant Ignasi](/lugar/cova-sant-ignasi-manresa), vinculada a la estancia de Ignacio de Loyola en la ciudad. Organiza el interior según su horario estacional y respeta las celebraciones religiosas."
+    ],
+    [
+      "Un museo de arte y una basílica gótica",
+      "El [Museu del Barroc de Catalunya](/lugar/museu-del-barroc-catalunya-manresa), en el antiguo colegio de Sant Ignasi, permite elegir una visita interior dedicada a las artes de este periodo. Reserva margen antes de continuar hacia la [basílica de la Seu](/lugar/basilica-seu-manresa). Comprueba qué incluye la modalidad de entrada de cada espacio. Si dispones de pocas horas, prioriza uno de los interiores y contempla el otro desde fuera."
+    ],
+    [
+      "La Plaça Major y las calles medievales",
+      "Después de la Seu, continúa por el casco antiguo hasta la [Plaça Major](/lugar/placa-major-manresa), junto al Ayuntamiento y la Oficina de Turismo. El Carrer del Balç ayuda a explicar la ciudad medieval, pero su centro de interpretación figura cerrado por obras de adecuación y accesibilidad hasta nuevo aviso. No cuentes con atravesarlo: utiliza las calles públicas y consulta la reapertura oficial."
+    ],
+    [
+      "Del casco antiguo al Casino modernista",
+      "Reserva una pausa para probar la cocina del Bages y continúa hacia el Passeig Pere III. El paseo cambia el patrimonio medieval y religioso por la ciudad comercial y modernista. Detente ante [el Casino](/lugar/casino-manresa); consulta las exposiciones y los espacios interiores según su programación. Puedes terminar aquí o prolongar el paseo por el Passeig."
+    ],
+    [
+      "Organiza las visitas según tus necesidades",
+      "La ruta enlaza la zona del río con lugares situados en cotas más altas: no es un recorrido completamente llano. Lleva calzado cómodo y revisa pendientes y posibles escalones. Turismo dispone de información de accesibilidad; confirma el acceso concreto y la disponibilidad de los servicios que necesites. Si asistes a un evento, localiza su recinto y calcula el trayecto desde la última parada."
+    ]
+  ],
+  "sources": [
+    [
+      "Pont Vell",
+      "https://www.manresaturisme.cat/activitats/pont-vell-cat"
+    ],
+    [
+      "La Cova de Sant Ignasi",
+      "https://www.manresaturisme.cat/activitats/la-cova-de-sant-ignasi"
+    ],
+    [
+      "Museu del Barroc de Catalunya",
+      "https://www.manresaturisme.cat/activitats/museu-del-barroc-de-catalunya"
+    ],
+    [
+      "La Seu: visitas y servicios",
+      "https://seudemanresa.cat/horaris-i-serveis/"
+    ],
+    [
+      "Carrer del Balç: estado de apertura",
+      "https://www.manresaturisme.cat/activitats/carrer-del-balc"
+    ],
+    [
+      "Casino",
+      "https://www.manresaturisme.cat/activitats/casino-manresa"
+    ],
+    [
+      "Turismo accesible",
+      "https://www.manresaturisme.cat/pagines/turisme-accessible"
+    ]
+  ]
+},
 "daroca": {
   "intro": "Daroca, en la provincia de Zaragoza, invita a caminar entre puertas monumentales, calles históricas y plazas. Esta propuesta une tres paradas cercanas y una pausa para descubrir la cocina del Jiloca. Puedes adaptarla a las aperturas del día sin recorrer todo el recinto amurallado.",
   "sections": [
