@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"carmona": {
+  "intro": "Carmona en un día: dos puertas monumentales, plazas y casas palacio permiten descubrir el casco histórico a pie. Elige los interiores según sus aperturas y deja una pausa para probar la cocina de la campiña sevillana.",
+  "sections": [
+    [
+      "Del alcázar al centro histórico",
+      "Empieza en el [Alcázar de la Puerta de Sevilla](/lugar/alcazar-puerta-sevilla-carmona), donde está la Oficina de Turismo. Continúa por el casco histórico hasta la [plaza de San Fernando](/lugar/plaza-san-fernando-carmona) para observar las fachadas y tomar el pulso a la ciudad."
+    ],
+    [
+      "Museo y Santa María",
+      "El [Museo de la Ciudad](/lugar/museo-ciudad-carmona), en la Casa Palacio del Marqués de las Torres, ayuda a entender las etapas de Carmona. A pocos pasos, la [Prioral de Santa María](/lugar/iglesia-santa-maria-carmona) permite acercarse al patrimonio religioso. Consulta las aperturas y reserva margen para cada interior."
+    ],
+    [
+      "La salida hacia Córdoba",
+      "Termina en la [Puerta de Córdoba](/lugar/puerta-cordoba-carmona), al nordeste del recinto histórico. El paseo enlaza lugares por las calles públicas: los marcadores indican el orden de visita, mientras Google Maps calcula las indicaciones a pie. Hay pendientes y tramos de pavimento irregular."
+    ],
+    [
+      "Una pausa para comer",
+      "Consulta el apartado de gastronomía para descubrir la alboronía, las espinacas especiadas y la ardoria. El directorio municipal permite elegir dónde comer por libre. Comprueba carta y apertura directamente con el establecimiento y organiza las consumiciones aparte."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Carmona · monumentos",
+      "https://turismo.carmona.org/monumentos/"
+    ],
+    [
+      "Museo de la Ciudad",
+      "https://museociudad.carmona.org/"
+    ],
+    [
+      "Turismo de Carmona · gastronomía",
+      "https://turismo.carmona.org/gastronomia/"
+    ]
+  ]
+},
 "manresa": {
   "intro": "Manresa en un día: empieza junto al Cardener, conoce la Cova y el Museu del Barroc y continúa hacia la Seu y el centro histórico. Termina en el Passeig Pere III, ante el Casino modernista, con una pausa para descubrir la cocina del Bages. Puedes elegir los interiores que más te interesen y adaptar el orden a sus aperturas.",
   "sections": [
