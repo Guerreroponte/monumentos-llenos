@@ -1,3 +1,4 @@
+import GastronomiaEcija from "./GastronomiaEcija";
 import GastronomiaCarmona from "./GastronomiaCarmona";
 import GastronomiaManresa from "./GastronomiaManresa";
 import GastronomiaCaceres from "./GastronomiaCaceres";
@@ -19,7 +20,7 @@ import { experiencias, enlaceAfiliado, FECHA_REVISION, FECHA_ACTUALIZACION, FUEN
 
 const base = "https://www.monumentosllenos.com";
 const titulo = "Turismo gastronómico en España: experiencias, rutas y sabores que descubrir";
-const descripcion = `Descubre el turismo gastronómico en España: ${experiencias.length} experiencias de tapas, mercados, paella, bodegas, vainilla y salinas, y trece propuestas por libre en Lorca, El Puerto de Santa María, Miranda de Ebro, Sigüenza, Tudela, Tarazona, Calatayud, Estella-Lizarra, Almazán, Daroca, Cáceres, Manresa y Carmona, con consejos prácticos y enlaces de reserva.`;
+const descripcion = `Descubre el turismo gastronómico en España: ${experiencias.length} experiencias de tapas, mercados, paella, bodegas, vainilla y salinas, y catorce propuestas por libre en Lorca, El Puerto de Santa María, Miranda de Ebro, Sigüenza, Tudela, Tarazona, Calatayud, Estella-Lizarra, Almazán, Daroca, Cáceres, Manresa, Carmona y Écija, con consejos prácticos y enlaces de reserva.`;
 const portada = `${base}/images/gastronomia/portada.jpg`;
 export const metadata: Metadata = {
   title: { absolute: `Turismo gastronómico en España: ${destinosGastronomicos.length} propuestas | Lugares Llenos` },
@@ -60,8 +61,8 @@ export default function GuiaGastronomica() {
         <header className="mt-10 max-w-4xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-800">España · Viajar a través de los sabores</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{titulo}</h1>
-          <p className="mt-6 max-w-3xl text-xl leading-8 text-slate-600">Una barra, un mercado, una bodega o un ingrediente pueden ser el principio de un viaje. {experiencias.length} experiencias y trece propuestas por libre en Lorca, El Puerto de Santa María, Miranda de Ebro, Sigüenza, Tudela, Tarazona, Calatayud, Estella-Lizarra, Almazán, Daroca, Cáceres, Manresa y Carmona para conocer España con curiosidad y sentarse a la mesa con algo más que hambre.</p>
-          <p className="mt-6 text-sm text-slate-600">Por <span className="font-semibold">Equipo de Lugares Llenos</span> · Actualizado el <time dateTime={FECHA_ACTUALIZACION}>10 de diciembre de 2026</time> · Carmona incorporada como propuesta gastronómica por libre</p>
+          <p className="mt-6 max-w-3xl text-xl leading-8 text-slate-600">Una barra, un mercado, una bodega o un ingrediente pueden ser el principio de un viaje. {experiencias.length} experiencias y catorce propuestas por libre en Lorca, El Puerto de Santa María, Miranda de Ebro, Sigüenza, Tudela, Tarazona, Calatayud, Estella-Lizarra, Almazán, Daroca, Cáceres, Manresa, Carmona y Écija para conocer España con curiosidad y sentarse a la mesa con algo más que hambre.</p>
+          <p className="mt-6 text-sm text-slate-600">Por <span className="font-semibold">Equipo de Lugares Llenos</span> · Actualizado el <time dateTime={FECHA_ACTUALIZACION}>10 de diciembre de 2026</time> · Écija incorporada como propuesta gastronómica por libre</p>
         </header>
 
         <NavegacionGastronomica destinos={destinosGastronomicos} />
@@ -199,6 +200,7 @@ export default function GuiaGastronomica() {
         <GastronomiaCalatayud />
         <GastronomiaEstella />
         <GastronomiaAlmazan />
+        <GastronomiaEcija />
         <GastronomiaCarmona />
         <GastronomiaManresa />
         <GastronomiaCaceres />
