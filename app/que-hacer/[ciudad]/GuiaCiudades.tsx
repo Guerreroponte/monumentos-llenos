@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"ecija": {
+  "intro": "Écija en un día: descubre la ciudad de las torres a través de dos palacios y tres templos del casco histórico. Combina el museo con un paseo exterior y elige qué interiores visitar según el tiempo disponible.",
+  "sections": [
+    [
+      "Benamejí y la huella de Astigi",
+      "Empieza en el [Palacio de Benamejí y Museo Histórico Municipal](/lugar/palacio-benameji-museo-ecija). El edificio y las colecciones permiten acercarse a la historia de Écija. Consulta las condiciones de acceso al museo y al palacio, que pueden ser diferentes."
+    ],
+    [
+      "El Salón, Santa María y Santa Cruz",
+      "Pasa por la Plaza de España, conocida como El Salón, y continúa hacia [Santa María](/lugar/iglesia-santa-maria-ecija). Su claustro alberga una colección arqueológica. Sigue después hacia la [iglesia Mayor de Santa Cruz](/lugar/iglesia-mayor-santa-cruz-ecija), en la plaza de Nuestra Señora del Valle. Respeta las celebraciones y comprueba las aperturas del día."
+    ],
+    [
+      "San Juan y los balcones largos",
+      "La [iglesia de San Juan](/lugar/iglesia-san-juan-bautista-ecija) destaca por su torre y la historia de su reconstrucción inacabada. Termina ante la fachada del [Palacio de Peñaflor](/lugar/palacio-penaflor-ecija), con su balconada y pinturas. Consulta qué espacios restaurados incluye la entrada y no des por disponible una subida a las torres."
+    ],
+    [
+      "Cómo organizar la jornada",
+      "Alterna interiores y paseo, reserva una pausa para comer y consulta la sección de gastronomía para descubrir platos y dulces locales. En verano planifica los desplazamientos a primera o última hora y evita el calor central del día. El mapa general permite localizar las cinco fichas."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Écija",
+      "https://turismoecija.com/"
+    ],
+    [
+      "Patrimonio de Écija · Turismo de Sevilla",
+      "https://turismosevilla.org/es/la-provincia-de-sevilla/nuestros-pueblos/ecija"
+    ],
+    [
+      "Gastronomía municipal",
+      "https://turismoecija.com/cicerone-categories/gastronomia/"
+    ]
+  ]
+},
 "carmona": {
   "intro": "Carmona en un día: dos puertas monumentales, plazas y casas palacio permiten descubrir el casco histórico a pie. Elige los interiores según sus aperturas y deja una pausa para probar la cocina de la campiña sevillana.",
   "sections": [
