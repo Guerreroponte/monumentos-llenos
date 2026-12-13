@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"medinaceli": {
+  "intro": "Medinaceli en un día: un arco romano, calles de piedra y la Plaza Mayor permiten organizar un paseo por la villa alta. La propuesta enlaza cinco lugares con una pausa para conocer la cocina castellana de sus establecimientos.",
+  "sections": [
+    [
+      "El arco y la llegada a la villa",
+      "Empieza en el [Arco Romano](/lugar/arco-romano-medinaceli), observa sus tres vanos y mira hacia el valle del Arbujuelo. Este recorrido se desarrolla en el casco histórico alto. Si llegas al barrio de la Estación, prepara por separado el desplazamiento hasta el inicio del paseo."
+    ],
+    [
+      "La Colegiata, con apertura por confirmar",
+      "Continúa hacia la [Colegiata de la Asunción](/lugar/colegiata-asuncion-medinaceli). El pórtico y la plaza se pueden contemplar desde fuera. En la revisión del 13/12/2026, Google Maps y la información municipal no coinciden sobre la apertura: consulta con Turismo antes de contar con la visita interior."
+    ],
+    [
+      "La Plaza Mayor y el Palacio Ducal",
+      "Recorre la [Plaza Mayor, en el conjunto histórico](/lugar/conjunto-historico-medinaceli), y fíjate en los soportales y la Alhóndiga antes de entrar al [Palacio Ducal · DEARTE](/lugar/palacio-ducal-medinaceli). Consulta la exposición y las condiciones de la entrada. La ficha valorada de la plaza corresponde al conjunto histórico completo."
+    ],
+    [
+      "El Aula y la pausa para comer",
+      "El [Aula Arqueológica](/lugar/aula-arqueologica-medinaceli) tiene un sistema de acceso de Museos Vivos: reserva previamente la franja y conserva tu PIN. Después puedes buscar torreznos, judías con morro, escabechados u otras propuestas de cocina castellana. La sección gastronómica ofrece ejemplos documentados en la oferta local; confirma la carta del día."
+    ]
+  ],
+  "sources": [
+    [
+      "Diputación de Soria · Medinaceli",
+      "https://www.sorianitelaimaginas.com/localidades/medinaceli/"
+    ],
+    [
+      "Fundación DEARTE · visita al Palacio",
+      "https://www.dearte.info/donacion/"
+    ],
+    [
+      "Museos Vivos · Aula Arqueológica",
+      "https://museosvivos.com/museo/aula-arqueologica-en-medinaceli/"
+    ],
+    [
+      "Ayuntamiento · paseo por la villa",
+      "https://medinaceli.es/callejeando-por-la-villa/"
+    ]
+  ]
+},
 "osuna": {
   "intro": "Osuna en un día: casas señoriales, museos y el conjunto monumental de la parte alta permiten organizar una escapada a pie por la campiña sevillana. Este paseo enlaza cinco lugares y una pausa para descubrir la cocina local.",
   "sections": [

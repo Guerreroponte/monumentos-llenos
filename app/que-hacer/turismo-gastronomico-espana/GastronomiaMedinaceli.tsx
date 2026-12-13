@@ -1,0 +1,18 @@
+import Link from "next/link";
+export default function GastronomiaMedinaceli({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "medinaceli"} aria-labelledby="gastronomia-medinaceli-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Medinaceli</p>
+    <h2 id="gastronomia-medinaceli-titulo" className="mt-3 text-3xl font-bold text-slate-900">Torreznos, guisos y cocina castellana</h2>
+    <p className="mt-4 leading-7 text-slate-700">Deja una pausa entre el arco, las plazas y las visitas culturales para conocer la oferta gastronómica de Medinaceli. Estas ideas proceden de platos documentados en establecimientos locales: cada carta y cada temporada pueden ser diferentes.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      <div><h3 className="text-xl font-bold text-slate-900">Torreznos</h3><p className="mt-2 leading-7 text-slate-700">Los torreznos aparecen en la oferta del Rincón de la Villa recogida por el Ayuntamiento. Pregunta por la elaboración y el tamaño de la ración si quieres empezar la comida compartiendo un producto muy asociado a Soria.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Judías con morro</h3><p className="mt-2 leading-7 text-slate-700">La misma ficha municipal señala las judías con morro entre sus platos. Son una propuesta para buscar cocina de cuchara durante la escapada, siempre confirmando si están disponibles el día de la visita.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Pollo escabechado</h3><p className="mt-2 leading-7 text-slate-700">El pollo escabechado también figura en esa selección local. Puede servir para acercarse a otra elaboración de la cocina castellana; consulta cómo lo prepara el establecimiento y qué acompañamiento lleva.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Migas, setas y cordero</h3><p className="mt-2 leading-7 text-slate-700">La ficha del Mesón de la Cerámica en Turismo de Soria menciona migas, setas y cordero. Tómalos como ejemplos de la variedad que puedes encontrar en la villa, sin dar por hecho que todos los locales ofrecen los mismos platos.</p></div>
+    </div>
+    <p className="mt-6 leading-7 text-slate-700">Confirma ubicación, carta y reserva con el local. Distingue los establecimientos de la villa alta de los del barrio de la Estación o Lodares al organizar el desplazamiento. Las comidas y consumiciones se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#medinaceli" className={enlace}>Ver Medinaceli en la guía gastronómica de España</Link> : <Link href="/que-hacer/medinaceli#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Medinaceli</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 13/12/2026: <a href="https://medinaceli.es/el-rincon-de-la-villa/" target="_blank" rel="noopener noreferrer" className={enlace}>Ayuntamiento · El Rincón de la Villa</a>, <a href="https://www.sorianitelaimaginas.com/restaurantes/restaurante-meson-de-la-ceramica/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo de Soria · Mesón de la Cerámica</a> y <a href="https://www.sorianitelaimaginas.com/localidades/medinaceli/" target="_blank" rel="noopener noreferrer" className={enlace}>información turística provincial</a>.</p>
+  </section>;
+}
