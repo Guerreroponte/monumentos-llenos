@@ -1,0 +1,18 @@
+import Link from "next/link";
+export default function GastronomiaCiudadRodrigo({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "ciudad-rodrigo"} aria-labelledby="gastronomia-ciudad-rodrigo-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Ciudad Rodrigo</p>
+    <h2 id="gastronomia-ciudad-rodrigo-titulo" className="mt-3 text-3xl font-bold text-slate-900">Farinato, hornazo y cocina de la tierra</h2>
+    <p className="mt-4 leading-7 text-slate-700">Reserva una pausa entre las visitas para conocer la gastronomía mirobrigense. Puedes organizarla por libre en el casco histórico y elegir según la temporada, la carta y el tiempo que tengas.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      <div><h3 className="text-xl font-bold text-slate-900">Farinato con huevos</h3><p className="mt-2 leading-7 text-slate-700">El farinato se elabora con manteca de cerdo, pan migado, pimentón y especias. El CIT lo presenta como el producto más característico de la comarca, tradicionalmente acompañado de huevos fritos. Pregunta por su elaboración y las versiones de cada cocina.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Hornazo y embutidos</h3><p className="mt-2 leading-7 text-slate-700">El hornazo y los embutidos forman parte del repertorio local. Si compras para llevar, consulta ingredientes, conservación y formato en el establecimiento. Pueden servir como punto de partida para descubrir los productos de la comarca.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Platos de cuchara</h3><p className="mt-2 leading-7 text-slate-700">Patatas meneás, chanfaina y cocido charro aparecen en la selección gastronómica del CIT. Busca la propuesta del día y confirma su disponibilidad; no todos los restaurantes preparan los mismos platos.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Una pausa dulce</h3><p className="mt-2 leading-7 text-slate-700">La información municipal recoge la venta de dulces artesanos del convento de la Sagrada Familia. Comprueba los horarios y qué elaboraciones están disponibles antes de acercarte o de reservarles un hueco en el paseo.</p></div>
+    </div>
+    <p className="mt-6 leading-7 text-slate-700">Consulta <a href="https://turismo.ciudadrodrigo.es/donde-comer/" target="_blank" rel="noopener noreferrer" className={enlace}>dónde comer en el directorio municipal</a>. Las comidas y compras se pagan por separado. Si tienes alergias o restricciones, confirma ingredientes y preparación directamente con el local.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#ciudad-rodrigo" className={enlace}>Ver Ciudad Rodrigo en la guía gastronómica de España</Link> : <Link href="/que-hacer/ciudad-rodrigo#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Ciudad Rodrigo</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 13/12/2026: <a href="https://gastronomiaciudadrodrigo.com/gastronomia-de-la-comarca-de-ciudad-rodrigo/" target="_blank" rel="noopener noreferrer" className={enlace}>CIT de Ciudad Rodrigo</a>, <a href="https://gastronomiaciudadrodrigo.com/farinato/" target="_blank" rel="noopener noreferrer" className={enlace}>el farinato</a> y <a href="https://turismo.ciudadrodrigo.es/folletos-y-descargas/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo municipal</a>.</p>
+  </section>;
+}

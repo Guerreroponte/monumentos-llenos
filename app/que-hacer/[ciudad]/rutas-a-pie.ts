@@ -1,3 +1,4 @@
+import RutaCiudadRodrigo from "./RutaCiudadRodrigo";
 import RutaEcija from "./RutaEcija";
 import RutaCarmona from "./RutaCarmona";
 import RutaManresa from "./RutaManresa";
@@ -47,6 +48,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["ciudad-rodrigo", { ciudad: "Ciudad Rodrigo", Componente: RutaCiudadRodrigo }],
   ["ecija", { ciudad: "Écija", Componente: RutaEcija }],
   ["carmona", { ciudad: "Carmona", Componente: RutaCarmona }],
   ["manresa", { ciudad: "Manresa", Componente: RutaManresa }],

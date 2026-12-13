@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"ciudad-rodrigo": {
+  "intro": "Ciudad Rodrigo en un día: un casco histórico amurallado, una catedral y casas nobiliarias permiten organizar una escapada a pie junto al Águeda. Esta propuesta enlaza cinco lugares y una pausa para conocer la cocina mirobrigense.",
+  "sections": [
+    [
+      "La catedral y la Plaza Mayor",
+      "Empieza en la [catedral de Santa María](/lugar/catedral-santa-maria-ciudad-rodrigo), en Herrasti. Elige la modalidad de visita según quieras ver el templo, el museo o espacios con acceso específico. Continúa por el centro hasta la [Plaza Mayor](/lugar/plaza-mayor-ciudad-rodrigo), donde puedes observar el Ayuntamiento y hacer una pausa."
+    ],
+    [
+      "Palacios, con atención a las aperturas",
+      "Acércate por las calles públicas a la fachada del [Palacio de los Águila](/lugar/palacio-aguila-ciudad-rodrigo). Google Maps lo señala cerrado temporalmente en la revisión del 13/12/2026. No cuentes con entrar en el patio ni con una exposición: confirma primero la reapertura en la Oficina de Turismo."
+    ],
+    [
+      "El castillo y la ciudad fortificada",
+      "La plaza del [castillo de Enrique II](/lugar/castillo-enrique-ii-ciudad-rodrigo) permite contemplar la fortaleza desde fuera. El edificio es un Parador y cualquier acceso interior debe consultarse con su recepción. Termina junto a las [murallas](/lugar/murallas-ciudad-rodrigo), utilizando los tramos y accesos públicos habilitados. El mapa no presupone que todo el adarve esté abierto."
+    ],
+    [
+      "Una comida antes de seguir",
+      "La sección gastronómica reúne ideas para probar farinato, hornazo y platos de la comarca. Consulta el directorio municipal para elegir dónde comer, confirma los ingredientes y deja margen si después tienes una entrada con hora fija. Los alrededores y Siega Verde requieren una planificación independiente del paseo urbano."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · plano y horarios",
+      "https://turismo.ciudadrodrigo.es/folletos-y-descargas/"
+    ],
+    [
+      "Arquitectura civil",
+      "https://turismo.ciudadrodrigo.es/arquitectura-civil/"
+    ],
+    [
+      "Parador de Ciudad Rodrigo",
+      "https://paradores.es/es/parador-de-ciudad-rodrigo"
+    ],
+    [
+      "CIT · gastronomía",
+      "https://gastronomiaciudadrodrigo.com/gastronomia-de-la-comarca-de-ciudad-rodrigo/"
+    ]
+  ]
+},
 "ecija": {
   "intro": "Écija en un día: descubre la ciudad de las torres a través de dos palacios y tres templos del casco histórico. Combina el museo con un paseo exterior y elige qué interiores visitar según el tiempo disponible.",
   "sections": [
