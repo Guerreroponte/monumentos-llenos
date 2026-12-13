@@ -1,3 +1,4 @@
+import RutaOsuna from "./RutaOsuna";
 import RutaCiudadRodrigo from "./RutaCiudadRodrigo";
 import RutaEcija from "./RutaEcija";
 import RutaCarmona from "./RutaCarmona";
@@ -48,6 +49,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["osuna", { ciudad: "Osuna", Componente: RutaOsuna }],
   ["ciudad-rodrigo", { ciudad: "Ciudad Rodrigo", Componente: RutaCiudadRodrigo }],
   ["ecija", { ciudad: "Écija", Componente: RutaEcija }],
   ["carmona", { ciudad: "Carmona", Componente: RutaCarmona }],

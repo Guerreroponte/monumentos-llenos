@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"osuna": {
+  "intro": "Osuna en un día: casas señoriales, museos y el conjunto monumental de la parte alta permiten organizar una escapada a pie por la campiña sevillana. Este paseo enlaza cinco lugares y una pausa para descubrir la cocina local.",
+  "sections": [
+    [
+      "San Pedro y las casas señoriales",
+      "Empieza por la calle San Pedro ante el [Palacio del Marqués de la Gomera](/lugar/palacio-marques-gomera-osuna). Observa la portada y los balcones desde la calle. El edificio es un hotel: cualquier visita a sus espacios interiores debe consultarse con recepción. Su nota de Google corresponde al establecimiento hotelero."
+    ],
+    [
+      "El museo y la Plaza Mayor",
+      "Continúa hacia el [Museo de Osuna](/lugar/museo-osuna), en la calle Sevilla, 37, para conocer la historia local y preguntar en Turismo por las aperturas. Sigue hacia la [Plaza Mayor](/lugar/plaza-mayor-osuna) y haz una pausa antes de subir. El Museo Arqueológico de la Torre del Agua es otro recurso y no está incluido en esta ficha del museo municipal."
+    ],
+    [
+      "La Encarnación y la Colegiata",
+      "Sube al [Monasterio de la Encarnación](/lugar/monasterio-encarnacion-osuna) y la [Colegiata de la Asunción](/lugar/colegiata-asuncion-osuna). Organiza las entradas alrededor de las horas de las visitas guiadas. La Antigua Universidad queda cerca y se puede contemplar por fuera desde los espacios públicos habilitados; el horario municipal consultado el 13/12/2026 indica cerrada la visita turística."
+    ],
+    [
+      "Una pausa para la cocina de Osuna",
+      "Busca ardoria, cocido ursaonés, repapalillas de bacalao o guiso de tagarninas según la carta del día. Los dulces conventuales pueden completar el paseo. En la sección gastronómica tienes las fuentes municipales y el directorio donde elegir un lugar para comer."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · horarios y precios",
+      "https://turismodeosuna.es/wp-content/uploads/2026/09/01-Horario-invierno-monumentos.pdf"
+    ],
+    [
+      "Palacios y calle San Pedro",
+      "https://turismodeosuna.es/palacios-de-osuna/"
+    ],
+    [
+      "Museo y Antigua Universidad",
+      "https://turismodeosuna.es/edificios-publicos/"
+    ],
+    [
+      "Gastronomía local",
+      "https://turismodeosuna.es/osuna-artesana-y-gastronomica/"
+    ]
+  ]
+},
 "ciudad-rodrigo": {
   "intro": "Ciudad Rodrigo en un día: un casco histórico amurallado, una catedral y casas nobiliarias permiten organizar una escapada a pie junto al Águeda. Esta propuesta enlaza cinco lugares y una pausa para conocer la cocina mirobrigense.",
   "sections": [
