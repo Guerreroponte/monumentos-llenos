@@ -1,3 +1,4 @@
+import GastronomiaAlcalaLaReal from "../turismo-gastronomico-espana/GastronomiaAlcalaLaReal";
 import GastronomiaMedinaceli from "../turismo-gastronomico-espana/GastronomiaMedinaceli";
 import GastronomiaOsuna from "../turismo-gastronomico-espana/GastronomiaOsuna";
 import GastronomiaCiudadRodrigo from "../turismo-gastronomico-espana/GastronomiaCiudadRodrigo";
@@ -705,6 +706,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "alcala-la-real" && <GastronomiaAlcalaLaReal ciudad />}
         {ciudadSlug === "medinaceli" && <GastronomiaMedinaceli ciudad />}
         {ciudadSlug === "osuna" && <GastronomiaOsuna ciudad />}
         {ciudadSlug === "ciudad-rodrigo" && <GastronomiaCiudadRodrigo ciudad />}

@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"alcala-la-real": {
+  "intro": "Alcalá la Real en un día: empieza en la Fortaleza de la Mota y dedica el resto del paseo al centro, sus edificios históricos y la cocina local. Estas cinco paradas permiten preparar una escapada con visitas culturales y tiempo para sentarse a comer.",
+  "sections": [
+    [
+      "La Mota, con tiempo para recorrerla",
+      "Empieza en la [Fortaleza de la Mota](/lugar/fortaleza-mota-alcala-la-real). Recorre el recinto antes de bajar al centro y comprueba las condiciones de la entrada: el gestor señala que incluye el Museo del Palacio Abacial. En invierno se anuncia apertura de 10 a 18 horas, con cierres y horarios especiales en Navidad; confirma el día elegido en la fuente oficial."
+    ],
+    [
+      "Del Compás al Palacio Abacial",
+      "Continúa hacia [Consolación · Santa María la Mayor](/lugar/iglesia-consolacion-alcala-la-real) y después al [Palacio Abacial](/lugar/palacio-abacial-alcala-la-real). Decide el orden de las visitas interiores según las aperturas y deja margen para detenerte. La Oficina de Turismo está en el Palacio y puede ayudarte a ajustar el paseo."
+    ],
+    [
+      "El Pilar y el Paseo de los Álamos",
+      "El [Pilar de los Álamos](/lugar/pilar-alamos-alcala-la-real) y [San Antón](/lugar/iglesia-san-anton-alcala-la-real) completan el recorrido. Son dos paradas cercanas que puedes contemplar desde fuera. Para entrar en San Antón, confirma el horario de misa que indica Turismo municipal."
+    ],
+    [
+      "Una pausa para probar la cocina local",
+      "Busca en la carta secretaria, jarretes o arroz caldoso, y pregunta por los quesos de cabra y el lomo en aceite. La sección gastronómica reúne ideas para elegir sin dar por hecho que todos los establecimientos sirven los mismos platos. Consulta la carta y reserva con el local si organizas la visita en fin de semana."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · Fortaleza de la Mota",
+      "https://turismo.alcalalareal.es/fortaleza-de-la-mota/"
+    ],
+    [
+      "Turismo municipal · conjunto histórico",
+      "https://turismo.alcalalareal.es/conjunto-historico/"
+    ],
+    [
+      "Ciudades Medias · entrada al Museo",
+      "https://ciudadesmedias.org/experiencia/visita-palacio-abacial"
+    ],
+    [
+      "Turismo municipal · dónde comer",
+      "https://turismo.alcalalareal.es/donde-comer/"
+    ]
+  ]
+},
 "medinaceli": {
   "intro": "Medinaceli en un día: un arco romano, calles de piedra y la Plaza Mayor permiten organizar un paseo por la villa alta. La propuesta enlaza cinco lugares con una pausa para conocer la cocina castellana de sus establecimientos.",
   "sections": [

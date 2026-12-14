@@ -1,0 +1,18 @@
+import Link from "next/link";
+export default function GastronomiaAlcalaLaReal({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "alcala-la-real"} aria-labelledby="gastronomia-alcala-la-real-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Alcalá la Real</p>
+    <h2 id="gastronomia-alcala-la-real-titulo" className="mt-3 text-3xl font-bold text-slate-900">Secretaria, aceite de oliva y sabores de la Sierra Sur</h2>
+    <p className="mt-4 leading-7 text-slate-700">Después del paseo monumental, deja tiempo para conocer la cocina alcalaína. El directorio municipal y Ciudades Medias destacan estos platos y productos de la localidad; pregunta por las especialidades disponibles antes de pedir.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      <div><h3 className="text-xl font-bold text-slate-900">Secretaria, jarretes y arroz caldoso</h3><p className="mt-2 leading-7 text-slate-700">Son tres referencias de la cocina local recogidas por Turismo municipal. Si buscas una comida de guisos, pregunta cuál preparan ese día y cómo lo sirven. Consulta los ingredientes y la posibilidad de compartir para ajustar la comida al resto de la escapada.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Aceite de oliva y lomo en aceite</h3><p className="mt-2 leading-7 text-slate-700">El aceite de oliva virgen extra forma parte de la identidad gastronómica del destino. El lomo conservado en aceite, también citado como lomo de orza, permite acercarse a sus elaboraciones tradicionales. Pide información sobre el producto y su procedencia cuando lo encuentres en la carta.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Queso de cabra y tapeo</h3><p className="mt-2 leading-7 text-slate-700">El queso de cabra y las tapas aparecen en la propuesta gastronómica de Alcalá la Real. Puedes optar por una comida sentada o por unas pocas paradas en el centro. Comprueba las raciones, el precio y qué incluye cada pedido al elegir.</p></div>
+      <div><h3 className="text-xl font-bold text-slate-900">Roscos y tortas para terminar</h3><p className="mt-2 leading-7 text-slate-700">La repostería local incluye roscos y tortas de manteca; Ciudades Medias también destaca los roscos de San Antonio. Pregunta por las elaboraciones disponibles y sus ingredientes si quieres llevar algo de la visita o terminar con un dulce.</p></div>
+    </div>
+    <p className="mt-6 leading-7 text-slate-700">Para elegir un establecimiento, consulta el directorio de Turismo y confirma ubicación y carta con el local. Distingue las opciones del centro de las situadas en las aldeas del municipio. Las comidas y consumiciones se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#alcala-la-real" className={enlace}>Ver Alcalá la Real en la guía gastronómica de España</Link> : <Link href="/que-hacer/alcala-la-real#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Alcalá la Real</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 14/12/2026: <a href="https://turismo.alcalalareal.es/donde-comer/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo municipal · dónde comer</a> y <a href="https://ciudadesmedias.org/ciudad/alcala-la-real-jaen" target="_blank" rel="noopener noreferrer" className={enlace}>Ciudades Medias · gastronomía de Alcalá la Real</a>.</p>
+  </section>;
+}

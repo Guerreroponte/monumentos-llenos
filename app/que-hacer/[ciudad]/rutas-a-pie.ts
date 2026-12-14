@@ -1,3 +1,4 @@
+import RutaAlcalaLaReal from "./RutaAlcalaLaReal";
 import RutaMedinaceli from "./RutaMedinaceli";
 import RutaOsuna from "./RutaOsuna";
 import RutaCiudadRodrigo from "./RutaCiudadRodrigo";
@@ -50,6 +51,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["alcala-la-real", { ciudad: "Alcalá la Real", Componente: RutaAlcalaLaReal }],
   ["medinaceli", { ciudad: "Medinaceli", Componente: RutaMedinaceli }],
   ["osuna", { ciudad: "Osuna", Componente: RutaOsuna }],
   ["ciudad-rodrigo", { ciudad: "Ciudad Rodrigo", Componente: RutaCiudadRodrigo }],
