@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"lucena": {
+  "intro": "Lucena en un día: prepara la reserva de la necrópolis judía y continúa por palacios, iglesias y un castillo que alberga el museo de la ciudad. Esta propuesta enlaza cinco lugares con una pausa para conocer la cocina lucentina.",
+  "sections": [
+    [
+      "La necrópolis, con reserva antes de salir",
+      "La [necrópolis judía](/lugar/necropolis-judia-lucena) permite acercarse al pasado de Eliossana. Reserva con al menos 24 horas y confirma el pase con el gestor. Si no tienes visita concertada, organiza el paseo por el centro desde el Palacio de Santa Ana y deja este enclave para una próxima ocasión."
+    ],
+    [
+      "El Palacio de Santa Ana y San Mateo",
+      "Acércate al [Palacio de los Condes de Santa Ana](/lugar/palacio-condes-santa-ana-lucena), donde están el Centro de Interpretación y la Oficina de Turismo. El acceso anunciado es gratuito, con audioguía opcional. Continúa hacia [San Mateo](/lugar/iglesia-san-mateo-lucena): la visita al Sagrario tiene horario y tarifa propios."
+    ],
+    [
+      "El castillo y Santiago",
+      "El [Castillo del Moral](/lugar/castillo-moral-lucena) alberga el Museo Arqueológico y Etnológico. Comprueba su apertura antes de organizar la mañana: el horario oficial consultado retrasa el inicio los sábados y domingos. Después sigue hacia [Santiago Apóstol](/lugar/iglesia-santiago-lucena), cuya apertura interior depende del culto."
+    ],
+    [
+      "Una pausa para probar la cocina lucentina",
+      "Busca bolos lucentinos, roña de habicholones, naranjas con bacalao u otras propuestas según la carta. El aceite DOP Lucena y los dulces locales permiten completar la escapada. La sección gastronómica ofrece referencias documentadas para elegir, y las visitas a productores se reservan aparte."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo Subbética · horarios de los monumentos",
+      "https://www.turismodelasubbetica.es/lucena/item/horarios-monumentos-de-lucena"
+    ],
+    [
+      "Ciudades Medias · reserva de la necrópolis",
+      "https://ciudadesmedias.org/experiencia/visita-guiada-a-la-necropolis-judia"
+    ],
+    [
+      "Ciudades Medias · Castillo del Moral",
+      "https://ciudadesmedias.org/experiencia/visita-con-audioguia-al-castillo-del-moral"
+    ],
+    [
+      "Turismo Subbética · monumentos",
+      "https://www.turismodelasubbetica.es/lucena/que-visitar/patrimonio/monumentos"
+    ],
+    [
+      "Turismo Subbética · recetario",
+      "https://www.turismodelasubbetica.es/lucena/gastronomia/recetario"
+    ]
+  ]
+},
 "priego-de-cordoba": {
   "intro": "Priego de Córdoba en un día: una fuente monumental, arquitectura civil, un castillo y las calles de la Villa permiten preparar una escapada a pie. Esta propuesta enlaza cinco lugares y una pausa para descubrir el aceite y la cocina de la Subbética.",
   "sections": [

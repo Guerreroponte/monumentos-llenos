@@ -1,3 +1,4 @@
+import RutaLucena from "./RutaLucena";
 import RutaPriegoDeCordoba from "./RutaPriegoDeCordoba";
 import RutaAlcalaLaReal from "./RutaAlcalaLaReal";
 import RutaMedinaceli from "./RutaMedinaceli";
@@ -52,6 +53,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["lucena", { ciudad: "Lucena", Componente: RutaLucena }],
   ["priego-de-cordoba", { ciudad: "Priego de Córdoba", Componente: RutaPriegoDeCordoba }],
   ["alcala-la-real", { ciudad: "Alcalá la Real", Componente: RutaAlcalaLaReal }],
   ["medinaceli", { ciudad: "Medinaceli", Componente: RutaMedinaceli }],
