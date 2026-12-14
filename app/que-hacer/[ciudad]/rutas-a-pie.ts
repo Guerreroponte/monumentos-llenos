@@ -1,3 +1,4 @@
+import RutaTui from "./RutaTui";
 import RutaRibadavia from "./RutaRibadavia";
 import RutaBetanzos from "./RutaBetanzos";
 import RutaMontilla from "./RutaMontilla";
@@ -58,6 +59,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["tui", { ciudad: "Tui", Componente: RutaTui }],
   ["ribadavia", { ciudad: "Ribadavia", Componente: RutaRibadavia }],
   ["betanzos", { ciudad: "Betanzos", Componente: RutaBetanzos }],
   ["montilla", { ciudad: "Montilla", Componente: RutaMontilla }],

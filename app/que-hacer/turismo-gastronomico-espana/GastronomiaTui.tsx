@@ -1,0 +1,19 @@
+import Link from "next/link";
+const sabores = [
+  { titulo: "Pececitos de almendra", texto: "La guía de la ruta judía de Tui destaca los pececitos de almendra de las monjas Encerradas, ligados a la memoria repostera de la ciudad. Consulta con la comunidad qué elaboraciones están disponibles y cómo se organiza la venta. Pregunta por ingredientes y conservación si quieres llevarlos; la compra es independiente de cualquier visita patrimonial." },
+  { titulo: "Bacalao y herencia sefardí", texto: "La misma guía relaciona la tradición del bacalao en Tui con su legado judío. Busca las preparaciones que ofrezca cada cocina y pregunta por la elaboración del día. No presupongas que todos los locales lo sirven o que una receta tiene siempre los mismos ingredientes: la carta y la disponibilidad son las que determinan la comida." },
+  { titulo: "Cocina gallega según temporada", texto: "El directorio municipal permite comparar restaurantes, taperías y otras opciones. Mira qué productos y platos proponen ese día, confirma el tamaño de las raciones y elige una pausa que encaje con las visitas. Preguntar por las especialidades de la casa ayuda a descubrir propuestas que pueden cambiar según la estación y el establecimiento." },
+  { titulo: "Una pausa entre el casco histórico y el Miño", texto: "Puedes organizar la comida durante el recorrido o después del tramo junto al río. Comprueba dónde queda el local, cuánto se tarda en volver desde el paseo y si necesitas reservar. Deja margen para sentarte y para las compras: el tiempo a pie de Google Maps corresponde a los desplazamientos, sin visitas ni sobremesa." },
+];
+export default function GastronomiaTui({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "tui"} aria-labelledby="gastronomia-tui-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Tui</p>
+    <h2 id="gastronomia-tui-titulo" className="mt-3 text-3xl font-bold text-slate-900">Pececitos de almendra, bacalao y sabores de Tui</h2>
+    <p className="mt-4 leading-7 text-slate-700">Combina las visitas a la catedral y las calles antiguas con una pausa para conocer la cocina de Tui. La repostería de las Encerradas y las referencias de la ruta judía permiten acercarse a una parte de su memoria gastronómica.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">{sabores.map(sabor => <div key={sabor.titulo}><h3 className="text-xl font-bold text-slate-900">{sabor.titulo}</h3><p className="mt-2 leading-7 text-slate-700">{sabor.texto}</p></div>)}</div>
+    <p className="mt-6 leading-7 text-slate-700">Utiliza el <a href="https://tui.gal/es/turismo/comer" target="_blank" rel="noopener noreferrer" className={enlace}>directorio municipal de dónde comer</a> para elegir por ubicación y propuesta. Confirma carta, precios y reserva con el local. Las comidas, compras y entradas se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#tui" className={enlace}>Ver Tui en la guía gastronómica de España</Link> : <Link href="/que-hacer/tui#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Tui</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 14/12/2026: <a href="https://www.turismo.gal/osdam/filestore/6/9/0/0/1_265a76658d38a01/69001_7d47dd6c2d53f43.pdf" target="_blank" rel="noopener noreferrer" className={enlace}>Ruta judía de Tui · gastronomía, página 34</a> y <a href="https://tui.gal/es/turismo/comer" target="_blank" rel="noopener noreferrer" className={enlace}>Concello · dónde comer</a>. Los consejos para organizar la pausa son propuestas de Lugares Llenos.</p>
+  </section>;
+}

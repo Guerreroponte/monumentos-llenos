@@ -2,6 +2,61 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"tui": {
+  "intro": "Tui en un día: cinco paradas desde Santo Domingo hasta el Miño, pasando por las Clarisas, la catedral y San Telmo. Recorre las calles del casco histórico con tiempo para las visitas y una pausa gastronómica.",
+  "sections": [
+    [
+      "Santo Domingo y las Clarisas",
+      "Empieza junto a [Santo Domingo](/lugar/iglesia-santo-domingo-tui) y la alameda próxima, y continúa hacia el [Convento de las Clarisas](/lugar/convento-clarisas-tui). El recorrido propone contemplar los exteriores; cualquier acceso al templo o consulta a la comunidad debe organizarse según sus condiciones. La clausura no forma parte de una visita libre."
+    ],
+    [
+      "La catedral y la plaza de San Fernando",
+      "Dedica una pausa a la [Catedral de Santa María](/lugar/catedral-santa-maria-tui). Su web oficial anuncia entrada cultural individual de 5 euros y modalidades con condiciones propias. En invierno, el cierre habitual de tarde es a las 19 y el último acceso turístico se hace media hora antes. Revisa horarios y posibles cambios por culto antes de ir."
+    ],
+    [
+      "San Telmo y la bajada al Miño",
+      "Continúa por la [Capilla de San Telmo](/lugar/capilla-san-telmo-tui) y termina en el [Paseo Fluvial](/lugar/paseo-fluvial-tui). Lleva calzado cómodo para las pendientes y el empedrado. Si quieres prolongar la caminata hacia el viejo puente internacional, añade tiempo y distancia al recorrido urbano de cinco paradas."
+    ],
+    [
+      "Pececitos de almendra y una mesa en Tui",
+      "La guía de la ruta judía destaca los pececitos de almendra de las Encerradas y la tradición del bacalao. Pregunta por las especialidades disponibles y consulta el directorio municipal para elegir dónde comer. Las compras y comidas se organizan por libre, con precios y horarios propios de cada establecimiento."
+    ]
+  ],
+  "sources": [
+    [
+      "Catedral · horarios oficiales",
+      "https://www.catedraldetui.com/horarios-visita-turistica/"
+    ],
+    [
+      "Catedral · tarifas oficiales",
+      "https://www.catedraldetui.com/precios-de-entrada-visitia-turistica/"
+    ],
+    [
+      "Concello · conjunto histórico",
+      "https://tui.gal/es/node/7926"
+    ],
+    [
+      "Concello · Clarisas",
+      "https://tui.gal/gl/lugares/convento-das-clarisas-convento-de-la-clarisas-convent-order-saint-clare"
+    ],
+    [
+      "Concello · San Telmo",
+      "https://tui.gal/gl/lugares/capela-de-san-telmo-capilla-de-san-telmo-saint-telmos-chapel"
+    ],
+    [
+      "Concello · paseo fluvial",
+      "https://tui.gal/gl/lugares/paseo-fluvial-river-promenade"
+    ],
+    [
+      "Concello · dónde comer",
+      "https://tui.gal/es/turismo/comer"
+    ],
+    [
+      "Ruta judía de Tui · gastronomía",
+      "https://www.turismo.gal/osdam/filestore/6/9/0/0/1_265a76658d38a01/69001_7d47dd6c2d53f43.pdf"
+    ]
+  ]
+},
 "ribadavia": {
   "intro": "Ribadavia en un día: un paseo de cinco paradas que combina plazas, arquitectura románica, la antigua judería y el entorno del castillo. Deja una pausa para la repostería sefardí y los sabores de O Ribeiro, organizando los interiores según sus condiciones de visita.",
   "sections": [
