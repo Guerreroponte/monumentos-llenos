@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"estepa": {
+  "intro": "Estepa en un día: patrimonio del centro, una subida al Cerro de San Cristóbal y una pausa para conocer los dulces y el aceite local. Esta propuesta reúne cinco fichas, un recorrido a pie y consejos para organizar las visitas interiores.",
+  "sections": [
+    [
+      "La Torre de la Victoria y el centro",
+      "Empieza junto a la [Torre de la Victoria](/lugar/torre-victoria-estepa) y busca su perspectiva desde la calle Torralba. Antes de subir al cerro, comprueba los horarios de las visitas que quieras hacer por dentro. El paseo por calles y plazas se puede disfrutar por libre."
+    ],
+    [
+      "Subir hacia San Francisco y la Alcazaba",
+      "Continúa hacia el [Convento de San Francisco](/lugar/convento-san-francisco-estepa). Hay desnivel desde el centro: lleva calzado cómodo y deja margen para las pausas. Después acércate a la [Alcazaba](/lugar/alcazaba-estepa); la Torre Ochavada ofrece información sobre los accesos y las modalidades de visita."
+    ],
+    [
+      "Santa María y Santa Clara",
+      "Recorre el entorno de [Santa María la Mayor](/lugar/iglesia-santa-maria-mayor-estepa) y termina en el [Convento de Santa Clara](/lugar/convento-santa-clara-estepa). Comprueba la apertura estacional y qué espacios incluye cada entrada o visita. El acceso al torno de dulces no equivale a una visita completa al convento."
+    ],
+    [
+      "Una pausa para probar Estepa",
+      "La tradición del mantecado y del polvorón, los dulces conventuales y el aceite de oliva permiten completar la escapada. Consulta la sección gastronómica para elegir. Los talleres, museos del chocolate y visitas a productores requieren su propia reserva y desplazamiento; se proponen como ampliaciones del paseo."
+    ]
+  ],
+  "sources": [
+    [
+      "Ayuntamiento · monumentos",
+      "https://www.estepa.es/es/turismo/que-ver/monumentos/"
+    ],
+    [
+      "Ayuntamiento · oferta y horarios",
+      "https://www.estepa.es/export/sites/estepa/.galleries/DOCUMENTOS-general/Turismoplanos/Oferta-turistica-Estepa.pdf"
+    ],
+    [
+      "Turismo de la Provincia de Sevilla · Estepa",
+      "https://www.turismosevilla.org/es/la-provincia-de-sevilla/nuestros-pueblos/estepa"
+    ],
+    [
+      "Ayuntamiento · fábricas y museos",
+      "https://www.estepa.es/es/turismo/que-ver/oferta-complementaria-fabricas-bodegas-museos/"
+    ]
+  ]
+},
 "antequera": {
   "intro": "Antequera en un día: un paseo con subida a la parte alta, una fortaleza, patrimonio religioso y un museo junto a las plazas del centro. Esta propuesta reúne cinco fichas y una pausa para conocer la cocina local.",
   "sections": [

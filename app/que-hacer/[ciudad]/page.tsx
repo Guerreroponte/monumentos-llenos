@@ -1,3 +1,4 @@
+import GastronomiaEstepa from "../turismo-gastronomico-espana/GastronomiaEstepa";
 import GastronomiaAntequera from "../turismo-gastronomico-espana/GastronomiaAntequera";
 import GastronomiaLucena from "../turismo-gastronomico-espana/GastronomiaLucena";
 import GastronomiaPriegoDeCordoba from "../turismo-gastronomico-espana/GastronomiaPriegoDeCordoba";
@@ -709,6 +710,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "estepa" && <GastronomiaEstepa ciudad />}
         {ciudadSlug === "antequera" && <GastronomiaAntequera ciudad />}
         {ciudadSlug === "lucena" && <GastronomiaLucena ciudad />}
         {ciudadSlug === "priego-de-cordoba" && <GastronomiaPriegoDeCordoba ciudad />}
