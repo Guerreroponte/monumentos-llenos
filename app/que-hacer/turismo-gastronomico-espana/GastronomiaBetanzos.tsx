@@ -1,0 +1,19 @@
+import Link from "next/link";
+const sabores = [
+  { titulo: "Tortilla de Betanzos", texto: "La tortilla es una referencia de la ciudad y merece una pausa propia durante el paseo. Pregunta por la elaboración de cada casa, el punto del huevo, el tamaño y si se sirve por raciones o entera. Reserva mesa si tienes poco margen entre visitas y confirma la disponibilidad del día con el establecimiento." },
+  { titulo: "Huerta y cocina de temporada", texto: "La cocina local se apoya en los productos de la huerta y en lo que ofrece cada estación. Mira la carta del día y pregunta por las verduras disponibles antes de elegir. Combinar una especialidad con una preparación de temporada permite conocer otras propuestas de la ciudad y ajustar la comida al apetito y al tiempo del paseo." },
+  { titulo: "Pan, pescado y productos de la costa", texto: "El pan y los productos de la ría y la costa cercana forman parte del repertorio que recoge Turismo municipal. Compara las propuestas del día, pregunta por el origen y confirma cómo se cobran las piezas o raciones antes de pedir. Las compras para llevar y la comida en el local se organizan por separado." },
+  { titulo: "Branco Lexítimo y loureiros", texto: "El Branco Lexítimo es una variedad de uva vinculada a la historia del territorio. Los loureiros, bodegas tradicionales en viviendas, ayudan a entender esa cultura. Si quieres conocer un productor o un espacio de este tipo, consulta con Turismo las opciones de visita, su ubicación y la reserva: no todos funcionan como establecimientos abiertos de forma permanente." },
+];
+export default function GastronomiaBetanzos({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "betanzos"} aria-labelledby="gastronomia-betanzos-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Betanzos</p>
+    <h2 id="gastronomia-betanzos-titulo" className="mt-3 text-3xl font-bold text-slate-900">Tortilla, huerta y tradición del Branco Lexítimo en Betanzos</h2>
+    <p className="mt-4 leading-7 text-slate-700">Deja una pausa entre el museo y las iglesias para conocer la cocina de Betanzos. Estas ideas permiten organizar una comida por libre y acercarse a los productos y costumbres que recoge la información turística municipal.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">{sabores.map(sabor => <div key={sabor.titulo}><h3 className="text-xl font-bold text-slate-900">{sabor.titulo}</h3><p className="mt-2 leading-7 text-slate-700">{sabor.texto}</p></div>)}</div>
+    <p className="mt-6 leading-7 text-slate-700">Utiliza la <a href="https://turismo.betanzos.es/betanzos/cultura-tradicion-y-gastronomia/" target="_blank" rel="noopener noreferrer" className={enlace}>información gastronómica de Turismo de Betanzos</a> para ampliar la propuesta. Confirma carta, precios y reserva con el local. Las comidas, compras y visitas a productores se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#betanzos" className={enlace}>Ver Betanzos en la guía gastronómica de España</Link> : <Link href="/que-hacer/betanzos#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Betanzos</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuente consultada el 14/12/2026: <a href="https://turismo.betanzos.es/betanzos/cultura-tradicion-y-gastronomia/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo municipal · cultura, tradición y gastronomía</a>. Los consejos para organizar la pausa son propuestas de Lugares Llenos.</p>
+  </section>;
+}

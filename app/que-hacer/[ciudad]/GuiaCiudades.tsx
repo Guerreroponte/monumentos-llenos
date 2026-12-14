@@ -2,6 +2,57 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"betanzos": {
+  "intro": "Betanzos en un día: cinco paradas por el casco histórico, desde el Museo das Mariñas hasta las iglesias góticas. Combina el paseo con una pausa gastronómica y organiza las visitas interiores según las aperturas del día.",
+  "sections": [
+    [
+      "El museo y el legado de los García Naveira",
+      "Empieza en el [Museo das Mariñas](/lugar/museo-das-marinas-betanzos) y continúa hasta el [monumento a los hermanos García Naveira](/lugar/monumento-hermanos-garcia-naveira-betanzos). El primero ayuda a situar la historia y los oficios de la comarca; la escultura recuerda el legado social de Juan y Jesús. Si vienes en fin de semana, solicita previamente la visita al museo."
+    ],
+    [
+      "Santiago y la plaza de la Constitución",
+      "Sube hacia la [Iglesia de Santiago](/lugar/iglesia-santiago-betanzos) y recorre las calles que rodean la plaza de la Constitución. El exterior del templo y la Torre del Reloj permiten detenerse en este tramo aunque el interior no esté abierto. Lleva calzado cómodo para las pendientes y el empedrado."
+    ],
+    [
+      "Santa María y San Francisco",
+      "Continúa por [Santa María do Azougue](/lugar/iglesia-santa-maria-azougue-betanzos) y termina en [San Francisco](/lugar/iglesia-san-francisco-betanzos). Las dos paradas están próximas, pero cada iglesia tiene su horario. Comprueba las aperturas publicadas por la Unidad Pastoral y respeta las celebraciones; no des por hecho que podrás entrar en todas el mismo día."
+    ],
+    [
+      "Tortilla y una pausa con tiempo",
+      "Reserva un rato para conocer la tortilla de Betanzos y los productos de temporada. Consulta carta y disponibilidad con el establecimiento que elijas. El Pasatiempo no forma parte del recorrido: Turismo municipal lo anuncia cerrado por restauración, sin visitas al interior."
+    ]
+  ],
+  "sources": [
+    [
+      "Museo das Mariñas · visitas",
+      "https://bam.betanzos.gal/es/museo-2/"
+    ],
+    [
+      "Museos de Galicia · tarifa",
+      "https://museos.xunta.gal/es/museos/museo-marinas"
+    ],
+    [
+      "Unidad Pastoral · aperturas",
+      "https://untia.com/horarios-apertura-iglesias/"
+    ],
+    [
+      "Turismo municipal · patrimonio",
+      "https://turismo.betanzos.es/betanzos/patrimonio/"
+    ],
+    [
+      "Turismo municipal · rutas autoguiadas",
+      "https://turismo.betanzos.es/betanzos/rutas-autoguiadas/"
+    ],
+    [
+      "Turismo municipal · gastronomía",
+      "https://turismo.betanzos.es/betanzos/cultura-tradicion-y-gastronomia/"
+    ],
+    [
+      "Turismo municipal · cierre del Pasatiempo",
+      "https://turismo.betanzos.es/betanzos/parque-del-pasatiempo/"
+    ]
+  ]
+},
 "montilla": {
   "intro": "Montilla en un día: un paseo desde la parte alta hasta las calles del centro que reúne memoria del Gran Capitán, literatura, patrimonio religioso y pintura. Cinco fichas y una pausa gastronómica ayudan a organizar la escapada.",
   "sections": [
