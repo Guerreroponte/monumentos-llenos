@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"montilla": {
+  "intro": "Montilla en un día: un paseo desde la parte alta hasta las calles del centro que reúne memoria del Gran Capitán, literatura, patrimonio religioso y pintura. Cinco fichas y una pausa gastronómica ayudan a organizar la escapada.",
+  "sections": [
+    [
+      "El castillo y la memoria del Gran Capitán",
+      "Empieza en el [Castillo de Montilla](/lugar/castillo-montilla) para situar la parte alta de la ciudad. El recinto conserva vestigios y un alhorí con una sala dedicada al Gran Capitán. Confirma por separado sus aperturas: la exposición no comparte necesariamente el horario de acceso al conjunto."
+    ],
+    [
+      "La Casa del Inca y Santa Clara",
+      "Continúa hacia la [Casa-Museo del Inca Garcilaso](/lugar/casa-museo-inca-garcilaso-montilla) y el [Monasterio de Santa Clara](/lugar/monasterio-santa-clara-montilla). En el Llano de Palacio puedes contemplar el exterior del palacio y el arco próximo. La visita patrimonial al monasterio se concierta con antelación; la compra de dulces tiene condiciones propias."
+    ],
+    [
+      "De San Juan de Ávila a José Garnelo",
+      "Acércate a la [Basílica de San Juan de Ávila](/lugar/basilica-san-juan-avila-montilla) y termina en el [Museo Garnelo](/lugar/museo-garnelo-montilla). Respeta el culto en el templo y deja tiempo para la colección del museo. Los lunes, el Garnelo permanece cerrado según su web; la Casa del Inca cierra también los martes en el horario invernal consultado."
+    ],
+    [
+      "Una pausa para conocer la cocina montillana",
+      "Busca alcachofas a la montillana, crispín, mazamorra o rabo de toro al oloroso según temporada y carta. El pastelón y la tradición de Montilla-Moriles completan la propuesta gastronómica. Las visitas a bodegas y lagares se reservan aparte y pueden requerir otro desplazamiento."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · horarios de 2026",
+      "https://montillaturismo.es/horario-de-museos-y-monumentos"
+    ],
+    [
+      "Turismo municipal · Castillo",
+      "https://montillaturismo.es/castillo-de-montilla"
+    ],
+    [
+      "Turismo municipal · Casa del Inca",
+      "https://montillaturismo.es/casa-museo-del-inca-garcilaso"
+    ],
+    [
+      "Museo Garnelo · horario oficial",
+      "https://www.museogarnelo.org/informacion/horario/"
+    ],
+    [
+      "Turismo municipal · gastronomía",
+      "https://montillaturismo.es/comerse-montilla-en-10-bocados"
+    ]
+  ]
+},
 "estepa": {
   "intro": "Estepa en un día: patrimonio del centro, una subida al Cerro de San Cristóbal y una pausa para conocer los dulces y el aceite local. Esta propuesta reúne cinco fichas, un recorrido a pie y consejos para organizar las visitas interiores.",
   "sections": [

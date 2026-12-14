@@ -1,3 +1,4 @@
+import RutaMontilla from "./RutaMontilla";
 import RutaEstepa from "./RutaEstepa";
 import RutaAntequera from "./RutaAntequera";
 import RutaLucena from "./RutaLucena";
@@ -55,6 +56,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["montilla", { ciudad: "Montilla", Componente: RutaMontilla }],
   ["estepa", { ciudad: "Estepa", Componente: RutaEstepa }],
   ["antequera", { ciudad: "Antequera", Componente: RutaAntequera }],
   ["lucena", { ciudad: "Lucena", Componente: RutaLucena }],

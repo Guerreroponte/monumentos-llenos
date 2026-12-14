@@ -1,3 +1,4 @@
+import GastronomiaMontilla from "../turismo-gastronomico-espana/GastronomiaMontilla";
 import GastronomiaEstepa from "../turismo-gastronomico-espana/GastronomiaEstepa";
 import GastronomiaAntequera from "../turismo-gastronomico-espana/GastronomiaAntequera";
 import GastronomiaLucena from "../turismo-gastronomico-espana/GastronomiaLucena";
@@ -710,6 +711,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "montilla" && <GastronomiaMontilla ciudad />}
         {ciudadSlug === "estepa" && <GastronomiaEstepa ciudad />}
         {ciudadSlug === "antequera" && <GastronomiaAntequera ciudad />}
         {ciudadSlug === "lucena" && <GastronomiaLucena ciudad />}

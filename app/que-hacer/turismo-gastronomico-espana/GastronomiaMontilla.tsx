@@ -1,0 +1,19 @@
+import Link from "next/link";
+const sabores = [
+  { titulo: "Alcachofas y rabo de toro", texto: "La información municipal destaca las alcachofas a la montillana y el rabo de toro al oloroso. Pregunta por la temporada, la elaboración de la casa y el tamaño de las raciones para elegir una pausa que encaje entre las visitas. La carta disponible será la que determine la comida del día." },
+  { titulo: "Crispín y mazamorra", texto: "El crispín es un bocado local elaborado tradicionalmente con pescado, bechamel y atún, con variantes según el establecimiento. La mazamorra combina pan, almendra y aceite de oliva, entre otros ingredientes. Puedes preguntar por ambos para acercarte al recetario montillano y confirmar cómo los prepara cada cocina." },
+  { titulo: "Pastelón y dulces conventuales", texto: "El pastelón forma parte de la memoria repostera de Montilla. El Monasterio de Santa Clara también mantiene una tienda de dulces elaborados por la comunidad. Consulta las especialidades disponibles, los ingredientes y la conservación si quieres llevar algo de recuerdo; la compra se organiza aparte de la visita patrimonial." },
+  { titulo: "Montilla-Moriles y sus bodegas", texto: "El territorio se conoce también a través de sus vinos y de las propuestas de bodegas y lagares. Consulta el directorio municipal y reserva la experiencia concreta que te interese, comprobando ubicación, duración y qué incluye. Algunos productores quedan fuera del paseo urbano de cinco paradas y necesitan tiempo adicional para el desplazamiento." },
+];
+export default function GastronomiaMontilla({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "montilla"} aria-labelledby="gastronomia-montilla-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Montilla</p>
+    <h2 id="gastronomia-montilla-titulo" className="mt-3 text-3xl font-bold text-slate-900">Alcachofas, crispín y sabores de Montilla-Moriles</h2>
+    <p className="mt-4 leading-7 text-slate-700">Deja una pausa durante el recorrido para conocer la cocina montillana. Estas ideas se apoyan en Turismo municipal y permiten elegir platos, dulces y experiencias según el tiempo y los gustos de cada visita.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">{sabores.map(sabor => <div key={sabor.titulo}><h3 className="text-xl font-bold text-slate-900">{sabor.titulo}</h3><p className="mt-2 leading-7 text-slate-700">{sabor.texto}</p></div>)}</div>
+    <p className="mt-6 leading-7 text-slate-700">Utiliza el <a href="https://www.montillaturismo.es/donde-comer" target="_blank" rel="noopener noreferrer" className={enlace}>directorio municipal de dónde comer</a> para comparar ubicación y propuesta. Confirma carta y reserva con el local. Las comidas, compras y visitas a productores se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#montilla" className={enlace}>Ver Montilla en la guía gastronómica de España</Link> : <Link href="/que-hacer/montilla#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Montilla</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 14/12/2026: <a href="https://montillaturismo.es/comerse-montilla-en-10-bocados" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo municipal · diez bocados</a>, <a href="https://montillaturismo.es/monasterio-de-santa-clara" target="_blank" rel="noopener noreferrer" className={enlace}>Santa Clara</a> y <a href="https://www.montillaturismo.es/bodegas-y-lagares" target="_blank" rel="noopener noreferrer" className={enlace}>bodegas y lagares</a>.</p>
+  </section>;
+}
