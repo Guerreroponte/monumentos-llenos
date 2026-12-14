@@ -1,3 +1,4 @@
+import GastronomiaRibadavia from "../turismo-gastronomico-espana/GastronomiaRibadavia";
 import GastronomiaBetanzos from "../turismo-gastronomico-espana/GastronomiaBetanzos";
 import GastronomiaMontilla from "../turismo-gastronomico-espana/GastronomiaMontilla";
 import GastronomiaEstepa from "../turismo-gastronomico-espana/GastronomiaEstepa";
@@ -712,6 +713,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "ribadavia" && <GastronomiaRibadavia ciudad />}
         {ciudadSlug === "betanzos" && <GastronomiaBetanzos ciudad />}
         {ciudadSlug === "montilla" && <GastronomiaMontilla ciudad />}
         {ciudadSlug === "estepa" && <GastronomiaEstepa ciudad />}

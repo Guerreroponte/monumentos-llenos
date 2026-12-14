@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"ribadavia": {
+  "intro": "Ribadavia en un día: un paseo de cinco paradas que combina plazas, arquitectura románica, la antigua judería y el entorno del castillo. Deja una pausa para la repostería sefardí y los sabores de O Ribeiro, organizando los interiores según sus condiciones de visita.",
+  "sections": [
+    [
+      "La Plaza Mayor como punto de partida",
+      "Empieza en la [Plaza Mayor](/lugar/plaza-mayor-ribadavia), junto a los soportales, la torre del ayuntamiento y el Pazo de los Condes. Aprovecha la oficina de turismo para confirmar las aperturas del día antes de recorrer el casco histórico. La visita a la plaza es exterior y se organiza por libre."
+    ],
+    [
+      "Románico y calles de la judería",
+      "Continúa hacia [Santiago](/lugar/iglesia-santiago-ribadavia) y [San Juan Bautista](/lugar/iglesia-san-juan-bautista-ribadavia), dos paradas para observar el románico local. Después recorre con calma el entorno de la plaza de la Magdalena y las calles del barrio judío. Las cinco fichas sitúan referencias concretas del paseo; el barrio se conoce también durante los trayectos entre ellas."
+    ],
+    [
+      "Del castillo a Santo Domingo",
+      "Acércate al [Castillo de los Condes de Sarmiento](/lugar/castillo-condes-sarmiento-ribadavia) y termina junto a [Santo Domingo](/lugar/iglesia-santo-domingo-ribadavia). La entrada al castillo tiene horario y tarifa propios; la apertura de los templos debe confirmarse. El mapa permite seguir las cinco paradas y consultar el recorrido a pie en Google Maps."
+    ],
+    [
+      "Repostería y una mesa en O Ribeiro",
+      "Reserva un rato para conocer la repostería de tradición hebrea y la cocina de la comarca. Pulpo á feira, empanadas o quesos artesanos pueden servir como punto de partida según la carta disponible. Las bodegas y el Museo do Viño de Galicia se organizan aparte: no forman parte del recorrido urbano de cinco paradas."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · paseo",
+      "https://turismoribadavia.gal/es/un-paseo-sugerente/"
+    ],
+    [
+      "Turismo municipal · entradas y visitas",
+      "https://turismoribadavia.gal/es/visitas-para-todos-los-gustos/"
+    ],
+    [
+      "Turismo de Galicia · patrimonio de Ribadavia",
+      "https://blog.turismo.gal/la-ruta-de-a-esmorga/"
+    ],
+    [
+      "Turismo de Galicia · gastronomía de O Ribeiro",
+      "https://blog.turismo.gal/ruta-de-o-ribeiro-vino-junto-al-rio-mino/"
+    ],
+    [
+      "Turismo municipal · tradición y visitas sefardíes",
+      "https://turismoribadavia.gal/es/visitas-para-todos-los-gustos/"
+    ]
+  ]
+},
 "betanzos": {
   "intro": "Betanzos en un día: cinco paradas por el casco histórico, desde el Museo das Mariñas hasta las iglesias góticas. Combina el paseo con una pausa gastronómica y organiza las visitas interiores según las aperturas del día.",
   "sections": [

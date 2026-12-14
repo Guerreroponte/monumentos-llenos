@@ -1,0 +1,19 @@
+import Link from "next/link";
+const sabores = [
+  { titulo: "Repostería de tradición sefardí", texto: "La repostería hebrea forma parte de las propuestas con las que Turismo municipal invita a conocer la antigua judería. Acércate a los obradores y pregunta por las especialidades disponibles, sus ingredientes y cómo conservarlas si quieres llevarlas. La compra de dulces es independiente de las visitas guiadas y depende de la apertura de cada establecimiento." },
+  { titulo: "Pulpo, empanadas y quesos artesanos", texto: "Turismo de Galicia recoge el pulpo á feira, las empanadas y los quesos artesanales entre los sabores de O Ribeiro. Busca las preparaciones disponibles en la carta del día y pregunta por el tamaño de las raciones para organizar una comida que encaje entre las visitas. La propuesta concreta dependerá de cada cocina." },
+  { titulo: "La cultura del Ribeiro", texto: "El vino ayuda a entender la historia comercial y el paisaje de esta comarca. Si te interesa conocerlo, consulta las propuestas de los establecimientos y de la ruta del vino, comprobando ubicación, reserva y qué incluye cada visita. Las bodegas situadas fuera del centro requieren un desplazamiento adicional al paseo monumental." },
+  { titulo: "Una pausa en el casco histórico", texto: "La Plaza Mayor y las calles próximas permiten situar la comida o una parada dulce durante el recorrido. Compara carta, precios y horarios antes de elegir, y reserva si quieres ajustar la visita a una hora concreta. Dedica margen a la sobremesa y a las compras: el tiempo a pie de Google Maps solo calcula los desplazamientos." },
+];
+export default function GastronomiaRibadavia({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "ribadavia"} aria-labelledby="gastronomia-ribadavia-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Ribadavia</p>
+    <h2 id="gastronomia-ribadavia-titulo" className="mt-3 text-3xl font-bold text-slate-900">Repostería sefardí y sabores de O Ribeiro en Ribadavia</h2>
+    <p className="mt-4 leading-7 text-slate-700">Combina el paseo por la judería, las iglesias y el castillo con una mesa en Ribadavia. Estas ideas se apoyan en Turismo municipal y Turismo de Galicia para acercarse a la tradición repostera y a la cocina de la comarca.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">{sabores.map(sabor => <div key={sabor.titulo}><h3 className="text-xl font-bold text-slate-900">{sabor.titulo}</h3><p className="mt-2 leading-7 text-slate-700">{sabor.texto}</p></div>)}</div>
+    <p className="mt-6 leading-7 text-slate-700">Consulta con la <a href="https://turismoribadavia.gal/es/contacto/" target="_blank" rel="noopener noreferrer" className={enlace}>oficina de turismo</a> las opciones de la comarca. Confirma carta y reserva con el local. Las comidas, compras, entradas y experiencias se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#ribadavia" className={enlace}>Ver Ribadavia en la guía gastronómica de España</Link> : <Link href="/que-hacer/ribadavia#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Ribadavia</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 14/12/2026: <a href="https://turismoribadavia.gal/es/visitas-para-todos-los-gustos/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo municipal · visitas y repostería hebrea</a> y <a href="https://blog.turismo.gal/ruta-de-o-ribeiro-vino-junto-al-rio-mino/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo de Galicia · ruta de O Ribeiro</a>. Los consejos para organizar la pausa son propuestas de Lugares Llenos.</p>
+  </section>;
+}
