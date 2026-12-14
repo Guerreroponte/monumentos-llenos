@@ -1,0 +1,19 @@
+import Link from "next/link";
+const sabores = [
+  { titulo: "Mollete para empezar", texto: "El mollete de Antequera es un pan blando asociado al desayuno y a otras comidas del día. Puedes pedirlo con aceite de oliva o elegir el acompañamiento que ofrezca el local. Confirma el tamaño y las opciones si quieres dejar espacio para seguir probando la cocina de la ciudad." },
+  { titulo: "Porra antequerana", texto: "Tomate, pan, aceite, ajo y pimiento verde forman parte de esta preparación fría y espesa. Pregunta por las guarniciones y la versión de la casa antes de pedir. Es una referencia del recetario local que puede encajar como pausa entre el museo, las plazas y las visitas de la parte alta." },
+  { titulo: "Pío antequerano", texto: "La información municipal describe una ensalada con naranja, bacalao, cebolleta, huevo cocido y aceitunas, aliñada con aceite de oliva. Cada establecimiento puede preparar su propia versión. Consulta la carta y los ingredientes disponibles durante tu visita." },
+  { titulo: "Bienmesabe y mantecados", texto: "El bienmesabe combina habitualmente almendra, huevos, bizcocho y cabello de ángel. Los mantecados completan la tradición dulce, con especial presencia en fechas navideñas. Pregunta por las elaboraciones de los obradores y revisa sus ingredientes si tienes restricciones alimentarias o quieres llevar dulces de recuerdo." },
+];
+export default function GastronomiaAntequera({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "antequera"} aria-labelledby="gastronomia-antequera-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Antequera</p>
+    <h2 id="gastronomia-antequera-titulo" className="mt-3 text-3xl font-bold text-slate-900">Mollete, porra y bienmesabe en Antequera</h2>
+    <p className="mt-4 leading-7 text-slate-700">Deja una pausa durante el paseo para acercarte a los sabores de Antequera. Estas propuestas se apoyan en la información gastronómica de Turismo municipal y sirven para orientar la elección de platos y productos.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">{sabores.map(sabor => <div key={sabor.titulo}><h3 className="text-xl font-bold text-slate-900">{sabor.titulo}</h3><p className="mt-2 leading-7 text-slate-700">{sabor.texto}</p></div>)}</div>
+    <p className="mt-6 leading-7 text-slate-700">Consulta los directorios municipales de restaurantes, cafeterías y pastelerías, y confirma ubicación, carta y reserva con el establecimiento. Ajusta la comida a los horarios de las visitas interiores. Las consumiciones y compras se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#antequera" className={enlace}>Ver Antequera en la guía gastronómica de España</Link> : <Link href="/que-hacer/antequera#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Antequera</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 14/12/2026: <a href="https://turismo.antequera.es/gastronomia/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo municipal · gastronomía</a>, <a href="https://turismo.antequera.es/platos-tipicos-de-antequera/" target="_blank" rel="noopener noreferrer" className={enlace}>platos típicos</a>, <a href="https://turismo.antequera.es/gastronomy/pio-antequerano/" target="_blank" rel="noopener noreferrer" className={enlace}>pío antequerano</a> y <a href="https://turismo.antequera.es/gastronomy/bienmesabe/" target="_blank" rel="noopener noreferrer" className={enlace}>bienmesabe</a>.</p>
+  </section>;
+}

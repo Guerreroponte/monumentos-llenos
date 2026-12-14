@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"antequera": {
+  "intro": "Antequera en un día: un paseo con subida a la parte alta, una fortaleza, patrimonio religioso y un museo junto a las plazas del centro. Esta propuesta reúne cinco fichas y una pausa para conocer la cocina local.",
+  "sections": [
+    [
+      "El Carmen, para empezar la mañana",
+      "Acércate a la [iglesia del Carmen](/lugar/iglesia-carmen-antequera) y confirma la apertura antes de entrar. El artesonado y los retablos permiten acercarse al patrimonio del templo. Los lunes, el horario turístico consultado no anuncia visita interior: organiza el recorrido con esa parada exterior si eliges ese día."
+    ],
+    [
+      "La Real Colegiata y la Alcazaba",
+      "Continúa hacia la [Real Colegiata de Santa María](/lugar/real-colegiata-santa-maria-antequera) y la [Alcazaba](/lugar/alcazaba-antequera). Hay desnivel y conviene reservar tiempo para ambas visitas. Comprueba la modalidad combinada antes de comprar entradas por separado y consulta los horarios especiales del día."
+    ],
+    [
+      "Coso Viejo y San Sebastián",
+      "Baja al [Museo de la Ciudad, en el Palacio de Nájera](/lugar/museo-ciudad-antequera), y contempla la Plaza del Coso Viejo. Después continúa hacia la [iglesia de San Sebastián](/lugar/iglesia-san-sebastian-antequera) y su plaza. Las notas publicadas corresponden al museo y a la parroquia; las plazas forman parte del paseo."
+    ],
+    [
+      "La pausa gastronómica y otras visitas",
+      "Busca mollete, porra antequerana, pío o bienmesabe según la carta. La sección gastronómica ofrece fuentes y consejos para elegir. Los Dólmenes y El Torcal merecen su propio tiempo y planificación de desplazamientos; este recorrido de cinco paradas se centra en el casco urbano."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · horarios actualizados",
+      "https://turismo.antequera.es/informacion-practica/antes-de-viajar/horarios-de-monumentos-de-antequera-informacion-actualizada/"
+    ],
+    [
+      "Turismo municipal · Alcazaba",
+      "https://turismo.antequera.es/puntos-de-interes/alcazaba/"
+    ],
+    [
+      "Turismo municipal · Real Colegiata",
+      "https://turismo.antequera.es/puntos-de-interes/real-colegiata-de-santa-maria-la-mayor/"
+    ],
+    [
+      "Turismo municipal · Museo de la Ciudad",
+      "https://turismo.antequera.es/puntos-de-interes/museo-de-la-ciudad-de-antequera/"
+    ],
+    [
+      "Turismo municipal · gastronomía",
+      "https://turismo.antequera.es/gastronomia/"
+    ]
+  ]
+},
 "lucena": {
   "intro": "Lucena en un día: prepara la reserva de la necrópolis judía y continúa por palacios, iglesias y un castillo que alberga el museo de la ciudad. Esta propuesta enlaza cinco lugares con una pausa para conocer la cocina lucentina.",
   "sections": [
