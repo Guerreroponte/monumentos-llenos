@@ -1,0 +1,19 @@
+import Link from "next/link";
+const sabores = [
+  { titulo: "Aceite DOP Priego de Córdoba", texto: "El aceite de oliva virgen extra es el hilo conductor del recetario local. Pregunta por el aceite que utiliza el establecimiento y, si quieres comprarlo, busca la identificación de la denominación de origen en el envase. Para una cata o visita a una almazara, confirma previamente reserva y desplazamiento." },
+  { titulo: "Salmorejo y remojón", texto: "Turismo municipal destaca el salmorejo y el remojón, elaborado con naranja, bacalao y aceite de oliva. Son dos ideas para preguntar por la cocina de la zona. La preparación y las guarniciones dependen del local, así que consulta los ingredientes y la carta del día al elegir." },
+  { titulo: "Guisos y cocina de temporada", texto: "El recetario municipal recoge rabo de toro, bacalao con AOVE y flamenquines, entre otras propuestas. El relleno de Carnaval se vincula a esa celebración. Tómalos como referencias de la cocina comarcal: confirma qué se prepara durante tu visita y si algún plato requiere encargo." },
+  { titulo: "Turrolate y productos para llevar", texto: "El turrolate es uno de los dulces identificados con Priego. Puedes buscarlo en los comercios de productos tradicionales y preguntar por su elaboración. Revisa los ingredientes si tienes restricciones alimentarias y escoge el formato que te convenga para probarlo o llevarlo de recuerdo." },
+];
+export default function GastronomiaPriegoDeCordoba({ ciudad = false }: { ciudad?: boolean }) {
+  const enlace = "font-semibold text-orange-800 underline underline-offset-4";
+  return <section id={ciudad ? "gastronomia" : "priego-de-cordoba"} aria-labelledby="gastronomia-priego-de-cordoba-titulo" className="scroll-mt-32 mt-20 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm sm:p-8">
+    <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Gastronomía por libre · Priego de Córdoba</p>
+    <h2 id="gastronomia-priego-de-cordoba-titulo" className="mt-3 text-3xl font-bold text-slate-900">Aceite de oliva, remojón y turrolate en Priego</h2>
+    <p className="mt-4 leading-7 text-slate-700">Deja una pausa entre monumentos y calles de la Villa para acercarte a la cocina de Priego y su comarca. Estas ideas se apoyan en el recetario de Turismo municipal y su información sobre productos tradicionales.</p>
+    <div className="mt-6 grid gap-6 sm:grid-cols-2">{sabores.map(sabor => <div key={sabor.titulo}><h3 className="text-xl font-bold text-slate-900">{sabor.titulo}</h3><p className="mt-2 leading-7 text-slate-700">{sabor.texto}</p></div>)}</div>
+    <p className="mt-6 leading-7 text-slate-700">Consulta el directorio de Turismo para elegir dónde comer y confirma carta, ubicación y reserva con el local. Distingue los establecimientos del casco urbano de los situados en las aldeas. Las comidas, compras y actividades de oleoturismo se pagan por separado.</p>
+    <p className="mt-5">{ciudad ? <Link href="/que-hacer/turismo-gastronomico-espana#priego-de-cordoba" className={enlace}>Ver Priego de Córdoba en la guía gastronómica de España</Link> : <Link href="/que-hacer/priego-de-cordoba#guia-local" className={enlace}>Ver la guía local y la ruta a pie de Priego de Córdoba</Link>}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">Fuentes consultadas el 14/12/2026: <a href="https://turismodepriego.com/recetas-tradicionales/" target="_blank" rel="noopener noreferrer" className={enlace}>Turismo municipal · recetas tradicionales</a>, <a href="https://turismodepriego.com/lugares/productos-tradicionales-4u/" target="_blank" rel="noopener noreferrer" className={enlace}>productos tradicionales</a> y <a href="https://turismodepriego.com/donde-comer/" target="_blank" rel="noopener noreferrer" className={enlace}>dónde comer</a>.</p>
+  </section>;
+}

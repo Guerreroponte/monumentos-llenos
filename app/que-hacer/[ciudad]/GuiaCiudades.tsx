@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"priego-de-cordoba": {
+  "intro": "Priego de Córdoba en un día: una fuente monumental, arquitectura civil, un castillo y las calles de la Villa permiten preparar una escapada a pie. Esta propuesta enlaza cinco lugares y una pausa para descubrir el aceite y la cocina de la Subbética.",
+  "sections": [
+    [
+      "La Fuente del Rey, al comienzo del paseo",
+      "Empieza en la [Fuente del Rey](/lugar/fuente-rey-priego-de-cordoba). Observa sus estanques y esculturas, y acércate también a la Fuente de la Salud, situada en el mismo recinto. Deja tiempo para rodear el conjunto antes de seguir hacia el centro."
+    ],
+    [
+      "Las Carnicerías y el castillo",
+      "Las [Carnicerías Reales](/lugar/carnicerias-reales-priego-de-cordoba) muestran la historia del antiguo mercado y matadero. Continúa al [castillo](/lugar/castillo-priego-de-cordoba), pero organiza las visitas interiores según la apertura del día. Comprueba la tarifa y si existe un bono que encaje con las visitas que quieras hacer."
+    ],
+    [
+      "La Asunción y las calles de la Villa",
+      "Acércate a la [Asunción](/lugar/iglesia-asuncion-priego-de-cordoba) y consulta la visita al Sagrario. Después recorre el [Barrio de la Villa](/lugar/barrio-villa-priego-de-cordoba), con una pausa en la plaza de San Antonio. Puedes seguir por sus calles hacia el Balcón del Adarve; el mapa de cinco paradas sitúa el punto del barrio, y ese pequeño paseo se añade al trazado calculado."
+    ],
+    [
+      "Una pausa para comer y conocer el aceite",
+      "Busca salmorejo, remojón o alguna de las propuestas de carne y pescado recogidas en el recetario municipal. El aceite DOP Priego de Córdoba y el turrolate permiten completar la escapada con productos locales. Consulta la carta y reserva con el establecimiento cuando sea necesario; las catas y visitas a productores se organizan por separado."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · Fuente del Rey",
+      "https://turismodepriego.com/lugares/fuente-del-rey/"
+    ],
+    [
+      "Turismo municipal · Castillo y Carnicerías",
+      "https://turismodepriego.com/wp-content/uploads/2026/05/folleto-castillo-sp.pdf"
+    ],
+    [
+      "Turismo municipal · Asunción",
+      "https://turismodepriego.com/lugares/iglesia-de-nuestra-senora-de-la-asuncion/"
+    ],
+    [
+      "Turismo municipal · Barrio de la Villa y Adarve",
+      "https://turismodepriego.com/lugares/barrio-de-la-villa-y-balcon-del-adarve/"
+    ],
+    [
+      "Turismo municipal · recetas tradicionales",
+      "https://turismodepriego.com/recetas-tradicionales/"
+    ]
+  ]
+},
 "alcala-la-real": {
   "intro": "Alcalá la Real en un día: empieza en la Fortaleza de la Mota y dedica el resto del paseo al centro, sus edificios históricos y la cocina local. Estas cinco paradas permiten preparar una escapada con visitas culturales y tiempo para sentarse a comer.",
   "sections": [
