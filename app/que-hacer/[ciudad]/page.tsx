@@ -1,3 +1,4 @@
+import { enlaceFicha } from "@/lib/ficha-navigation";
 import GastronomiaMondonedo from "../turismo-gastronomico-espana/GastronomiaMondonedo";
 import GastronomiaViveiro from "../turismo-gastronomico-espana/GastronomiaViveiro";
 import GastronomiaMonforteDeLemos from "../turismo-gastronomico-espana/GastronomiaMonforteDeLemos";
@@ -449,7 +450,7 @@ export default async function CiudadPage({
                 (evento) => (
                   <Link
                     key={evento.id}
-                    href={`/eventos/${evento.slug}`}
+                    href={enlaceFicha(`/eventos/${evento.slug}`, `/que-hacer/${ciudadSlug}${mostrarTodosLugares ? "?lugares=todos" : ""}#eventos`)}
                     className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                   >
                     <img
@@ -527,7 +528,7 @@ export default async function CiudadPage({
               (lugar) => (
                 <Link
                   key={lugar.id}
-                  href={`/lugar/${lugar.slug}`}
+                  href={enlaceFicha(`/lugar/${lugar.slug}`, `/que-hacer/${ciudadSlug}${mostrarTodosLugares ? "?lugares=todos" : ""}#lugares`)}
                   className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   <img

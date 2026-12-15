@@ -1,5 +1,6 @@
 "use client";
 
+import { etiquetaRegresoContexto } from "@/lib/ficha-navigation";
 import { formatearPrecio } from "@/lib/precio";
 import { separarDescripcionLugar, separarEnlaceCredito } from "@/lib/descripcion-lugar";
 import { Fragment, useRef, useState } from "react";
@@ -265,7 +266,7 @@ ${url}`;
           href={regreso}
           className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-orange-300 hover:text-orange-600"
         >
-          ← {ciudadDelMapa ? `Volver al mapa de ${ciudadDelMapa}` : vuelveAlMapa ? "Volver al mapa" : "Volver a Lugares Llenos"}
+          ← {etiquetaRegresoContexto(regreso) || (ciudadDelMapa ? `Volver al mapa de ${ciudadDelMapa}` : vuelveAlMapa ? "Volver al mapa" : "Volver a Lugares Llenos")}
         </a>
 
         <div className="overflow-hidden rounded-[28px] border border-orange-100 bg-white shadow-lg shadow-orange-100">

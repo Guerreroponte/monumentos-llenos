@@ -1,5 +1,6 @@
 "use client";
 
+import { etiquetaRegresoContexto } from "@/lib/ficha-navigation";
 import { formatearPrecio } from "@/lib/precio";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { diaMadrid, eventoVigente, etiquetaEnlace, faseComentariosEvento } from "@/lib/agenda-ui";
@@ -499,7 +500,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
             href={regreso}
             className="inline-flex rounded-full border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#475569] transition hover:bg-[#f8fafc]"
           >
-            ← Volver a eventos
+            ← {etiquetaRegresoContexto(regreso) || (regreso.startsWith("/eventos") ? "Volver a eventos" : "Volver a Lugares Llenos")}
           </Link>
         </div>
 

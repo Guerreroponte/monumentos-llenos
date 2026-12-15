@@ -1,3 +1,4 @@
+import { enlaceFicha } from "@/lib/ficha-navigation";
 import { getEntidades } from "@/lib/entidades-data";
 import EntidadesColaboradoras from "@/components/EntidadesColaboradoras";
 import { diaMadrid, fechaAgenda, filtroEventosVigentes } from "@/lib/agenda-ui";
@@ -115,18 +116,20 @@ function ColaboradorCard({
   eventosHref,
   eventos,
   hoy,
+  regreso,
 }: {
   colaborador: Colaborador;
   fichaHref?: string;
   eventosHref?: string;
   eventos: EventoColaborador[];
   hoy: string;
+  regreso: string;
 }) {
   const categoria = colaborador.categoria_colaborador || "sala";
   const logo = colaborador.logo_url || colaborador.logo;
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-orange-100 bg-white/95 shadow-lg shadow-orange-100">
+    <article id={`colaborador-${colaborador.id}`} className="scroll-mt-28 overflow-hidden rounded-3xl border border-orange-100 bg-white/95 shadow-lg shadow-orange-100">
       {colaborador.imagen && (
         <img
           src={colaborador.imagen}
@@ -192,7 +195,7 @@ function ColaboradorCard({
             <ul className="mt-2 divide-y divide-orange-100">
               {eventos.map(evento => (
                 <li key={evento.id}>
-                  <Link href={`/eventos/${evento.slug}`}
+                  <Link href={enlaceFicha(`/eventos/${evento.slug}`, `${regreso}#colaborador-${colaborador.id}`)}
                     className="block rounded-lg py-3 text-sm transition hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-orange-600">
                     <span className="block font-bold break-words">{evento.nombre} →</span>
                     <span className="mt-1 block text-xs leading-5 text-slate-600">
@@ -261,6 +264,10 @@ export default async function ColaboradoresPage({
   const params = await searchParams;
   const ciudadSeleccionada = (typeof params.ciudad === "string" ? params.ciudad : "").trim();
   const nombreBuscado = (typeof params.nombre === "string" ? params.nombre : "").trim();
+  const filtrosRegreso = new URLSearchParams();
+  if (ciudadSeleccionada) filtrosRegreso.set("ciudad", ciudadSeleccionada);
+  if (nombreBuscado) filtrosRegreso.set("nombre", nombreBuscado);
+  const regreso = `/colaboradores${filtrosRegreso.size ? `?${filtrosRegreso}` : ""}`;
   const normalizarTexto = (texto: string) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().replace(/\s+/g, " ").toLowerCase();
   const { data, error } = await supabase
     .from("colaboradores")
@@ -380,6 +387,7 @@ export default async function ColaboradoresPage({
                   colaborador={colaborador}
                   eventos={eventosPorColaborador.get(colaborador.id) || []}
                   hoy={hoy}
+                  regreso={regreso}
                   fichaHref={
                     colaborador.slug
                       ? `/colaboradores/${colaborador.slug}`
@@ -414,6 +422,7 @@ export default async function ColaboradoresPage({
                   colaborador={colaborador}
                   eventos={eventosPorColaborador.get(colaborador.id) || []}
                   hoy={hoy}
+                  regreso={regreso}
                   fichaHref={
                     colaborador.slug
                       ? `/colaboradores/${colaborador.slug}`

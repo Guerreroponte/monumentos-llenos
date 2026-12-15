@@ -1,5 +1,8 @@
-// Solo se aceptan destinos locales del mapa o del listado de lugares.
+import { regresoContexto } from "./ficha-navigation.ts";
+// Destinos públicos de origen, mapa y listado de lugares.
 export function regresoLugares(valor?: string | string[]): string {
+  const contexto = regresoContexto(valor);
+  if (contexto) return contexto;
   if (typeof valor !== "string" || !/^\/(?:\?|#|$)/.test(valor)) return "/";
   try {
     const url = new URL(valor, "https://local.invalid");

@@ -1,5 +1,8 @@
-// Solo admite la agenda propia; nunca URLs externas ni otras rutas.
+import { regresoContexto } from "./ficha-navigation.ts";
+// Agenda y secciones públicas de origen; nunca URLs externas.
 export function regresoEventos(valor?: string | string[]) {
+  const contexto = regresoContexto(valor);
+  if (contexto) return contexto;
   if (typeof valor !== "string" || !/^\/eventos(?:[?#]|$)/.test(valor)) return "/eventos";
   try {
     const url = new URL(valor, "https://www.monumentosllenos.com");

@@ -1,3 +1,4 @@
+import { enlaceFicha } from "@/lib/ficha-navigation";
 import { formatearPrecio } from "@/lib/precio";
 import type { Metadata } from "next";
 import { diaMadrid, eventoVigente, filtroEventosVigentes } from "@/lib/agenda-ui";
@@ -356,7 +357,7 @@ export default async function ColaboradorPage({
                 return (
                   <Link
                     key={evento.id}
-                    href={evento.slug ? `/eventos/${evento.slug}` : "/eventos"}
+                    href={evento.slug ? enlaceFicha(`/eventos/${evento.slug}`, `/colaboradores/${colaborador.slug}#proximos-eventos`) : "/eventos"}
                     className="group overflow-hidden rounded-[28px] border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100"
                   >
                     {evento.imagen ? (

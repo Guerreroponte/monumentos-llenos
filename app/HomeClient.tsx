@@ -1,5 +1,6 @@
 "use client";
 
+import { enlaceFicha } from "@/lib/ficha-navigation";
 import { formatearPrecio } from "@/lib/precio";
 import BusquedaGlobalForm from "@/components/BusquedaGlobalForm";
 import { resumenLugar } from "@/lib/descripcion-lugar";
@@ -502,6 +503,14 @@ export default function Home({ initialData, entidades }: { initialData: HomeInit
       }))
       .slice(0, 6);
   }, [comentariosEventosConFoto, monumentos]);
+
+  function regresoInicio(ancla = "") {
+    const params = new URLSearchParams();
+    if (busquedaNombre) params.set("lugar", busquedaNombre);
+    if (busquedaCiudad) params.set("ciudad", busquedaCiudad);
+    if (paginaActual > 1) params.set("paginaLugares", String(paginaActual));
+    return `/${params.size ? `?${params}` : ""}${ancla}`;
+  }
 
   const heroItems = useMemo<HeroItemUI[]>(() => {
     const itemsFotos: HeroItemUI[] = fotosReales.map((item) => ({
@@ -1006,7 +1015,7 @@ ${url}`;
                   return (
                     <Link
                       key={`hero-${index}-${item.id}`}
-                      href={item.href}
+                      href={enlaceFicha(item.href, regresoInicio())}
                       className={`group relative overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-xl shadow-orange-100/70 transition hover:-translate-y-0.5 ${
                         index === 0 ? "col-span-2 aspect-[16/9]" : "aspect-square"
                       }`}
@@ -1103,7 +1112,7 @@ ${url}`;
             {eventosHoy.length > 0 ? (
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {eventosHoy.map((evento) => {
-                  const hrefEvento = evento.slug ? `/eventos/${evento.slug}` : "/eventos";
+                  const hrefEvento = evento.slug ? enlaceFicha(`/eventos/${evento.slug}`, regresoInicio("#hoy-mismo")) : "/eventos";
                   const totalComentariosEvento = evento.comentarios_eventos?.length || 0;
 
                   return (
@@ -1277,7 +1286,7 @@ ${url}`;
             {fotosReales.map((item, index) => (
               <Link
                 key={item.id}
-                href={item.href}
+                href={enlaceFicha(item.href, regresoInicio("#asi-estan-los-planes"))}
                 className={`group overflow-hidden rounded-[30px] border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100 ${
                   index === 0 ? "md:col-span-2 xl:col-span-2" : ""
                 }`}
@@ -1388,104 +1397,7 @@ ${url}`;
           <p className="mb-5 text-slate-600">Encuentra tu próximo plan en una sola búsqueda, con los resultados separados por tipo.</p>
           <BusquedaGlobalForm id="busqueda-global-inicio" />
         </div>
-        <div className="relative overflow-hidden rounded-[34px] border border-orange-100 bg-gradient-to-br from-white via-orange-50 to-amber-50 p-6 shadow-xl shadow-orange-100/60 sm:p-8">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-orange-300/20 blur-3xl" />
-          <div className="relative grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="text-sm font-black uppercase tracking-[0.22em] text-orange-500">🔎 Encuentra tu siguiente sitio</p>
-              <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Filtrar lugares de la comunidad</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-600">Filtra la comunidad por nombre o ciudad y salta directamente a lo que te interesa.</p>
-            </div>
 
-            <div className="grid items-start gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-orange-100 bg-white p-2 shadow-sm">
-                <div className="flex items-center gap-3 px-3">
-                  <span className="text-xl">📍</span>
-                  <input type="text" value={busquedaNombre} onChange={(e) => { setBusquedaNombre(e.target.value); setPaginaActual(1); }} placeholder="Buscar lugar..." className="w-full bg-transparent py-3 outline-none placeholder:text-slate-400" />
-                </div>
-              </div>
-              <div
-                className="rounded-2xl border border-orange-100 bg-white p-2 shadow-sm"
-                onBlur={(e) => {
-                  if (!e.currentTarget.contains(e.relatedTarget)) {
-                    setSugerenciasLugaresAbiertas(false);
-                    setIndiceCiudadLugar(-1);
-                  }
-                }}
-              >
-                <div className="flex items-center gap-3 px-3">
-                  <span aria-hidden="true" className="text-xl">🏙️</span>
-                  <input
-                    type="text"
-                    role="combobox"
-                    aria-label="Buscar ciudad de los lugares"
-                    aria-autocomplete="list"
-                    aria-expanded={mostrarSugerenciasLugares}
-                    aria-controls={mostrarSugerenciasLugares ? "ciudades-lugares" : undefined}
-                    aria-activedescendant={mostrarSugerenciasLugares && indiceCiudadLugar >= 0 ? `ciudad-lugar-${indiceCiudadLugar}` : undefined}
-                    autoComplete="off"
-                    value={busquedaCiudad}
-                    onChange={(e) => {
-                      setBusquedaciudad(e.target.value);
-                      setPaginaActual(1);
-                      setSugerenciasLugaresAbiertas(true);
-                      setIndiceCiudadLugar(-1);
-                    }}
-                    onFocus={() => setSugerenciasLugaresAbiertas(true)}
-                    onKeyDown={(e) => {
-                      if (e.nativeEvent.isComposing) return;
-                      if (e.key === "Escape") {
-                        setSugerenciasLugaresAbiertas(false);
-                        setIndiceCiudadLugar(-1);
-                      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && sugerenciasLugares.length) {
-                        e.preventDefault();
-                        setSugerenciasLugaresAbiertas(true);
-                        setIndiceCiudadLugar((actual) => {
-                          if (!mostrarSugerenciasLugares || actual < 0) return e.key === "ArrowDown" ? 0 : sugerenciasLugares.length - 1;
-                          return (actual + (e.key === "ArrowDown" ? 1 : -1) + sugerenciasLugares.length) % sugerenciasLugares.length;
-                        });
-                      } else if (e.key === "Enter" && mostrarSugerenciasLugares && indiceCiudadLugar >= 0 && indiceCiudadLugar < sugerenciasLugares.length) {
-                        e.preventDefault();
-                        seleccionarCiudadLugar(sugerenciasLugares[indiceCiudadLugar]);
-                      }
-                    }}
-                    placeholder="Buscar ciudad..."
-                    className="w-full bg-transparent py-3 outline-none placeholder:text-slate-400"
-                  />
-                </div>
-                {mostrarSugerenciasLugares && (
-                  <ul id="ciudades-lugares" role="listbox" aria-label="Ciudades con lugares" className="mt-2 border-t border-orange-100 pt-2">
-                    {sugerenciasLugares.map((ciudad, indice) => (
-                      <li key={ciudad} role="presentation">
-                        <button
-                          id={`ciudad-lugar-${indice}`}
-                          type="button"
-                          role="option"
-                          aria-selected={indiceCiudadLugar === indice}
-                          tabIndex={-1}
-                          onPointerDown={(e) => { if (e.pointerType === "mouse") e.preventDefault(); }}
-                          onClick={() => seleccionarCiudadLugar(ciudad)}
-                          className={`min-h-11 w-full rounded-xl px-3 py-2 text-left font-semibold hover:bg-orange-50 ${indiceCiudadLugar === indice ? "bg-orange-50 text-orange-700" : "text-slate-700"}`}
-                        >
-                          {ciudad}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              <a
-                href="#lugares"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3 text-sm font-black text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 sm:col-span-2"
-              >
-                <span aria-live="polite" aria-atomic="true">
-                  Ver {monumentosFiltrados.length} {monumentosFiltrados.length === 1 ? "resultado" : "resultados"}
-                </span>
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ÚLTIMAS EXPERIENCIAS */}
@@ -1636,6 +1548,106 @@ ${url}`;
             {monumentosFiltrados.length} lugar(es)
           </div>
         </div>
+
+        <div className="mb-6 relative overflow-hidden rounded-[34px] border border-orange-100 bg-gradient-to-br from-white via-orange-50 to-amber-50 p-6 shadow-xl shadow-orange-100/60 sm:p-8">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-orange-300/20 blur-3xl" />
+          <div className="relative grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+              <p className="text-sm font-black uppercase tracking-[0.22em] text-orange-500">🔎 Encuentra tu siguiente sitio</p>
+              <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Filtrar lugares de la comunidad</h2>
+              <p className="mt-3 text-sm leading-6 text-slate-600">Filtra la comunidad por nombre o ciudad y salta directamente a lo que te interesa.</p>
+            </div>
+
+            <div className="grid items-start gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-orange-100 bg-white p-2 shadow-sm">
+                <div className="flex items-center gap-3 px-3">
+                  <span className="text-xl">📍</span>
+                  <input type="text" value={busquedaNombre} onChange={(e) => { setBusquedaNombre(e.target.value); setPaginaActual(1); }} aria-label="Buscar lugar por nombre" placeholder="Buscar lugar..." className="w-full bg-transparent py-3 outline-none placeholder:text-slate-400" />
+                </div>
+              </div>
+              <div
+                className="rounded-2xl border border-orange-100 bg-white p-2 shadow-sm"
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) {
+                    setSugerenciasLugaresAbiertas(false);
+                    setIndiceCiudadLugar(-1);
+                  }
+                }}
+              >
+                <div className="flex items-center gap-3 px-3">
+                  <span aria-hidden="true" className="text-xl">🏙️</span>
+                  <input
+                    type="text"
+                    role="combobox"
+                    aria-label="Buscar ciudad de los lugares"
+                    aria-autocomplete="list"
+                    aria-expanded={mostrarSugerenciasLugares}
+                    aria-controls={mostrarSugerenciasLugares ? "ciudades-lugares" : undefined}
+                    aria-activedescendant={mostrarSugerenciasLugares && indiceCiudadLugar >= 0 ? `ciudad-lugar-${indiceCiudadLugar}` : undefined}
+                    autoComplete="off"
+                    value={busquedaCiudad}
+                    onChange={(e) => {
+                      setBusquedaciudad(e.target.value);
+                      setPaginaActual(1);
+                      setSugerenciasLugaresAbiertas(true);
+                      setIndiceCiudadLugar(-1);
+                    }}
+                    onFocus={() => setSugerenciasLugaresAbiertas(true)}
+                    onKeyDown={(e) => {
+                      if (e.nativeEvent.isComposing) return;
+                      if (e.key === "Escape") {
+                        setSugerenciasLugaresAbiertas(false);
+                        setIndiceCiudadLugar(-1);
+                      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && sugerenciasLugares.length) {
+                        e.preventDefault();
+                        setSugerenciasLugaresAbiertas(true);
+                        setIndiceCiudadLugar((actual) => {
+                          if (!mostrarSugerenciasLugares || actual < 0) return e.key === "ArrowDown" ? 0 : sugerenciasLugares.length - 1;
+                          return (actual + (e.key === "ArrowDown" ? 1 : -1) + sugerenciasLugares.length) % sugerenciasLugares.length;
+                        });
+                      } else if (e.key === "Enter" && mostrarSugerenciasLugares && indiceCiudadLugar >= 0 && indiceCiudadLugar < sugerenciasLugares.length) {
+                        e.preventDefault();
+                        seleccionarCiudadLugar(sugerenciasLugares[indiceCiudadLugar]);
+                      }
+                    }}
+                    placeholder="Buscar ciudad..."
+                    className="w-full bg-transparent py-3 outline-none placeholder:text-slate-400"
+                  />
+                </div>
+                {mostrarSugerenciasLugares && (
+                  <ul id="ciudades-lugares" role="listbox" aria-label="Ciudades con lugares" className="mt-2 border-t border-orange-100 pt-2">
+                    {sugerenciasLugares.map((ciudad, indice) => (
+                      <li key={ciudad} role="presentation">
+                        <button
+                          id={`ciudad-lugar-${indice}`}
+                          type="button"
+                          role="option"
+                          aria-selected={indiceCiudadLugar === indice}
+                          tabIndex={-1}
+                          onPointerDown={(e) => { if (e.pointerType === "mouse") e.preventDefault(); }}
+                          onClick={() => seleccionarCiudadLugar(ciudad)}
+                          className={`min-h-11 w-full rounded-xl px-3 py-2 text-left font-semibold hover:bg-orange-50 ${indiceCiudadLugar === indice ? "bg-orange-50 text-orange-700" : "text-slate-700"}`}
+                        >
+                          {ciudad}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <a
+                href="#resultados-lugares"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3 text-sm font-black text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 sm:col-span-2"
+              >
+                <span aria-live="polite" aria-atomic="true">
+                  Ver {monumentosFiltrados.length} {monumentosFiltrados.length === 1 ? "resultado" : "resultados"}
+                </span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div id="resultados-lugares" className="scroll-mt-28" />
 
         {(busquedaNombre || busquedaCiudad) && (
           <div aria-label="Filtros de lugares activos" className="mb-5 flex flex-wrap items-center gap-2 text-sm">
