@@ -212,7 +212,7 @@ test('grouped categories preserve old exact filters and safely label ticket link
   assert(!coincideTipo('Música','Concierto'));
   assert(coincideTipo('Concierto','Concierto'));
   assert.equal(etiquetaEnlace('https://entradium.com/en/events/swing'), 'Ver entradas');
-  assert.equal(etiquetaEnlace('https://entradium.com.ejemplo.org'), 'Consultar programación');
+  assert.equal(etiquetaEnlace('https://entradium.com.ejemplo.org'), 'Consultar programación oficial');
 });
 
 test('place search validates pagination and preserves accents', () => {

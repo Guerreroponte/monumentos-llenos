@@ -208,6 +208,8 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
   const inputVideoRef = useRef<HTMLInputElement | null>(null);
 
   const evento = initialData.evento;
+  const urlAccion = evento.fever_url_afiliado?.trim() || evento.enlace?.trim() || "";
+  const etiquetaAccion = evento.fever_url_afiliado?.trim() ? "Ver entradas" : etiquetaEnlace(urlAccion);
   const tipo = evento.tipo?.trim();
   const subtipo = evento.subtipo?.trim();
   const mostrarTipo = tipo && tipo.toLocaleLowerCase("es") !== subtipo?.toLocaleLowerCase("es");
@@ -578,10 +580,10 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
               {evento.precio && <p className="font-semibold text-slate-800">💶 {formatearPrecio(evento.precio)}</p>}
               <div className="flex flex-wrap gap-2">
               {hoy && eventoVigente(evento.fecha_inicio, evento.fecha_fin, hoy) && (evento.fever_url_afiliado?.trim() || evento.enlace?.trim()) && (
-                <a href={evento.fever_url_afiliado?.trim() || evento.enlace!.trim()}
+                <a href={urlAccion}
                   target="_blank" rel="noopener noreferrer sponsored"
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">
-                  {evento.fever_url_afiliado?.trim() ? "Ver entradas" : etiquetaEnlace(evento.enlace!)} ↗
+                  {etiquetaAccion} ↗
                 </a>
               )}
               {comoLlegar && (
@@ -705,10 +707,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
 
             {(() => {
               if (!hoy || !eventoVigente(evento.fecha_inicio, evento.fecha_fin, hoy)) return null;
-              const urlEntradas =
-                evento.fever_url_afiliado?.trim() ||
-                evento.enlace?.trim() ||
-                "";
+              const urlEntradas = urlAccion;
 
               const urlNormalizada = urlEntradas.toLowerCase();
 
@@ -737,16 +736,15 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
                   <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                     <div>
                       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#ea580c]">
-                        🎟️ Entradas recomendadas
+                        {etiquetaAccion === "Ver entradas" ? "🎟️ Entradas recomendadas" : "🔗 Disponibilidad y reservas"}
                       </p>
 
                       <h2 className="mt-3 text-2xl font-extrabold text-[#0f172a]">
-                        Reserva tus entradas
+                        {etiquetaAccion === "Ver entradas" ? "Entradas para este evento" : "Consulta disponibilidad"}
                       </h2>
 
                       <p className="mt-3 max-w-xl text-sm leading-6 text-[#475569]">
-                        Reserva tus entradas para este evento de forma rápida y
-                        segura con nuestros partners de experiencias.
+                        Consulta disponibilidad, precios y condiciones en la web del proveedor.
                       </p>
 
                       <p className="mt-2 text-xs font-semibold text-[#94a3b8]">
@@ -760,7 +758,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
                       rel="noopener noreferrer sponsored"
                       className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#f97316] px-6 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-[#ea580c] hover:shadow-lg"
                     >
-                      Ver entradas →
+                      {etiquetaAccion} →
                     </a>
                   </div>
                 </section>

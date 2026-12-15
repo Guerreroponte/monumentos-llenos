@@ -42,10 +42,24 @@ export function coincideTipo(tipo: string, filtro: string) {
   return !filtro || (filtro.startsWith('grupo:') ? grupoTipo(tipo) === filtro.slice(6) : tipo === filtro);
 }
 export function etiquetaEnlace(enlace: string) {
+  const programacion = "Consultar programación oficial";
   try {
-    const host = new URL(enlace).hostname.toLowerCase();
-    return ['entradium.com', 'ticketmaster.es', 'ticketmaster.com', 'wegow.com', 'dice.fm', 'eventbrite.es', 'eventbrite.com'].some(d => host === d || host.endsWith('.' + d)) ? 'Ver entradas' : 'Consultar programación';
-  } catch { return 'Consultar programación'; }
+    const url = new URL(enlace);
+    if (!["http:", "https:"].includes(url.protocol)) return programacion;
+    const host = url.hostname.toLowerCase();
+    const pertenece = (dominio: string) => host === dominio || host.endsWith("." + dominio);
+    // Formulario de reserva de conciertos comprobado el 15-12-2026.
+    // «Reserva» en el título de una noticia o «inscripción» de expositores no acredita una reserva de público.
+    if (pertenece("cafecentralmadrid.com") && /^\/(?:en\/)?reservas\/?$/.test(url.pathname)
+      && url.searchParams.get("event")?.trim()) return "Reservar plaza";
+    if (["getyourguide.com", "getyourguide.es"].some(pertenece) && url.pathname !== "/") return "Reservar plaza";
+    if (pertenece("booking.com")) return "Ver alojamiento";
+    const ventaConocida = ["entradium.com", "ticketmaster.es", "ticketmaster.com", "wegow.com", "dice.fm", "eventbrite.es", "eventbrite.com"].some(pertenece);
+    const taquilla = pertenece("taquilla.com") && /^\/entradas\/[^/]+/.test(url.pathname);
+    const fever = (pertenece("feverup.com") && /^\/m\/\d+/.test(url.pathname))
+      || (pertenece("fever.pxf.io") && url.pathname !== "/");
+    return ventaConocida || taquilla || fever ? "Ver entradas" : programacion;
+  } catch { return programacion; }
 }
 
 // Calendarios editoriales: no inferir sesiones a partir de un intervalo o de texto libre.
