@@ -1,3 +1,4 @@
+import GastronomiaMonforteDeLemos from "../turismo-gastronomico-espana/GastronomiaMonforteDeLemos";
 import GastronomiaTui from "../turismo-gastronomico-espana/GastronomiaTui";
 import GastronomiaRibadavia from "../turismo-gastronomico-espana/GastronomiaRibadavia";
 import GastronomiaBetanzos from "../turismo-gastronomico-espana/GastronomiaBetanzos";
@@ -714,6 +715,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "monforte-de-lemos" && <GastronomiaMonforteDeLemos ciudad />}
         {ciudadSlug === "tui" && <GastronomiaTui ciudad />}
         {ciudadSlug === "ribadavia" && <GastronomiaRibadavia ciudad />}
         {ciudadSlug === "betanzos" && <GastronomiaBetanzos ciudad />}

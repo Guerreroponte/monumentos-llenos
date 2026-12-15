@@ -2,6 +2,57 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"monforte-de-lemos": {
+  "intro": "Monforte de Lemos en un día: cinco paradas desde la Torre del Homenaje hasta los Escolapios, pasando por Santa María da Régoa, el Puente Viejo y las Clarisas. Un paseo entre San Vicente y el río Cabe, con tiempo para sus museos y su cocina.",
+  "sections": [
+    [
+      "San Vicente y la Torre del Homenaje",
+      "Empieza por el exterior de la [Torre del Homenaje](/lugar/torre-homenaje-monforte-de-lemos). Turismo Ribeira Sacra publica un cierre temporal del interior: el paseo no promete subir ni entrar. Confirma las condiciones del entorno el día de la visita y contempla con calma el conjunto antes de comenzar la bajada."
+    ],
+    [
+      "Santa María da Régoa y el Puente Viejo",
+      "Baja por [Santa María da Régoa](/lugar/iglesia-santa-maria-regoa-monforte-de-lemos) y continúa hasta el [Puente Viejo](/lugar/puente-viejo-monforte-de-lemos), sobre el Cabe. Lleva calzado cómodo para las pendientes y los tramos de piedra. La iglesia se incluye como parada exterior; el interior depende de su apertura."
+    ],
+    [
+      "Las Clarisas y los Escolapios",
+      "El [Museo de Arte Sacro de las Clarisas](/lugar/convento-clarisas-museo-arte-sacro-monforte-de-lemos) y el [Colegio de Nuestra Señora de la Antigua](/lugar/colegio-nuestra-senora-antigua-monforte-de-lemos) tienen visitas con entrada. El museo cierra los lunes y los Escolapios ofrecen pases limitados en invierno. Consulta ambos horarios para decidir si puedes combinar los interiores el mismo día."
+    ],
+    [
+      "Empanadas, pulpo y larpeira",
+      "La gastronomía municipal destaca las empanadas, el pan, el pulpo á feira y la larpeira. Organiza una pausa entre las visitas, compara cartas y pregunta por las elaboraciones disponibles. La comida y las compras se pagan por separado, con precios y horarios propios de cada establecimiento."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · patrimonio",
+      "https://www.monfortedelemos.es/turismo/?q=es/node/6"
+    ],
+    [
+      "Turismo municipal · recorrido monumental",
+      "https://www.monfortedelemos.es/turismo/?q=es/node/423"
+    ],
+    [
+      "Turismo Ribeira Sacra · aviso de cierre de la torre",
+      "https://turismo.ribeirasacra.org/museo-torre-del-homenaje"
+    ],
+    [
+      "Clarisas · horarios oficiales",
+      "https://clarisasmonforte.es/es/contacto"
+    ],
+    [
+      "Xunta · Museo de Arte Sacro",
+      "https://museos.xunta.gal/es/museos/museo-arte-sacro-clarisas-monforte"
+    ],
+    [
+      "Escolapios · visitas oficiales",
+      "https://www.fundacioncolegionsdelaantigua.org/visita-a-la-zona-monumental/"
+    ],
+    [
+      "Turismo municipal · gastronomía",
+      "https://www.monfortedelemos.es/turismo/?q=es/gastronomia"
+    ]
+  ]
+},
 "tui": {
   "intro": "Tui en un día: cinco paradas desde Santo Domingo hasta el Miño, pasando por las Clarisas, la catedral y San Telmo. Recorre las calles del casco histórico con tiempo para las visitas y una pausa gastronómica.",
   "sections": [

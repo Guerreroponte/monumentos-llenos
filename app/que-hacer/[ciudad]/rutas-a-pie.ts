@@ -1,3 +1,4 @@
+import RutaMonforteDeLemos from "./RutaMonforteDeLemos";
 import RutaTui from "./RutaTui";
 import RutaRibadavia from "./RutaRibadavia";
 import RutaBetanzos from "./RutaBetanzos";
@@ -59,6 +60,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["monforte-de-lemos", { ciudad: "Monforte de Lemos", Componente: RutaMonforteDeLemos }],
   ["tui", { ciudad: "Tui", Componente: RutaTui }],
   ["ribadavia", { ciudad: "Ribadavia", Componente: RutaRibadavia }],
   ["betanzos", { ciudad: "Betanzos", Componente: RutaBetanzos }],
