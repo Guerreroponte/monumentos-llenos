@@ -1,5 +1,6 @@
 "use client";
 
+import { formatearPrecio } from "@/lib/precio";
 import BusquedaGlobalForm from "@/components/BusquedaGlobalForm";
 import { resumenLugar } from "@/lib/descripcion-lugar";
 import { intercalarCiudades } from "@/lib/lugares-diversidad";
@@ -1762,7 +1763,7 @@ ${url}`;
                           <div className="rounded-2xl bg-orange-50 px-4 py-3 text-sm">
                             <p className="text-slate-500">Acceso o precio</p>
                             <p className="mt-1 font-semibold text-slate-900">
-                              💶 {m.precio}
+                              💶 {formatearPrecio(m.precio)}
                             </p>
                           </div>
 

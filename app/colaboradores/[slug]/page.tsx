@@ -1,3 +1,4 @@
+import { formatearPrecio } from "@/lib/precio";
 import type { Metadata } from "next";
 import { diaMadrid, eventoVigente, filtroEventosVigentes } from "@/lib/agenda-ui";
 import Link from "next/link";
@@ -399,7 +400,7 @@ export default async function ColaboradorPage({
                           {evento.hora_inicio && (
                             <span>🕒 {evento.hora_inicio.slice(0, 5)}</span>
                           )}
-                          {evento.precio && <span>🎟️ {evento.precio}</span>}
+                          {evento.precio && <span>🎟️ {formatearPrecio(evento.precio)}</span>}
                         </div>
                       )}
 

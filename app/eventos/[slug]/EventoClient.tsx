@@ -1,5 +1,6 @@
 "use client";
 
+import { formatearPrecio } from "@/lib/precio";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { diaMadrid, eventoVigente, etiquetaEnlace, faseComentariosEvento } from "@/lib/agenda-ui";
 import Link from "next/link";
@@ -573,7 +574,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
                   ? ` - ${formatearHora(evento.hora_fin)}`
                   : ""}
               </p>
-              {evento.precio && <p className="font-semibold text-slate-800">💶 {evento.precio}</p>}
+              {evento.precio && <p className="font-semibold text-slate-800">💶 {formatearPrecio(evento.precio)}</p>}
               <div className="flex flex-wrap gap-2">
               {hoy && eventoVigente(evento.fecha_inicio, evento.fecha_fin, hoy) && (evento.fever_url_afiliado?.trim() || evento.enlace?.trim()) && (
                 <a href={evento.fever_url_afiliado?.trim() || evento.enlace!.trim()}

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatearPrecio } from "@/lib/precio";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SelectorCiudad from "@/components/SelectorCiudad";
 import Link from "next/link";
@@ -497,7 +498,7 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
                   )}
 
                   <p className="mt-3 line-clamp-2 text-sm font-semibold text-[#334155]">
-                    {evento.precio || "Consultar precio"}
+                    {formatearPrecio(evento.precio)}
                   </p>
                   {evento.comentariosCount > 0 && (
                     <p className="mt-2 text-xs text-[#64748b]">{textoComentarios(evento.comentariosCount)}</p>

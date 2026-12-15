@@ -1,5 +1,6 @@
 "use client";
 
+import { formatearPrecio } from "@/lib/precio";
 import { separarDescripcionLugar, separarEnlaceCredito } from "@/lib/descripcion-lugar";
 import { Fragment, useRef, useState } from "react";
 import Link from "next/link";
@@ -321,7 +322,7 @@ ${url}`;
               <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
                 {[
                   [lugar.rating_fuente === "Google Maps" ? "Valoración de Google Maps" : "Valoración", lugar.rating == null ? "Sin valoración" : `⭐ ${lugar.rating}`],
-                  ["Acceso o precio", lugar.precio?.trim() || "Precio por confirmar"],
+                  ["Acceso o precio", formatearPrecio(lugar.precio, "Precio por confirmar")],
                   ["Acepta mascotas", lugar.acepta_mascotas],
                   ["Parking cerca", lugar.parking_cerca],
                   ["Acceso en coche", lugar.acceso_coche],

@@ -1,3 +1,4 @@
+import { formatearPrecio } from "@/lib/precio";
 import ExplorarBusqueda from "./ExplorarBusqueda";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -60,7 +61,7 @@ export default async function BuscarPage({ searchParams }: { searchParams: Promi
         </section>
         <section id="eventos" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
           <h2 className="text-2xl font-bold">Eventos próximos y en curso</h2>
-          {eventos.items.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-2">{eventos.items.map(e => <li key={e.id}><Link className="block h-full rounded-2xl border border-orange-100 p-4 hover:bg-orange-50" href={`/eventos/${encodeURIComponent(e.slug || e.id)}`}><h3 className="font-bold text-orange-700">{e.nombre}</h3><p className="mt-2 text-sm text-slate-700">{nombreCiudad(e.ciudad)} · {fechaAgenda(e.fecha_inicio, e.fecha_fin, datos.hoy)}</p><p className="mt-1 text-sm text-slate-600">{e.ubicacion_detalle}</p><p className="mt-2 text-sm font-semibold">{e.hora_inicio ? `${e.hora_inicio.slice(0, 5)} · ` : ""}{e.precio || "Consultar precio"}</p><span className="mt-3 block text-sm font-semibold text-orange-700">Ver evento →</span></Link></li>)}</ul> : vacio("eventos vigentes", datos.eventos.status === "rejected")}
+          {eventos.items.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-2">{eventos.items.map(e => <li key={e.id}><Link className="block h-full rounded-2xl border border-orange-100 p-4 hover:bg-orange-50" href={`/eventos/${encodeURIComponent(e.slug || e.id)}`}><h3 className="font-bold text-orange-700">{e.nombre}</h3><p className="mt-2 text-sm text-slate-700">{nombreCiudad(e.ciudad)} · {fechaAgenda(e.fecha_inicio, e.fecha_fin, datos.hoy)}</p><p className="mt-1 text-sm text-slate-600">{e.ubicacion_detalle}</p><p className="mt-2 text-sm font-semibold">{e.hora_inicio ? `${e.hora_inicio.slice(0, 5)} · ` : ""}{formatearPrecio(e.precio)}</p><span className="mt-3 block text-sm font-semibold text-orange-700">Ver evento →</span></Link></li>)}</ul> : vacio("eventos vigentes", datos.eventos.status === "rejected")}
           {paginacion("eventos", eventos)}
         </section>
         <section id="lugares" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
