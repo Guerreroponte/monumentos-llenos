@@ -1,3 +1,4 @@
+import RutaViveiro from "./RutaViveiro";
 import RutaMonforteDeLemos from "./RutaMonforteDeLemos";
 import RutaTui from "./RutaTui";
 import RutaRibadavia from "./RutaRibadavia";
@@ -60,6 +61,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["viveiro", { ciudad: "Viveiro", Componente: RutaViveiro }],
   ["monforte-de-lemos", { ciudad: "Monforte de Lemos", Componente: RutaMonforteDeLemos }],
   ["tui", { ciudad: "Tui", Componente: RutaTui }],
   ["ribadavia", { ciudad: "Ribadavia", Componente: RutaRibadavia }],

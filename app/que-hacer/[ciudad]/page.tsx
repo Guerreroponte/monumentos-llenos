@@ -1,3 +1,4 @@
+import GastronomiaViveiro from "../turismo-gastronomico-espana/GastronomiaViveiro";
 import GastronomiaMonforteDeLemos from "../turismo-gastronomico-espana/GastronomiaMonforteDeLemos";
 import GastronomiaTui from "../turismo-gastronomico-espana/GastronomiaTui";
 import GastronomiaRibadavia from "../turismo-gastronomico-espana/GastronomiaRibadavia";
@@ -715,6 +716,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "viveiro" && <GastronomiaViveiro ciudad />}
         {ciudadSlug === "monforte-de-lemos" && <GastronomiaMonforteDeLemos ciudad />}
         {ciudadSlug === "tui" && <GastronomiaTui ciudad />}
         {ciudadSlug === "ribadavia" && <GastronomiaRibadavia ciudad />}

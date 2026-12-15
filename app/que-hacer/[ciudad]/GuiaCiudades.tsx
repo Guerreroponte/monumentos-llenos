@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"viveiro": {
+  "intro": "Viveiro en un día: cinco paradas entre la ría y el casco histórico, desde el puente de la Misericordia hasta la Gruta de Lourdes. Recorre la Puerta de Carlos V, San Francisco y Santa María do Campo con tiempo para sus calles y su gastronomía.",
+  "sections": [
+    [
+      "El puente y la entrada a la ciudad",
+      "Empieza junto al [Puente de la Misericordia](/lugar/puente-misericordia-viveiro) y continúa por la [Puerta de Carlos V](/lugar/puerta-carlos-v-viveiro). Son dos referencias para entender la relación entre la ría y el antiguo recinto amurallado. La ruta propone sus espacios exteriores; una prolongación hacia la otra orilla añade distancia."
+    ],
+    [
+      "San Francisco y la Semana Santa",
+      "Acércate a la [Iglesia de San Francisco](/lugar/iglesia-san-francisco-viveiro). El conjunto alberga en los claustros una exposición de pasos de Semana Santa. Consulta por separado la apertura del templo y las condiciones de la exposición, sin dar por hecho que ambos espacios pueden visitarse a la vez."
+    ],
+    [
+      "Santa María y la Gruta de Lourdes",
+      "Continúa hacia [Santa María do Campo](/lugar/iglesia-santa-maria-do-campo-viveiro) y la [Gruta de Lourdes](/lugar/gruta-lourdes-viveiro), junto a las Concepcionistas. Hay pendientes y empedrado en el casco antiguo. Respeta el culto y la clausura; el paseo no implica acceso libre al convento."
+    ],
+    [
+      "Sabores de la ría y repostería local",
+      "La guía municipal destaca pescados, mariscos, empanadas y pastelones, además de su tradición repostera. Pregunta por la merluza del pincho, las tartas y los dulces disponibles. El pan de los Apóstoles está ligado a la Semana Santa; no se presupone su venta durante todo el año. Las comidas y compras se organizan por libre."
+    ]
+  ],
+  "sources": [
+    [
+      "Concello · guía turística en español",
+      "https://viveiro.gal/storage/GUIA-GENERICA-CASTELLANO.pdf"
+    ],
+    [
+      "Diputación de Lugo · Viveiro",
+      "https://turismo.deputacionlugo.gal/es/conece/cidades/viveiro"
+    ],
+    [
+      "A Mariña · Puente de la Misericordia",
+      "https://amarinalucense.gal/es/el-puente-mayor-o-de-la-misericordia?wca=1"
+    ],
+    [
+      "A Mariña · Concepcionistas y Gruta de Lourdes",
+      "https://amarinalucense.gal/es/convento-de-las-concepcionistas-y-gruta-de-lourdes"
+    ]
+  ]
+},
 "monforte-de-lemos": {
   "intro": "Monforte de Lemos en un día: cinco paradas desde la Torre del Homenaje hasta los Escolapios, pasando por Santa María da Régoa, el Puente Viejo y las Clarisas. Un paseo entre San Vicente y el río Cabe, con tiempo para sus museos y su cocina.",
   "sections": [
