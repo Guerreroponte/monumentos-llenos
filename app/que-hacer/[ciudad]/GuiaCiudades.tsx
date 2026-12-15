@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"mondonedo": {
+  "intro": "Mondoñedo en un día: cinco paradas desde los Remedios hasta el barrio de Os Muíños, pasando por el hospital histórico, la catedral y Fonte Vella. Un paseo por su memoria episcopal, sus calles y su tradición de hornos y repostería.",
+  "sections": [
+    [
+      "Los Remedios y el hospital histórico",
+      "Comienza por el [Santuario de los Remedios](/lugar/santuario-remedios-mondonedo) y continúa hacia el [Hospital de San Pablo](/lugar/hospital-san-pablo-mondonedo). La propuesta permite contemplar sus exteriores y el entorno de la alameda. El hospital mantiene una función asistencial: el paseo no da acceso a sus dependencias."
+    ],
+    [
+      "La catedral y su plaza",
+      "Dedica una pausa a la [Catedral de la Asunción](/lugar/catedral-asuncion-mondonedo). El gestor publica una tarifa cultural general de 7 euros con audioguía, pero el calendario de invierno debe confirmarse. La apertura por culto o para el belén no garantiza la disponibilidad de todo el recorrido turístico. Consulta fecha, modalidad y espacios incluidos antes de ir."
+    ],
+    [
+      "Fonte Vella y el barrio de Os Muíños",
+      "Acércate a [Fonte Vella](/lugar/fonte-vella-mondonedo) y continúa hasta el [Puente del Pasatiempo](/lugar/puente-pasatiempo-mondonedo). Este final del paseo enlaza el centro histórico con el entorno de los antiguos molinos y talleres. Lleva calzado cómodo para pendientes y piedra; la historia del mariscal Pardo de Cela asociada al puente se presenta como leyenda."
+    ],
+    [
+      "Tarta de Mondoñedo, pan y empanadas",
+      "La guía de Turismo de Galicia destaca la tradición de los hornos, el pan, las empanadas y la tarta de Mondoñedo. Organiza una pausa entre las visitas y pregunta por las elaboraciones disponibles. Las comidas y las compras se pagan por separado, con precios y horarios propios de cada establecimiento."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Galicia · paseo por Mondoñedo",
+      "https://www.turismo.gal/osdam/filestore/1/6/4/6/7_85d01a10d18b8f3/16467_af9c25ddde661a8.pdf"
+    ],
+    [
+      "Diputación de Lugo · Mondoñedo",
+      "https://turismo.deputacionlugo.gal/es/conece/cidades/mondonedo"
+    ],
+    [
+      "Diócesis · propuesta navideña de la catedral",
+      "https://mondonedoferrol.org/la-catedral-de-mondonedo-inaugurara-el-5-de-diciembre-su-propuesta-navidena/"
+    ],
+    [
+      "Catedral · visita cultural y tarifas",
+      "https://xn--catedralmondoedo-jub.com/visita-cultural/"
+    ]
+  ]
+},
 "viveiro": {
   "intro": "Viveiro en un día: cinco paradas entre la ría y el casco histórico, desde el puente de la Misericordia hasta la Gruta de Lourdes. Recorre la Puerta de Carlos V, San Francisco y Santa María do Campo con tiempo para sus calles y su gastronomía.",
   "sections": [

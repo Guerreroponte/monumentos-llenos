@@ -1,3 +1,4 @@
+import GastronomiaMondonedo from "../turismo-gastronomico-espana/GastronomiaMondonedo";
 import GastronomiaViveiro from "../turismo-gastronomico-espana/GastronomiaViveiro";
 import GastronomiaMonforteDeLemos from "../turismo-gastronomico-espana/GastronomiaMonforteDeLemos";
 import GastronomiaTui from "../turismo-gastronomico-espana/GastronomiaTui";
@@ -716,6 +717,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "mondonedo" && <GastronomiaMondonedo ciudad />}
         {ciudadSlug === "viveiro" && <GastronomiaViveiro ciudad />}
         {ciudadSlug === "monforte-de-lemos" && <GastronomiaMonforteDeLemos ciudad />}
         {ciudadSlug === "tui" && <GastronomiaTui ciudad />}
