@@ -144,6 +144,8 @@ export type EventoUI = {
   ciudad: string;
   fecha_inicio?: string | null;
   fecha_fin?: string | null;
+  hora_inicio?: string | null;
+  precio?: string | null;
   descripcion?: string | null;
   tipo?: string | null;
   imagen?: string | null;
@@ -354,7 +356,7 @@ export async function cargarEventosHoy(client: SupabaseClient = supabase) {
     for (let offset = 0; ; offset += tamano) {
       const { data, error } = await client
         .from("eventos")
-        .select(`id,nombre,ciudad,fecha_inicio,fecha_fin,descripcion,tipo,imagen,slug,comentarios_eventos ( id )`)
+        .select(`id,nombre,ciudad,fecha_inicio,fecha_fin,hora_inicio,precio,descripcion,tipo,imagen,slug,comentarios_eventos ( id )`)
         .lte("fecha_inicio", hoy)
         .or(`fecha_fin.gte.${hoy},and(fecha_fin.is.null,fecha_inicio.eq.${hoy})`)
         .eq("reportado", false)

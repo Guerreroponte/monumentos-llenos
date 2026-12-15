@@ -1139,7 +1139,11 @@ ${url}`;
                           <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600">{getTextoComentariosEvento(totalComentariosEvento)}</span>
                         </div>
                         <h3 className="mt-4 line-clamp-2 text-xl font-black leading-tight text-slate-950">{evento.nombre}</h3>
-                        <p className="mt-2 text-sm font-bold text-slate-500">📍 {evento.ciudad}</p>
+                        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold text-slate-600">
+                          <p>📍 {evento.ciudad}</p>
+                          <p>🕒 {evento.hora_inicio?.slice(0, 5) || "Horario por confirmar"}</p>
+                          <p className="w-full break-words leading-6">🎟️ {formatearPrecio(evento.precio)}</p>
+                        </div>
                         <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-600">{evento.descripcion || "Plan publicado para hoy en la comunidad."}</p>
                         <div className="mt-5 inline-flex items-center gap-2 text-sm font-black text-orange-600">Ver evento <span className="transition group-hover:translate-x-1">→</span></div>
                       </div>
