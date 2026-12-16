@@ -184,7 +184,7 @@ function LugarGaleriaRotativa({
 
   if (imagenes.length > 0) {
     return (
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 md:h-full md:min-h-[420px] md:aspect-auto">
+      <div className="relative h-48 w-full overflow-hidden bg-slate-100 sm:h-56">
         <img loading="lazy"
           src={imagenes[indiceActual]}
           alt={monumento.nombre}
@@ -214,18 +214,10 @@ function LugarGaleriaRotativa({
   }
 
   return (
-    <div className="flex aspect-[4/3] w-full items-end bg-gradient-to-br from-orange-200 via-amber-100 to-rose-100 p-6 md:h-full md:min-h-[420px] md:aspect-auto">
-      <div className="rounded-3xl bg-white/70 p-5 backdrop-blur">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-500">
-          {monumento.ciudad}
-        </p>
-        <h4 className="mt-2 text-3xl font-bold text-slate-900">
-          {monumento.nombre}
-        </h4>
-        <p className="mt-3 text-sm text-slate-600">
-          Todavía no hay fotos. Sube la primera y ayuda a los demás a descubrir
-          este sitio.
-        </p>
+    <div className="flex h-48 w-full items-end bg-gradient-to-br from-orange-200 via-amber-100 to-rose-100 p-5 sm:h-56">
+      <div className="rounded-2xl bg-white/70 p-4 backdrop-blur">
+        <p className="text-sm font-bold text-slate-900">📷 {monumento.ciudad}</p>
+        <p className="mt-2 text-sm text-slate-600">Este lugar aún no tiene fotos. Descúbrelo en su ficha.</p>
       </div>
     </div>
   );
@@ -278,6 +270,8 @@ export default function Home({ initialData, entidades }: { initialData: HomeInit
   };
   const [monumentos, setMonumentos] = useState<MonumentoUI[]>(initialData.monumentos);
   const eventosHoy = initialData.eventosHoy;
+  const [mostrarTodosHoy, setMostrarTodosHoy] = useState(false);
+  const [mostrarTodasFotos, setMostrarTodasFotos] = useState(false);
   const eventosProximosHero = initialData.eventosProximosHero;
   const ciudadesDeLaAgenda = initialData.ciudadesDeLaAgenda;
 
@@ -830,7 +824,7 @@ ${url}`;
         <div className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-orange-300/20 blur-3xl" />
         <div className="pointer-events-none absolute -right-20 top-24 -z-10 h-96 w-96 rounded-full bg-amber-300/20 blur-3xl" />
 
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-5 sm:gap-10 sm:px-6 sm:pb-10 sm:pt-12 md:pb-14 md:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-6 pt-5 sm:gap-8 sm:px-6 sm:pb-8 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10">
           <div>
             <div className="hidden sm:inline-flex flex-wrap items-center gap-2 rounded-full border border-orange-200 bg-white/90 px-4 py-2 text-sm font-bold text-orange-700 shadow-sm backdrop-blur">
               <span>🔥 Planes reales</span>
@@ -851,11 +845,9 @@ ${url}`;
               </span>
             </h1>
 
-            <p className="mt-3 max-w-2xl text-base leading-6 text-slate-600 sm:mt-6 sm:text-lg sm:leading-8">
+            <p className="mt-3 max-w-2xl text-base leading-6 text-slate-600 sm:mt-4 sm:text-lg sm:leading-7">
               <span className="sm:hidden">Lugares y eventos con fotos y experiencias reales.</span>
-              <span className="hidden sm:inline">Lugares Llenos junta planes, lugares, fotos y experiencias reales para
-                ayudarte a decidir mejor: qué cuentan otros visitantes, cuándo ir y qué alternativa
-                tienes cerca si el plan no convence.</span>
+              <span className="hidden sm:inline">Descubre lugares y eventos con fotos y experiencias de la comunidad. Elige ciudad y encuentra tu próximo plan.</span>
             </p>
 
             <form
@@ -960,50 +952,37 @@ ${url}`;
               )}
             </form>
 
-            <div className="mt-4 max-w-xl text-sm leading-6">
-              <p className="font-semibold text-slate-800">Descubre España, ciudad a ciudad.</p>
-              <p className="mt-1 text-slate-600">Encuentra planes en ciudades y pequeños municipios.</p>
-              <Link href="/que-hacer" className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-orange-700 underline-offset-4 hover:text-orange-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+            <div className="mt-3 flex max-w-xl flex-wrap items-center gap-x-5 text-sm">
+              <Link href="/que-hacer" className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-orange-700 underline-offset-4 hover:text-orange-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
                 Explorar todos los destinos <span aria-hidden="true">→</span>
               </Link>
+              <a href="#mapa" className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-slate-700 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+                <span aria-hidden="true">🗺️</span> Ver mapa
+              </a>
             </div>
 
             <AccesosRapidos ciudad={ciudadesDisponiblesHero.find((ciudad) => normalizarTexto(ciudad) === normalizarTexto(ciudadHero)) || ""} />
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#hoy-mismo"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:shadow-xl"
-              >
-                <span>🔥</span>
-                <span>Ver qué hacer hoy</span>
+            <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
+              <a href="#hoy-mismo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:from-orange-600 hover:to-amber-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+                <span aria-hidden="true">🔥</span> Ver qué hacer hoy
               </a>
-
-              <a
-                href="#asi-estan-los-planes"
-                className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-6 py-3.5 font-bold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"
-              >
-                <span>👀</span>
-                <span>Ver fotos reales</span>
+              <a href="#asi-estan-los-planes" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+                <span aria-hidden="true">📸</span> Fotos reales
               </a>
-
-              <Link
-                href="/participa"
-                className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-800"
-              >
-                <span>＋</span>
-                <span>Compartir un plan</span>
+              <Link href="/participa" className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-bold text-slate-700 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+                <span aria-hidden="true">＋</span> Compartir un plan
               </Link>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-2 text-xs font-semibold text-slate-600 sm:text-sm">
+            <div className="mt-4 hidden flex-wrap gap-2 text-xs font-semibold text-slate-600 lg:flex">
               <span className="rounded-full border border-orange-100 bg-white/80 px-3 py-2">📍 Toda España</span>
               <span className="rounded-full border border-orange-100 bg-white/80 px-3 py-2">🧭 Ideas para hoy</span>
               <span className="rounded-full border border-orange-100 bg-white/80 px-3 py-2">🤝 Comunidad + colaboradores</span>
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative hidden lg:block">
             <div className="absolute -inset-6 -z-10 rounded-[42px] bg-gradient-to-br from-orange-200/50 via-amber-100/30 to-rose-100/50 blur-2xl" />
 
             {heroItemsVisibles.length > 0 ? (
@@ -1074,21 +1053,21 @@ ${url}`;
         </div>
 
         {/* MÉTRICAS COMPACTAS */}
-        <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
-          <div className="grid overflow-hidden rounded-[30px] border border-orange-100 bg-white/95 shadow-lg shadow-orange-100/70 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border-b border-orange-100 p-5 sm:border-r lg:border-b-0">
+        <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 sm:pb-8">
+          <div className="grid grid-cols-2 overflow-hidden rounded-[24px] border border-orange-100 bg-white/95 shadow-sm shadow-orange-100/70 lg:grid-cols-4">
+            <div className="border-b border-r border-orange-100 p-3 sm:p-4 lg:border-b-0">
               <p className="text-3xl font-black tracking-tight text-slate-950">{monumentos.length}</p>
               <p className="mt-1 text-sm font-bold text-slate-600">📍 Lugares compartidos</p>
             </div>
-            <div className="border-b border-orange-100 p-5 lg:border-b-0 lg:border-r">
+            <div className="border-b border-orange-100 p-3 sm:p-4 lg:border-b-0 lg:border-r">
               <p className="text-3xl font-black tracking-tight text-slate-950">{totalEventosPublicados}</p>
               <p className="mt-1 text-sm font-bold text-slate-600">🎟️ Eventos publicados</p>
             </div>
-            <div className="border-b border-orange-100 p-5 sm:border-b-0 sm:border-r">
+            <div className="border-r border-orange-100 p-3 sm:p-4">
               <p className="text-3xl font-black tracking-tight text-slate-950">{totalFotos}</p>
               <p className="mt-1 text-sm font-bold text-slate-600">📸 Fotos en la plataforma</p>
             </div>
-            <div className="p-5">
+            <div className="p-3 sm:p-4">
               <p className="text-3xl font-black tracking-tight text-slate-950">{totalComentarios}</p>
               <p className="mt-1 text-sm font-bold text-slate-600">💬 Experiencias contadas</p>
             </div>
@@ -1096,12 +1075,12 @@ ${url}`;
         </div>
 
         {/* QUÉ HACER HOY */}
-        <section id="hoy-mismo" className="scroll-mt-28 mb-12 border-y border-orange-100 bg-white/70 py-12 md:py-16">
+        <section id="hoy-mismo" className="scroll-mt-28 mb-8 border-y border-orange-100 bg-white/70 py-8 md:py-10">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-3xl">
                 <p className="text-sm font-black uppercase tracking-[0.22em] text-orange-500">🔥 Hoy mismo</p>
-                <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">Qué hacer hoy sin darle demasiadas vueltas</h2>
+                <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">Qué hacer hoy</h2>
                 <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">Planes rápidos para entrar, comparar y decidir en pocos segundos.</p>
               </div>
               <Link href="/eventos" className="inline-flex w-fit items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-slate-800">
@@ -1110,47 +1089,54 @@ ${url}`;
             </div>
 
             {eventosHoy.length > 0 ? (
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {eventosHoy.map((evento) => {
-                  const hrefEvento = evento.slug ? enlaceFicha(`/eventos/${evento.slug}`, regresoInicio("#hoy-mismo")) : "/eventos";
-                  const totalComentariosEvento = evento.comentarios_eventos?.length || 0;
+              <>
+                <div id="planes-hoy-portada" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {eventosHoy.map((evento, index) => {
+                    const hrefEvento = evento.slug ? enlaceFicha(`/eventos/${evento.slug}`, regresoInicio("#hoy-mismo")) : "/eventos";
+                    const totalComentariosEvento = evento.comentarios_eventos?.length || 0;
 
-                  return (
-                    <Link
-                      key={evento.id}
-                      href={hrefEvento}
-                      className="group overflow-hidden rounded-[28px] border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100"
-                    >
-                      {evento.imagen ? (
-                        <div className="relative h-48 overflow-hidden bg-slate-100">
-                          <img loading="lazy" src={evento.imagen} alt={evento.nombre} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 to-transparent" />
-                          <span className="absolute left-4 top-4 rounded-full bg-emerald-500 px-3 py-1 text-xs font-black text-white shadow-sm">HOY</span>
-                        </div>
-                      ) : (
-                        <div className="flex h-40 items-end bg-gradient-to-br from-orange-300 via-amber-200 to-rose-200 p-5">
-                          <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-black text-orange-700">🔥 HOY</span>
-                        </div>
-                      )}
+                    return (
+                      <Link
+                        key={evento.id}
+                        href={hrefEvento}
+                        className={`group grid-cols-[88px_minmax(0,1fr)] overflow-hidden rounded-[24px] border border-orange-100 bg-white shadow-sm transition hover:border-orange-200 hover:shadow-lg ${index >= 3 && !mostrarTodosHoy ? "hidden md:block" : "grid md:block"}`}
+                      >
+                        {evento.imagen ? (
+                          <div className="relative h-full min-h-32 overflow-hidden md:h-48 md:min-h-0 bg-slate-100">
+                            <img loading="lazy" src={evento.imagen} alt={evento.nombre} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 to-transparent" />
+                            <span className="absolute left-2 top-2 rounded-full bg-emerald-500 px-2 py-1 text-[10px] md:left-4 md:top-4 md:px-3 md:text-xs font-black text-white shadow-sm">HOY</span>
+                          </div>
+                        ) : (
+                          <div className="flex h-full min-h-32 items-end md:h-48 bg-gradient-to-br from-orange-300 via-amber-200 to-rose-200 p-2 md:p-5">
+                            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-black text-orange-700">🔥 HOY</span>
+                          </div>
+                        )}
 
-                      <div className="p-5">
-                        <div className="flex flex-wrap gap-2">
-                          {evento.tipo && <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-extrabold text-orange-700">{evento.tipo}</span>}
-                          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600">{getTextoComentariosEvento(totalComentariosEvento)}</span>
+                        <div className="min-w-0 p-4 md:p-5">
+                          <div className="flex flex-wrap gap-2">
+                            {evento.tipo && <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-extrabold text-orange-700">{evento.tipo}</span>}
+                            <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600 md:inline-flex">{getTextoComentariosEvento(totalComentariosEvento)}</span>
+                          </div>
+                          <h3 className="mt-2 line-clamp-2 text-base md:mt-4 md:text-xl font-black leading-tight text-slate-950">{evento.nombre}</h3>
+                          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold text-slate-600">
+                            <p>📍 {evento.ciudad}</p>
+                            <p>🕒 {evento.hora_inicio?.slice(0, 5) || "Horario por confirmar"}</p>
+                            <p className="w-full break-words leading-6">🎟️ {formatearPrecio(evento.precio)}</p>
+                          </div>
+                          <p className="mt-4 hidden text-sm leading-6 text-slate-600 md:line-clamp-3">{evento.descripcion || "Plan publicado para hoy en la comunidad."}</p>
+                          <div className="mt-3 inline-flex min-h-6 items-center gap-2 md:mt-5 text-sm font-black text-orange-600">Ver evento <span className="transition group-hover:translate-x-1">→</span></div>
                         </div>
-                        <h3 className="mt-4 line-clamp-2 text-xl font-black leading-tight text-slate-950">{evento.nombre}</h3>
-                        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold text-slate-600">
-                          <p>📍 {evento.ciudad}</p>
-                          <p>🕒 {evento.hora_inicio?.slice(0, 5) || "Horario por confirmar"}</p>
-                          <p className="w-full break-words leading-6">🎟️ {formatearPrecio(evento.precio)}</p>
-                        </div>
-                        <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-600">{evento.descripcion || "Plan publicado para hoy en la comunidad."}</p>
-                        <div className="mt-5 inline-flex items-center gap-2 text-sm font-black text-orange-600">Ver evento <span className="transition group-hover:translate-x-1">→</span></div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+                {eventosHoy.length > 3 && (
+                  <button type="button" aria-expanded={mostrarTodosHoy} aria-controls="planes-hoy-portada" onClick={() => setMostrarTodosHoy((prev) => !prev)} className="mt-4 inline-flex min-h-11 items-center rounded-full border border-orange-200 bg-white px-5 py-2.5 text-sm font-bold text-orange-700 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700 md:hidden">
+                    {mostrarTodosHoy ? "Mostrar menos planes" : "Ver más planes de hoy"}
+                  </button>
+                )}
+              </>
             ) : (
               <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
                 <div className="rounded-[30px] border border-orange-100 bg-gradient-to-br from-orange-50 to-amber-50 p-7">
@@ -1268,7 +1254,7 @@ ${url}`;
       </section>
 
       {/* FOTOS REALES */}
-      <section id="asi-estan-los-planes" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+      <section id="asi-estan-los-planes" className="scroll-mt-28 mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-10">
         <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
             <p className="text-sm font-black uppercase tracking-[0.22em] text-orange-500">📸 Fotos reales</p>
@@ -1286,49 +1272,55 @@ ${url}`;
         </div>
 
         {fotosReales.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {fotosReales.map((item, index) => (
-              <Link
-                key={item.id}
-                href={enlaceFicha(item.href, regresoInicio("#asi-estan-los-planes"))}
-                className={`group overflow-hidden rounded-[30px] border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100 ${
-                  index === 0 ? "md:col-span-2 xl:col-span-2" : ""
-                }`}
-              >
-                <div className={`relative overflow-hidden ${index === 0 ? "h-72 sm:h-80" : "h-56"}`}>
-                  <img loading="lazy"
-                    src={item.foto}
-                    alt={`Foto real de ${item.nombre}`}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                  <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-slate-800 shadow-sm backdrop-blur">📸 Foto real</span>
-                    <span className="rounded-full bg-orange-500/90 px-3 py-1 text-xs font-extrabold text-white shadow-sm backdrop-blur">
-                      {item.origen === "lugar" ? "📍 Lugar" : item.tipo || "🎟️ Evento"}
-                    </span>
+          <>
+            <div id="fotos-portada" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {fotosReales.map((item, index) => (
+                <Link
+                  key={item.id}
+                  href={enlaceFicha(item.href, regresoInicio("#asi-estan-los-planes"))}
+                  className={`group grid-cols-[104px_minmax(0,1fr)] overflow-hidden rounded-[24px] border border-orange-100 bg-white shadow-sm transition hover:border-orange-200 hover:shadow-lg ${index >= 3 && !mostrarTodasFotos ? "hidden" : "grid md:block"}`}
+                >
+                  <div className="relative h-full min-h-44 overflow-hidden md:h-48 md:min-h-0">
+                    <img loading="lazy"
+                      src={item.foto}
+                      alt={`Foto real de ${item.nombre}`}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                    <div className="absolute left-4 top-4 hidden flex-wrap gap-2 md:flex">
+                      <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-slate-800 shadow-sm backdrop-blur">📸 Foto real</span>
+                      <span className="rounded-full bg-orange-500/90 px-3 py-1 text-xs font-extrabold text-white shadow-sm backdrop-blur">
+                        {item.origen === "lugar" ? "📍 Lugar" : item.tipo || "🎟️ Evento"}
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <div className="p-5 sm:p-6">
-                  <h3 className={`${index === 0 ? "text-2xl sm:text-3xl" : "text-xl"} line-clamp-2 font-black leading-tight text-slate-950`}>
-                    {item.nombre}
-                  </h3>
-                  <p className="mt-2 text-sm font-bold text-slate-500">📍 {item.ciudad}</p>
-                  <p className="mt-2 text-xs font-medium text-slate-500">
-                    {getFechaSubida(item.created_at) ? (
-                      <time dateTime={item.created_at || undefined}>Subida el {getFechaSubida(item.created_at)}</time>
-                    ) : "Fecha de subida no disponible"}
-                  </p>
-                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-600">“{item.texto}”</p>
-                  <div className="mt-5 inline-flex items-center gap-2 text-sm font-black text-orange-600">
-                    <span>{item.origen === "lugar" ? "Ver lugar" : "Ver evento"}</span>
-                    <span className="transition group-hover:translate-x-1">→</span>
+                  <div className="min-w-0 p-4 md:p-5">
+                    <h3 className="line-clamp-2 text-base font-black leading-tight text-slate-950 md:text-xl">
+                      {item.nombre}
+                    </h3>
+                    <p className="mt-2 text-sm font-bold text-slate-500">📍 {item.ciudad}</p>
+                    <p className="mt-2 text-xs font-medium text-slate-500">
+                      {getFechaSubida(item.created_at) ? (
+                        <time dateTime={item.created_at || undefined}>Subida el {getFechaSubida(item.created_at)}</time>
+                      ) : "Fecha de subida no disponible"}
+                    </p>
+                    <p className="mt-3 line-clamp-2 text-sm leading-6 md:line-clamp-3 text-slate-600">“{item.texto}”</p>
+                    <div className="mt-3 inline-flex min-h-6 items-center gap-2 text-sm font-black text-orange-600">
+                      <span>{item.origen === "lugar" ? "Ver lugar" : "Ver evento"}</span>
+                      <span className="transition group-hover:translate-x-1">→</span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                </Link>
+              ))}
+            </div>
+
+            {fotosReales.length > 3 && (
+              <button type="button" aria-expanded={mostrarTodasFotos} aria-controls="fotos-portada" onClick={() => setMostrarTodasFotos((prev) => !prev)} className="mt-4 inline-flex min-h-11 items-center rounded-full border border-orange-200 bg-white px-5 py-2.5 text-sm font-bold text-orange-700 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+                {mostrarTodasFotos ? "Mostrar menos fotos" : "Ver más fotos de la comunidad"}
+              </button>
+            )}
+          </>
         ) : (
           <div className="rounded-[30px] border border-dashed border-orange-200 bg-orange-50/70 p-8 text-center">
             <p className="text-3xl">📷</p>
@@ -1489,11 +1481,11 @@ ${url}`;
         </section>
 
       {/* COLABORADORES, MARCAS Y PARTNERS: MÁS COMPACTOS */}
-      <section className="border-y border-orange-100 bg-white/80 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+      <section className="border-y border-orange-100 bg-white/80 py-8 md:py-10">
+        <div className="mx-auto max-w-6xl space-y-5 px-4 sm:px-6">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.22em] text-orange-500">🤝 Ecosistema Lugares Llenos</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Espacios, entidades y marcas que ya están dentro</h2>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Nuestra comunidad de colaboradores</h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">Programación directa de salas, colaboraciones y partners para completar la experiencia.</p>
           </div>
 
@@ -1693,7 +1685,7 @@ ${url}`;
               </span>
             </div>
 
-            <div className="grid gap-8">
+            <div className="grid items-start gap-5 lg:grid-cols-2">
               {monumentosPaginados.map((m) => {
                 const fotosValidas = [
                   ...m.fotosLugar,
@@ -1710,38 +1702,38 @@ ${url}`;
                     id={anclaLugar}
                     className="scroll-mt-28 overflow-hidden rounded-[28px] border border-orange-100 bg-white shadow-lg shadow-orange-100"
                   >
-                    <div className="grid md:grid-cols-[1.08fr_1fr]">
+                    <div className="min-w-0">
                       <Link href={hrefLugar} className="relative block">
                         <LugarGaleriaRotativa monumento={m} />
                       </Link>
 
-                      <div className="p-6 md:p-8">
-                        <div className="flex flex-wrap items-start justify-between gap-4">
-                          <div className="max-w-[80%]">
-                            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-500">
+                      <div className="min-w-0 p-4 sm:p-5">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="min-w-0 flex-1 basis-full">
+                            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-orange-500">
                               {m.ciudad}
                             </p>
                             <Link href={hrefLugar} className="block">
-                              <h3 className="mt-2 text-3xl font-bold leading-tight text-slate-900 transition hover:text-orange-600">
+                              <h3 className="mt-2 text-xl font-bold sm:text-2xl leading-tight text-slate-900 transition hover:text-orange-600">
                                 {m.nombre}
                               </h3>
                             </Link>
                           </div>
 
-                          <div className="rounded-full bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-700">
+                          <div className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
                             ⭐ {m.rating ?? "Sin nota"}{m.rating_fuente === "Google Maps" ? " · Google Maps" : ""}
                           </div>
                         </div>
 
-                        <p className="mt-5 line-clamp-3 text-base leading-7 text-slate-600">
+                        <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
                           {resumenLugar(m.descripcion) ||
                             "Lugar añadido por la comunidad. Aquí irán creciendo sus comentarios, fotos y experiencias reales."}
                         </p>
 
-                        <div className="mt-4 flex flex-wrap gap-3">
+                        <div className="mt-4 flex flex-wrap gap-2">
                           <Link
                             href={hrefLugar}
-                            className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
                           >
                             <span>🔎</span>
                             <span>Ver ficha completa</span>
@@ -1750,7 +1742,7 @@ ${url}`;
                           <button
                             onClick={() => compartirLugarWhatsApp(m.slug, m.nombre)}
                             disabled={!m.slug}
-                            className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-100 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-100 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             <span>📲</span>
                             <span>WhatsApp</span>
@@ -1759,7 +1751,7 @@ ${url}`;
                           <button
                             onClick={() => reportarLugar(m.id)}
                             disabled={lugarReportandoId === m.id}
-                            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             <span>⚠️</span>
                             <span>
@@ -1775,7 +1767,7 @@ ${url}`;
                           <summary className="cursor-pointer rounded-lg py-2 text-sm font-bold text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600">
                             Detalles, fotos y comentarios de {m.nombre}
                           </summary>
-                        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+                        <div className="mt-6 grid gap-3 sm:grid-cols-2">
                           <div className="rounded-2xl bg-orange-50 px-4 py-3 text-sm">
                             <p className="text-slate-500">Acceso o precio</p>
                             <p className="mt-1 font-semibold text-slate-900">
@@ -1992,7 +1984,7 @@ ${url}`;
                                             resenaReportandoId === r.id ||
                                             r.reportado === true
                                           }
-                                          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+                                          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
                                         >
                                           <span>⚠️</span>
                                           <span>
