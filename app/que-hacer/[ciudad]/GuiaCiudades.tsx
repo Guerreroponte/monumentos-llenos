@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"allariz": {
+  "intro": "Allariz reúne un casco histórico para recorrer a pie, patrimonio románico y paseos junto al Arnoia. La propuesta enlaza cinco lugares cercanos y permite añadir una visita al Museo do Coiro y una pausa para conocer los sabores locales.",
+  "sections": [
+    [
+      "Santiago y el casco histórico",
+      "Empieza en la [Iglesia de Santiago](/lugar/iglesia-santiago-allariz) y recorre las calles del centro. Observa el ábside y los detalles de piedra desde el exterior antes de continuar hacia Vilanova."
+    ],
+    [
+      "Vilanova: iglesia y puente",
+      "La [Iglesia de Santa María de Vilanova](/lugar/santa-maria-vilanova-allariz) permite enlazar el patrimonio románico con el [Puente de Vilanova](/lugar/puente-vilanova-allariz). El acceso interior al templo depende de su apertura; sigue la señalización al cruzar el puente."
+    ],
+    [
+      "El Arnoia y los oficios",
+      "Sigue un tramo del [Paseo fluvial del Arnoia](/lugar/paseo-fluvial-arnoia-allariz) y termina ante el [Museo do Coiro](/lugar/museo-coiro-allariz), instalado en una antigua fábrica de curtidos. La entrada individual publicada es de 2 €; confirma horarios y recuerda el cierre municipal anunciado para enero y febrero."
+    ],
+    [
+      "Una pausa con sabor local",
+      "Los amendoados o almendrados, la torta real y los melindres son referencias de la repostería local. Puedes buscar también Queixo do Rexo y productos de temporada. Consulta carta, ingredientes y horarios; la compra o la comida se paga por separado. O Rexo no forma parte de este paseo urbano."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Allariz · casco histórico",
+      "https://www.allariz.gal/turismo/visita-allariz/casco-historico/"
+    ],
+    [
+      "Concello de Allariz · patrimonio",
+      "https://www.allariz.gal/wp-content/uploads/Patrimonio-Allariz-Folleto.pdf"
+    ],
+    [
+      "Turismo de Allariz · río Arnoia",
+      "https://www.allariz.gal/turismo/visita-allariz/rio-arnoia/"
+    ],
+    [
+      "Turismo de Allariz · museos",
+      "https://www.allariz.gal/turismo/visita-allariz/museos/"
+    ],
+    [
+      "Turismo de Allariz · Allariz Sabe",
+      "https://www.allariz.gal/turismo/vive-allariz/allariz-sabe/"
+    ]
+  ]
+},
 "mondonedo": {
   "intro": "Mondoñedo en un día: cinco paradas desde los Remedios hasta el barrio de Os Muíños, pasando por el hospital histórico, la catedral y Fonte Vella. Un paseo por su memoria episcopal, sus calles y su tradición de hornos y repostería.",
   "sections": [

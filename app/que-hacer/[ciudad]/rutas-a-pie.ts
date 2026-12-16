@@ -1,3 +1,4 @@
+import RutaAllariz from "./RutaAllariz";
 import RutaMondonedo from "./RutaMondonedo";
 import RutaViveiro from "./RutaViveiro";
 import RutaMonforteDeLemos from "./RutaMonforteDeLemos";
@@ -62,6 +63,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["allariz", { ciudad: "Allariz", Componente: RutaAllariz }],
   ["mondonedo", { ciudad: "Mondoñedo", Componente: RutaMondonedo }],
   ["viveiro", { ciudad: "Viveiro", Componente: RutaViveiro }],
   ["monforte-de-lemos", { ciudad: "Monforte de Lemos", Componente: RutaMonforteDeLemos }],

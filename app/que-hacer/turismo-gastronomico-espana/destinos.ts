@@ -2,6 +2,7 @@ import { claveCiudad } from "@/lib/ciudad-identidad";
 import { experiencias } from "./experiencias";
 
 export const destinosPorLibre = [
+  { id: "allariz", ciudad: "Allariz" },
   { id: "mondonedo", ciudad: "Mondoñedo" },
   { id: "viveiro", ciudad: "Viveiro" },
   { id: "monforte-de-lemos", ciudad: "Monforte de Lemos" },

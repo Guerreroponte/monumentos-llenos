@@ -1,3 +1,4 @@
+import GastronomiaAllariz from "../turismo-gastronomico-espana/GastronomiaAllariz";
 import { enlaceFicha } from "@/lib/ficha-navigation";
 import GastronomiaMondonedo from "../turismo-gastronomico-espana/GastronomiaMondonedo";
 import GastronomiaViveiro from "../turismo-gastronomico-espana/GastronomiaViveiro";
@@ -718,6 +719,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "allariz" && <GastronomiaAllariz ciudad />}
         {ciudadSlug === "mondonedo" && <GastronomiaMondonedo ciudad />}
         {ciudadSlug === "viveiro" && <GastronomiaViveiro ciudad />}
         {ciudadSlug === "monforte-de-lemos" && <GastronomiaMonforteDeLemos ciudad />}
