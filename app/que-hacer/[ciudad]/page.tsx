@@ -1,3 +1,4 @@
+import GastronomiaRequena from "../turismo-gastronomico-espana/GastronomiaRequena";
 import GastronomiaAllariz from "../turismo-gastronomico-espana/GastronomiaAllariz";
 import { enlaceFicha } from "@/lib/ficha-navigation";
 import GastronomiaMondonedo from "../turismo-gastronomico-espana/GastronomiaMondonedo";
@@ -719,6 +720,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "requena" && <GastronomiaRequena ciudad />}
         {ciudadSlug === "allariz" && <GastronomiaAllariz ciudad />}
         {ciudadSlug === "mondonedo" && <GastronomiaMondonedo ciudad />}
         {ciudadSlug === "viveiro" && <GastronomiaViveiro ciudad />}

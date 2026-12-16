@@ -2,6 +2,57 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"requena": {
+  "intro": "Requena en un día: un paseo por el barrio histórico de La Villa, desde la fortaleza hasta las cuevas, las portadas monumentales y el Museo del Vino. Combina los exteriores con las visitas interiores que estén disponibles y una comida por libre.",
+  "sections": [
+    [
+      "La torre y el inicio del paseo",
+      "Empieza junto a la [Torre del Homenaje](/lugar/torre-homenaje-requena), en el entorno de la fortaleza. Puedes contemplarla desde fuera o añadir el centro de interpretación cuando esté abierto. La tarifa general publicada es de 2 €; confirma condiciones y horario."
+    ],
+    [
+      "La plaza y las cuevas",
+      "Continúa hacia la plaza de Albornoz y las [Cuevas de la Villa](/lugar/cuevas-villa-requena). El recorrido subterráneo requiere entrada y tiempo propio; Valencia Turismo publica una tarifa general de 4 €. Consulta escalones y acceso si tienes movilidad reducida."
+    ],
+    [
+      "Santa María y San Nicolás",
+      "Observa la portada de [Santa María](/lugar/iglesia-santa-maria-requena) desde la calle: Google Maps indica cierre temporal en la consulta del 16/12/2026. Después acércate a [San Nicolás](/lugar/iglesia-san-nicolas-requena) y a su entorno. No se garantiza apertura de los interiores."
+    ],
+    [
+      "El vino y los sabores de Requena",
+      "Termina ante el [Palacio del Cid · Museo del Vino](/lugar/palacio-cid-museo-vino-requena). Confirma calendario y último acceso si quieres entrar. Para comer, busca embutido local, ajoarriero o morteruelo según la carta. Las comidas, compras y posibles catas se pagan y organizan por separado."
+    ]
+  ],
+  "sources": [
+    [
+      "Turisme Comunitat Valenciana · Requena",
+      "https://www.comunitatvalenciana.com/es/valencia/requena"
+    ],
+    [
+      "Turisme Comunitat Valenciana · itinerario",
+      "https://www.comunitatvalenciana.com/es/itinerarios/que-ver-en-requena-y-alrededores"
+    ],
+    [
+      "Ayuntamiento · Cuevas de la Villa",
+      "https://www.requena.es/pagina/cuevas-villa"
+    ],
+    [
+      "Valencia Turismo · tarifa de las cuevas",
+      "https://turisme.dival.es/lugar_interes/las-cuevas-de-la-villa/"
+    ],
+    [
+      "Tierra Bobal · San Nicolás",
+      "https://tierrabobal.es/museos-y-patrimonio/iglesia-de-san-nicolas/"
+    ],
+    [
+      "Ayuntamiento · Museo del Vino",
+      "https://www.requena.es/palacio-del-cid-museo-del-vino"
+    ],
+    [
+      "Ayuntamiento · Tourist Info",
+      "https://www.requena.es/oficina-turismo-tourist-info"
+    ]
+  ]
+},
 "allariz": {
   "intro": "Allariz reúne un casco histórico para recorrer a pie, patrimonio románico y paseos junto al Arnoia. La propuesta enlaza cinco lugares cercanos y permite añadir una visita al Museo do Coiro y una pausa para conocer los sabores locales.",
   "sections": [

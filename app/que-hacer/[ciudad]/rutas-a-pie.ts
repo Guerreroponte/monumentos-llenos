@@ -1,3 +1,4 @@
+import RutaRequena from "./RutaRequena";
 import RutaAllariz from "./RutaAllariz";
 import RutaMondonedo from "./RutaMondonedo";
 import RutaViveiro from "./RutaViveiro";
@@ -63,6 +64,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["requena", { ciudad: "Requena", Componente: RutaRequena }],
   ["allariz", { ciudad: "Allariz", Componente: RutaAllariz }],
   ["mondonedo", { ciudad: "Mondoñedo", Componente: RutaMondonedo }],
   ["viveiro", { ciudad: "Viveiro", Componente: RutaViveiro }],
