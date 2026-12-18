@@ -81,11 +81,12 @@ export default function GuiaGastronomica() {
         <header className="mt-10 max-w-4xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-800">España · Viajar a través de los sabores</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{titulo}</h1>
-          <p className="mt-6 max-w-3xl text-xl leading-8 text-slate-600">Una barra, un mercado, una bodega o un ingrediente pueden ser el principio de un viaje. {experiencias.length} experiencias y treinta y cuatro propuestas por libre en Lorca, El Puerto de Santa María, Miranda de Ebro, Sigüenza, Tudela, Tarazona, Calatayud, Estella-Lizarra, Almazán, Daroca, Cáceres, Manresa, Carmona, Écija, Ciudad Rodrigo, Osuna, Medinaceli, Alcalá la Real, Priego de Córdoba, Lucena, Antequera, Estepa, Montilla, Betanzos, Ribadavia, Tui, Monforte de Lemos, Viveiro, Mondoñedo, Allariz, Requena, Olite, Lerma y Almagro para conocer España con curiosidad y sentarse a la mesa con algo más que hambre.</p>
-          <p className="mt-6 text-sm text-slate-600">Por <span className="font-semibold">Equipo de Lugares Llenos</span> · Actualizado el <time dateTime={FECHA_ACTUALIZACION}>18 de diciembre de 2026</time> · Olite, Lerma y Almagro incorporados como propuestas gastronómicas por libre</p>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-xl sm:leading-8">Elige un destino y descubre qué probar, dónde comer y cómo combinar gastronomía y paseo.</p>
         </header>
 
         <NavegacionGastronomica destinos={destinosGastronomicos} />
+
+        <p className="mt-6 text-sm text-slate-600">Por <span className="font-semibold">Equipo de Lugares Llenos</span> · Actualizado el <time dateTime={FECHA_ACTUALIZACION}>18 de diciembre de 2026</time> · Olite, Lerma y Almagro incorporados como propuestas gastronómicas por libre</p>
 
         <figure className="mt-8">
           {/* Imagen editorial del material de prensa Biteseeing, servida localmente sin rastreo externo. */}
