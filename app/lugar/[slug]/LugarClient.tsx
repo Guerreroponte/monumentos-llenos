@@ -297,27 +297,6 @@ ${url}`;
               {lugar.nombre || "Lugar sin nombre"}
             </h1>
 
-            {ciudadSlug && (
-              <nav aria-label={`Descubrir ${ciudad}`} className="mt-5 flex flex-wrap gap-3">
-                <Link href={`/que-hacer/${ciudadSlug}`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">
-                  Qué hacer en {ciudad} →
-                </Link>
-                {tieneRuta && <Link href={`/que-hacer/${ciudadSlug}#ruta-a-pie`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">Ruta a pie por {ciudad} →</Link>}
-                {tieneGastronomia && <Link href={`/que-hacer/${ciudadSlug}#gastronomia`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">Gastronomía en {ciudad} →</Link>}
-                <Link href={`/?${new URLSearchParams({ ciudad })}#lugares`} className="rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-                  Más lugares en {ciudad} →
-                </Link>
-              </nav>
-            )}
-
-            <button
-              onClick={compartirWhatsApp}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-green-500 px-5 py-3 font-semibold text-white shadow-md transition hover:bg-green-600"
-            >
-              <span>📲</span>
-              <span>Compartir por WhatsApp</span>
-            </button>
-
             <section aria-label="Información práctica" className="mt-6 rounded-3xl border border-orange-100 bg-white p-5">
               <h2 className="text-lg font-bold">Información práctica</h2>
               <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
@@ -339,6 +318,27 @@ ${url}`;
               {fuenteOficial && <p className="mt-4"><a href={fuenteOficial} target="_blank" rel="noopener noreferrer" className="font-semibold text-orange-700 underline">Horarios, tarifas y entradas en Turismo Bocairent ↗</a></p>}
               <OpcionesTransporte comoLlegar={enlaceComoLlegar(lugar)} nombreDestino={[lugar.nombre, lugar.ciudad].filter(Boolean).join(", ")} />
             </section>
+
+            {ciudadSlug && (
+              <nav aria-label={`Descubrir ${ciudad}`} className="mt-5 flex flex-wrap gap-3">
+                <Link href={`/que-hacer/${ciudadSlug}`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">
+                  Qué hacer en {ciudad} →
+                </Link>
+                {tieneRuta && <Link href={`/que-hacer/${ciudadSlug}#ruta-a-pie`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">Ruta a pie por {ciudad} →</Link>}
+                {tieneGastronomia && <Link href={`/que-hacer/${ciudadSlug}#gastronomia`} className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800 transition hover:bg-orange-100">Gastronomía en {ciudad} →</Link>}
+                <Link href={`/?${new URLSearchParams({ ciudad })}#lugares`} className="rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                  Más lugares en {ciudad} →
+                </Link>
+              </nav>
+            )}
+
+            <button
+              onClick={compartirWhatsApp}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-green-500 px-5 py-3 font-semibold text-white shadow-md transition hover:bg-green-600"
+            >
+              <span>📲</span>
+              <span>Compartir por WhatsApp</span>
+            </button>
 
             <div className="mt-8 rounded-3xl border border-orange-100 bg-orange-50/50 p-5">
               <h2 className="text-lg font-bold text-slate-900">
