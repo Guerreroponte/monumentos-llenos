@@ -2,6 +2,57 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"almagro": {
+  "intro": "Almagro a pie: una propuesta para enlazar patrimonio teatral, la Plaza Mayor y una casa señorial del casco histórico. Elige qué interiores visitar según el calendario y deja una pausa para descubrir la cocina manchega por libre.",
+  "sections": [
+    [
+      "El museo y la Plaza Mayor",
+      "Comienza en el [Museo Nacional de Artes Escénicas](/lugar/museo-nacional-artes-escenicas-almagro) y continúa hacia la Plaza Mayor. Detente bajo los soportales para observar sus galerías acristaladas y orientarte antes de seguir."
+    ],
+    [
+      "El Corral y San Agustín",
+      "Localiza el [Corral de Comedias](/lugar/corral-comedias-almagro), abierto a visitas y representaciones con modalidades diferentes. Después acércate a [San Agustín](/lugar/iglesia-san-agustin-almagro), donde puedes añadir una visita al interior barroco."
+    ],
+    [
+      "Dos formas de entender el teatro",
+      "Sigue por la calle San Agustín hasta el [Teatro Municipal](/lugar/teatro-municipal-almagro). Comparar su fachada con el entorno del Corral permite completar el paseo sin dar por incluido un espectáculo ni una visita guiada."
+    ],
+    [
+      "La Casa de Juan Jédler y la mesa manchega",
+      "Termina en la [Casa-Palacio de Juan Jédler](/lugar/casa-palacio-juan-jedler-almagro), también conocida como Palacio Fúcares. Para comer, explora la carta de los establecimientos y reserva si vas con el día ajustado. Comidas y compras se organizan por separado."
+    ]
+  ],
+  "sources": [
+    [
+      "Ayuntamiento · Plaza Mayor",
+      "https://www.almagro.es/turismo/lugar/que-visitar/almagro/plaza-mayor"
+    ],
+    [
+      "Ayuntamiento · Corral de Comedias",
+      "https://www.almagro.es/turismo/lugar/que-visitar/almagro/corral-de-comedias"
+    ],
+    [
+      "Ayuntamiento · San Agustín",
+      "https://www.almagro.es/turismo/lugar/que-visitar/almagro/iglesia-de-san-agustin"
+    ],
+    [
+      "Ayuntamiento · Teatro Municipal",
+      "https://www.almagro.es/turismo/lugar/que-visitar/almagro/teatro-municipal"
+    ],
+    [
+      "Ayuntamiento · Casa de Juan Jédler",
+      "https://www.almagro.es/cultura/noticia/la-concejalia-de-cultura-y-turismo-actualiza-los-contenidos-interpretativos-de-la-casa-palacio-juan-jedler"
+    ],
+    [
+      "INAEM · museo",
+      "https://museodeartesescenicas.inaem.gob.es/visita/"
+    ],
+    [
+      "Turismo municipal · horarios y tarifas",
+      "https://www.almagro.es/turismo/lugar/que-visitar/almagro/horario-de-visita-a-monumentos-2026"
+    ]
+  ]
+},
 "lerma": {
   "intro": "Lerma a pie: una propuesta para conocer la villa desde su puerta medieval hasta la Plaza Mayor, el Palacio Ducal y el entorno de la Colegiata. Enlaza cinco paradas y deja margen para añadir interiores, vistas sobre el Arlanza y una comida por libre.",
   "sections": [

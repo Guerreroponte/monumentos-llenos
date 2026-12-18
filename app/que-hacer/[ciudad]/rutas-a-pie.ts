@@ -1,3 +1,4 @@
+import RutaAlmagro from "./RutaAlmagro";
 import RutaLerma from "./RutaLerma";
 import RutaOlite from "./RutaOlite";
 import RutaRequena from "./RutaRequena";
@@ -66,6 +67,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["almagro", { ciudad: "Almagro", Componente: RutaAlmagro }],
   ["lerma", { ciudad: "Lerma", Componente: RutaLerma }],
   ["olite", { ciudad: "Olite", Componente: RutaOlite }],
   ["requena", { ciudad: "Requena", Componente: RutaRequena }],
