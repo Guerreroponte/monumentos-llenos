@@ -1,3 +1,4 @@
+import RutaOlite from "./RutaOlite";
 import RutaRequena from "./RutaRequena";
 import RutaAllariz from "./RutaAllariz";
 import RutaMondonedo from "./RutaMondonedo";
@@ -64,6 +65,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["olite", { ciudad: "Olite", Componente: RutaOlite }],
   ["requena", { ciudad: "Requena", Componente: RutaRequena }],
   ["allariz", { ciudad: "Allariz", Componente: RutaAllariz }],
   ["mondonedo", { ciudad: "Mondoñedo", Componente: RutaMondonedo }],

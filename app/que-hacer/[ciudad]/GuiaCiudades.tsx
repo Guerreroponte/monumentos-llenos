@@ -2,6 +2,57 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"olite": {
+  "intro": "Olite a pie: un paseo desde San Pedro por la Rúa Mayor hasta las plazas, la Torre del Chapitel y el conjunto del Palacio Real. Combina cinco paradas con una visita cultural o una comida por libre, según las aperturas y el tiempo del que dispongas.",
+  "sections": [
+    [
+      "San Pedro y la Rúa Mayor",
+      "Comienza en la plaza del Fosal ante la [Iglesia de San Pedro](/lugar/iglesia-san-pedro-olite). Observa la portada y la torre antes de caminar por la Rúa Mayor hacia el centro. Entrar en la iglesia depende de la apertura y de la actividad religiosa."
+    ],
+    [
+      "El Chapitel y la plaza",
+      "Detente ante la [Torre del Chapitel](/lugar/torre-chapitel-olite), junto a la plaza de Carlos III el Noble. La parada permite reconocer uno de los pasos del antiguo recinto y continuar hacia los Teobaldos. No se incluye subida a la torre."
+    ],
+    [
+      "La cultura del vino y Santa María",
+      "Acércate a [Enozentrum](/lugar/enozentrum-olite) en la plaza de los Teobaldos. Comprueba antes su calendario, especialmente en invierno, y la tarifa del centro. Después observa la portada de [Santa María la Real](/lugar/iglesia-santa-maria-real-olite); el acceso al atrio o al templo se organiza por separado."
+    ],
+    [
+      "El palacio y una pausa para comer",
+      "Termina ante el [Palacio Real](/lugar/palacio-real-olite) y añade la visita interior si tienes entrada y margen. El gestor publica cierres el 25 de diciembre y el 1 y 6 de enero; revisa la información del día. Para comer, explora las verduras, guisos y dulces que recoge la gastronomía municipal. Las comidas, bodegas y catas son planes independientes."
+    ]
+  ],
+  "sources": [
+    [
+      "Visit Navarra · Olite",
+      "https://www.visitnavarra.es/es/olite"
+    ],
+    [
+      "Ayuntamiento · San Pedro",
+      "https://www.olite.es/iglesia-de-san-pedro/"
+    ],
+    [
+      "Ayuntamiento · Torre del Chapitel",
+      "https://www.olite.es/la-torre-del-chapitel/"
+    ],
+    [
+      "Ruta del Vino de Navarra · Enozentrum",
+      "https://www.rutadelvinodenavarra.com/lugares/museo-de-la-vina-y-el-vino-de-navarra/"
+    ],
+    [
+      "Ayuntamiento · Santa María la Real",
+      "https://www.olite.es/iglesia-de-santa-maria-la-real-de-olite/"
+    ],
+    [
+      "Palacio Real · web oficial",
+      "https://palaciorealolite.com/es/lugar/castillo-de-olite-palacio-real-de-olite"
+    ],
+    [
+      "Ayuntamiento · gastronomía",
+      "https://www.olite.es/turismo/gastronomia/"
+    ]
+  ]
+},
 "requena": {
   "intro": "Requena en un día: un paseo por el barrio histórico de La Villa, desde la fortaleza hasta las cuevas, las portadas monumentales y el Museo del Vino. Combina los exteriores con las visitas interiores que estén disponibles y una comida por libre.",
   "sections": [
