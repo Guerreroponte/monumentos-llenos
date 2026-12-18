@@ -2,6 +2,53 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"lerma": {
+  "intro": "Lerma a pie: una propuesta para conocer la villa desde su puerta medieval hasta la Plaza Mayor, el Palacio Ducal y el entorno de la Colegiata. Enlaza cinco paradas y deja margen para añadir interiores, vistas sobre el Arlanza y una comida por libre.",
+  "sections": [
+    [
+      "La puerta medieval y la calle Mayor",
+      "Comienza en el [Arco de la Cárcel](/lugar/arco-carcel-lerma) y continúa por la calle Mayor hacia el conjunto ducal. El paso por el espacio público permite observar el edificio sin incluir acceso a sus dependencias."
+    ],
+    [
+      "La Plaza Mayor y el Palacio Ducal",
+      "Recorre la [Plaza Mayor](/lugar/plaza-mayor-lerma) y contempla el Palacio Ducal, hoy Parador. La nota de la ficha enlazada pertenece a la plaza que Google identifica como Plaza Garci de Lerma. Después acércate al [Convento de San Blas](/lugar/convento-san-blas-lerma) para observar su fachada y el entorno."
+    ],
+    [
+      "Santa Clara, los Arcos y el Pasadizo",
+      "Continúa hasta el [Mirador de los Arcos](/lugar/mirador-arcos-lerma), junto a Santa Clara, para mirar hacia la vega del Arlanza. Si quieres añadir el Pasadizo Ducal, consulta Turismo: la tarifa publicada es de 2 €, o 3 € con el Centro de Interpretación, con calendario y condiciones propios."
+    ],
+    [
+      "La Colegiata y una pausa gastronómica",
+      "Termina ante la [Colegiata de San Pedro](/lugar/colegiata-san-pedro-lerma). Entrar requiere confirmar la apertura o las visitas disponibles. Para comer, explora los asadores, la morcilla y la oferta local; reserva si llevas el día ajustado. Comidas, compras, bodegas y catas son independientes del paseo."
+    ]
+  ],
+  "sources": [
+    [
+      "CIT Lerma · villa ducal",
+      "https://www.citlerma.com/villa-ducal/"
+    ],
+    [
+      "Destino Burgos · Plaza Mayor",
+      "https://destinoburgos.com/pois/172/visita-la-plaza-mayor-de-lerma-en-burgos"
+    ],
+    [
+      "CIT Lerma · San Blas",
+      "https://www.citlerma.com/monasterio-de-san-blas/"
+    ],
+    [
+      "CIT Lerma · visitas y Colegiata",
+      "https://www.citlerma.com/visitas-guiadas/"
+    ],
+    [
+      "CIT Lerma · Pasadizo y Centro",
+      "https://www.citlerma.com/visitas-sin-guia/"
+    ],
+    [
+      "CIT Lerma · dónde comer",
+      "https://www.citlerma.com/donde-comer/"
+    ]
+  ]
+},
 "olite": {
   "intro": "Olite a pie: un paseo desde San Pedro por la Rúa Mayor hasta las plazas, la Torre del Chapitel y el conjunto del Palacio Real. Combina cinco paradas con una visita cultural o una comida por libre, según las aperturas y el tiempo del que dispongas.",
   "sections": [

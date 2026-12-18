@@ -1,3 +1,4 @@
+import GastronomiaLerma from "../turismo-gastronomico-espana/GastronomiaLerma";
 import GastronomiaOlite from "../turismo-gastronomico-espana/GastronomiaOlite";
 import GastronomiaRequena from "../turismo-gastronomico-espana/GastronomiaRequena";
 import GastronomiaAllariz from "../turismo-gastronomico-espana/GastronomiaAllariz";
@@ -721,6 +722,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "lerma" && <GastronomiaLerma ciudad />}
         {ciudadSlug === "olite" && <GastronomiaOlite ciudad />}
         {ciudadSlug === "requena" && <GastronomiaRequena ciudad />}
         {ciudadSlug === "allariz" && <GastronomiaAllariz ciudad />}
