@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"haro": {
+  "intro": "Haro permite combinar un paseo desde la Vega con las plazas y las calles del casco histórico. Esta propuesta enlaza cuatro lugares y deja espacio para una pausa gastronómica por libre. Elige las visitas interiores según la apertura del día y adapta la subida final a tu movilidad.",
+  "sections": [
+    [
+      "Comenzar junto a la Vega",
+      "Acércate a la [Basílica de Nuestra Señora de la Vega](/lugar/basilica-nuestra-senora-vega-haro) y continúa por la calle de la Vega hacia el centro. Puedes hacer la parada exterior y decidir si añades una visita al templo."
+    ],
+    [
+      "La Plaza de la Paz y La Herradura",
+      "Recorre la Plaza de la Paz para orientarte y continúa hacia las calles de La Herradura. Turismo municipal propone esta zona y la plaza de San Martín para descubrir la oferta de bares y restaurantes; consulta sus cartas antes de elegir."
+    ],
+    [
+      "Dos portadas en la plaza de la Iglesia",
+      "Observa el [Palacio de los Condes de Haro](/lugar/palacio-condes-haro) y la [iglesia de Santo Tomás](/lugar/iglesia-santo-tomas-haro). La parada del palacio se plantea desde fuera; para visitar Santo Tomás conviene confirmar sus condiciones."
+    ],
+    [
+      "Terminar con vistas y preparar la comida",
+      "El [mirador de la Atalaya](/lugar/mirador-atalaya-haro) completa el paseo. La elección de escaleras o cuesta depende de tus necesidades y del estado del acceso. Para comer, explora los apartados de gastronomía y los directorios municipales; comidas, compras y visitas se organizan por separado."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Haro · paseo monumental",
+      "https://www.haroturismo.org/es/experiencias/visita-autoguiada/entorno"
+    ],
+    [
+      "Turismo de Haro · patrimonio",
+      "https://www.haroturismo.org/es/patrimonio"
+    ],
+    [
+      "Turismo de Haro · rutas gastronómicas",
+      "https://www.haroturismo.org/es/gastronomia/rutas-gastronomicas"
+    ]
+  ]
+},
 "almagro": {
   "intro": "Almagro a pie: una propuesta para enlazar patrimonio teatral, la Plaza Mayor y una casa señorial del casco histórico. Elige qué interiores visitar según el calendario y deja una pausa para descubrir la cocina manchega por libre.",
   "sections": [

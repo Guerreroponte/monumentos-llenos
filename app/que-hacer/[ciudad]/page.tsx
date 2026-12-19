@@ -1,3 +1,4 @@
+import GastronomiaHaro from "../turismo-gastronomico-espana/GastronomiaHaro";
 import GastronomiaAlmagro from "../turismo-gastronomico-espana/GastronomiaAlmagro";
 import GastronomiaLerma from "../turismo-gastronomico-espana/GastronomiaLerma";
 import GastronomiaOlite from "../turismo-gastronomico-espana/GastronomiaOlite";
@@ -698,6 +699,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "haro" && <GastronomiaHaro ciudad />}
         {ciudadSlug === "almagro" && <GastronomiaAlmagro ciudad />}
         {ciudadSlug === "lerma" && <GastronomiaLerma ciudad />}
         {ciudadSlug === "olite" && <GastronomiaOlite ciudad />}
