@@ -1,4 +1,4 @@
-import { enlaceFicha } from "@/lib/ficha-navigation";
+import { enlaceFicha, regresoContexto } from "@/lib/ficha-navigation";
 import { formatearPrecio } from "@/lib/precio";
 import type { Metadata } from "next";
 import { diaMadrid, eventoVigente, filtroEventosVigentes } from "@/lib/agenda-ui";
@@ -172,10 +172,14 @@ export async function generateMetadata({
 
 export default async function ColaboradorPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ volver?: string | string[] }>;
 }) {
   const { slug } = await params;
+  const contexto = regresoContexto((await searchParams).volver);
+  const regreso = contexto && /^\/colaboradores(?:[?#]|$)/.test(contexto) ? contexto : "/colaboradores";
   const colaborador = await getColaborador(slug);
 
   if (!colaborador) {
@@ -214,7 +218,7 @@ export default async function ColaboradorPage({
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-16">
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href="/colaboradores"
+            href={regreso}
             className="inline-flex rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:text-orange-600"
           >
             ← Ver colaboradores

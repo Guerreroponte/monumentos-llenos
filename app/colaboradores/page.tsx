@@ -390,7 +390,7 @@ export default async function ColaboradoresPage({
                   regreso={regreso}
                   fichaHref={
                     colaborador.slug
-                      ? `/colaboradores/${colaborador.slug}`
+                      ? `/colaboradores/${colaborador.slug}?volver=${encodeURIComponent(`${regreso}#colaborador-${colaborador.id}`)}`
                       : undefined
                   }
                   eventosHref={`/eventos?colaborador=${colaborador.id}`}
@@ -425,7 +425,7 @@ export default async function ColaboradoresPage({
                   regreso={regreso}
                   fichaHref={
                     colaborador.slug
-                      ? `/colaboradores/${colaborador.slug}`
+                      ? `/colaboradores/${colaborador.slug}?volver=${encodeURIComponent(`${regreso}#colaborador-${colaborador.id}`)}`
                       : undefined
                   }
                 />
