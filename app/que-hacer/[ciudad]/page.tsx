@@ -285,6 +285,93 @@ export default async function CiudadPage({
     .filter(categoria => categoria.cantidad !== 0);
 
 
+  const seccionEventos = (
+        <section
+          id="eventos"
+          className="scroll-mt-32 mt-14"
+        >
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-orange-600 font-bold uppercase tracking-[0.18em] text-xs">
+                Agenda local
+              </p>
+
+              <h2 className="mt-2 text-3xl font-bold text-slate-900">
+                🎵 Próximos eventos en{" "}
+                {ciudadFormateada}
+              </h2>
+            </div>
+
+            <Link
+              href={`/eventos?ciudad=${encodeURIComponent(
+                ciudadFormateada
+              )}`}
+              className="text-sm font-bold text-orange-600 hover:text-orange-700"
+            >
+              Ver todos los eventos →
+            </Link>
+          </div>
+
+          {eventos.length === 0 ? (
+            <div className="mt-8 rounded-2xl border border-dashed border-orange-200 bg-white p-6">
+              <p className="font-bold text-slate-900">
+                Todavía no hay próximos
+                eventos publicados en{" "}
+                {ciudadFormateada}.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {eventos.map(
+                (evento) => (
+                  <Link
+                    key={evento.id}
+                    href={enlaceFicha(`/eventos/${evento.slug}`, `/que-hacer/${ciudadSlug}${mostrarTodosLugares ? "?lugares=todos" : ""}#eventos`)}
+                    className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                  >
+                    <img
+                      src={
+                        evento.imagen ||
+                        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80"
+                      }
+                      alt={
+                        evento.nombre ||
+                        "Evento"
+                      }
+                      className="h-40 w-full object-cover"
+                    />
+
+                    <div className="p-5">
+                      {evento.subtipo && (
+                        <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-orange-600">
+                          {
+                            evento.subtipo
+                          }
+                        </p>
+                      )}
+
+                      <h3 className="text-lg font-bold text-slate-900">
+                        {evento.nombre ||
+                          "Evento"}
+                      </h3>
+
+                      <p className="mt-3 text-sm text-slate-600">
+                        📅{" "}
+                        {fechaAgenda(evento.fecha_inicio, evento.fecha_fin)}
+                      </p>
+
+                      <p className="mt-4 text-sm font-semibold text-orange-600">
+                        Ver evento →
+                      </p>
+                    </div>
+                  </Link>
+                )
+              )}
+            </div>
+          )}
+        </section>
+  );
+
   return (
     <main className="bg-[#fff7ed] min-h-screen">
       <section className="max-w-6xl mx-auto px-4 py-16">
@@ -386,119 +473,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
-        <section className="mt-10 rounded-3xl border border-orange-100 bg-white p-6 shadow-sm">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-orange-600 font-bold uppercase tracking-[0.18em] text-xs">
-                Comunidad real
-              </p>
-
-              <h2 className="mt-2 text-2xl font-bold text-slate-900">
-                ¿Organizas planes en{" "}
-                {ciudadFormateada}?
-              </h2>
-
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                Publica gratis eventos,
-                lugares o planes locales
-                para que más personas los
-                descubran.
-              </p>
-            </div>
-
-            <Link
-              href="/participa"
-              className="inline-flex rounded-full bg-orange-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-700"
-            >
-              Publicar gratis →
-            </Link>
-          </div>
-        </section>
-
-        <section
-          id="eventos"
-          className="scroll-mt-32 mt-14"
-        >
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-orange-600 font-bold uppercase tracking-[0.18em] text-xs">
-                Agenda local
-              </p>
-
-              <h2 className="mt-2 text-3xl font-bold text-slate-900">
-                🎵 Próximos eventos en{" "}
-                {ciudadFormateada}
-              </h2>
-            </div>
-
-            <Link
-              href={`/eventos?ciudad=${encodeURIComponent(
-                ciudadFormateada
-              )}`}
-              className="text-sm font-bold text-orange-600 hover:text-orange-700"
-            >
-              Ver todos los eventos →
-            </Link>
-          </div>
-
-          {eventos.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-orange-200 bg-white p-6">
-              <p className="font-bold text-slate-900">
-                Todavía no hay próximos
-                eventos publicados en{" "}
-                {ciudadFormateada}.
-              </p>
-            </div>
-          ) : (
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {eventos.map(
-                (evento) => (
-                  <Link
-                    key={evento.id}
-                    href={enlaceFicha(`/eventos/${evento.slug}`, `/que-hacer/${ciudadSlug}${mostrarTodosLugares ? "?lugares=todos" : ""}#eventos`)}
-                    className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                  >
-                    <img
-                      src={
-                        evento.imagen ||
-                        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80"
-                      }
-                      alt={
-                        evento.nombre ||
-                        "Evento"
-                      }
-                      className="h-40 w-full object-cover"
-                    />
-
-                    <div className="p-5">
-                      {evento.subtipo && (
-                        <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-orange-600">
-                          {
-                            evento.subtipo
-                          }
-                        </p>
-                      )}
-
-                      <h3 className="text-lg font-bold text-slate-900">
-                        {evento.nombre ||
-                          "Evento"}
-                      </h3>
-
-                      <p className="mt-3 text-sm text-slate-600">
-                        📅{" "}
-                        {fechaAgenda(evento.fecha_inicio, evento.fecha_fin)}
-                      </p>
-
-                      <p className="mt-4 text-sm font-semibold text-orange-600">
-                        Ver evento →
-                      </p>
-                    </div>
-                  </Link>
-                )
-              )}
-            </div>
-          )}
-        </section>
+        {eventos.length > 0 && seccionEventos}
 
         <section
           id="lugares"
@@ -814,6 +789,37 @@ export default async function CiudadPage({
             o en tus próximas visitas.
           </p>
           </>}
+        </section>
+
+        {eventos.length === 0 && seccionEventos}
+
+        <section className="mt-10 rounded-3xl border border-orange-100 bg-white p-6 shadow-sm">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-orange-600 font-bold uppercase tracking-[0.18em] text-xs">
+                Comunidad real
+              </p>
+
+              <h2 className="mt-2 text-2xl font-bold text-slate-900">
+                ¿Organizas planes en{" "}
+                {ciudadFormateada}?
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Publica gratis eventos,
+                lugares o planes locales
+                para que más personas los
+                descubran.
+              </p>
+            </div>
+
+            <Link
+              href="/participa"
+              className="inline-flex rounded-full bg-orange-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-700"
+            >
+              Publicar gratis →
+            </Link>
+          </div>
         </section>
       </section>
     </main>
