@@ -378,7 +378,10 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
             </div>
           </details>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <p role="status" className="text-sm font-semibold text-[#475569]">{eventosFiltrados.length} {eventosFiltrados.length === 1 ? "evento" : "eventos"}{periodo === "fin-de-semana" ? " · Este finde" : ""}{plan === "gratis" ? " · Planes gratis" : plan === "familia" ? " · En familia" : ""}</p>
+            <button type="button" aria-controls="seccion-todos" aria-labelledby="eventos-resultados-label" onClick={() => scrollToSection("seccion-todos")} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[#ea580c] px-4 py-2 text-left text-sm font-bold text-white transition hover:bg-[#c2410c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600">
+              <span id="eventos-resultados-label" role="status">{eventosFiltrados.length === 0 ? "Sin eventos · Ver alternativas" : `Ver ${eventosFiltrados.length} ${eventosFiltrados.length === 1 ? "evento" : "eventos"}`}{periodo === "fin-de-semana" ? " · Este finde" : ""}{plan === "gratis" ? " · Planes gratis" : plan === "familia" ? " · En familia" : ""}</span>
+              <span aria-hidden="true">↓</span>
+            </button>
             <button onClick={() => resetearFiltros()} className="min-h-11 px-2 text-sm font-semibold text-[#c2410c] underline underline-offset-4">Limpiar filtros y ciudad</button>
           </div>
           <ul aria-label="Filtros activos" className="mt-3 flex flex-wrap gap-2">
@@ -392,7 +395,7 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
       </div>
       <section
         id="seccion-todos"
-        className="mx-auto max-w-7xl px-4 pb-16 md:px-6 lg:px-8"
+        className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-16 md:px-6 lg:px-8"
       >
         <div className="mb-5">
           <h2 className="text-2xl font-bold text-[#334155]">
