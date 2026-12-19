@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"guadix": {
+  "intro": "Combina el casco histórico de Guadix con sus miradores y el barrio de las cuevas. Esta propuesta por libre enlaza cinco lugares y permite elegir las visitas interiores según sus aperturas. Reserva tiempo para las cuestas, las paradas y una comida sin prisas.",
+  "sections": [
+    [
+      "Organizar la salida desde la Catedral",
+      "Comienza en la [Catedral de la Encarnación](/lugar/catedral-encarnacion-guadix). Decide si quieres ver solo el exterior o añadir la visita y la torre; comprueba el último acceso antes de organizar el resto de la jornada."
+    ],
+    [
+      "Ver la ciudad desde la Magdalena",
+      "El [mirador de la Magdalena](/lugar/mirador-magdalena-guadix) permite situar el casco histórico y parte de las cuevas. Adapta la subida a tu movilidad y lleva calzado cómodo para las pendientes."
+    ],
+    [
+      "La Alcazaba y Santiago",
+      "Continúa hacia la [Alcazaba](/lugar/alcazaba-guadix) y la [iglesia de Santiago](/lugar/iglesia-santiago-guadix). El paseo exterior no incluye entradas; si reservas una visita, deja margen para llegar al punto y a la hora indicados."
+    ],
+    [
+      "Terminar en las cuevas",
+      "La [Cueva Museo](/lugar/cueva-museo-centro-interpretacion-guadix) permite añadir una visita antes o después del paseo por el barrio. Respeta las viviendas habitadas y pregunta antes de fotografiar a sus vecinos. La comida y las compras se organizan por separado."
+    ]
+  ],
+  "sources": [
+    [
+      "Ayuntamiento de Guadix · mirador de la Magdalena",
+      "https://guadix.es/turismo/que-ver-guadix/miradores/mirador-de-la-magdalena/"
+    ],
+    [
+      "Ayuntamiento de Guadix · barrio de cuevas",
+      "https://guadix.es/turismo/barrio-de-cuevas/"
+    ],
+    [
+      "Catedral de Guadix · visitas",
+      "https://catedraldeguadix.es/horarios-y-precios-de-la-visita-turistica/"
+    ]
+  ]
+},
 "hondarribia": {
   "intro": "Descubre Hondarribia combinando el casco amurallado con La Marina. Esta propuesta reúne cinco lugares con su ficha y un paseo por libre. Elige las visitas interiores según la apertura del día y deja tiempo para comer sin prisas.",
   "sections": [

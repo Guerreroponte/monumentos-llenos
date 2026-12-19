@@ -1,3 +1,4 @@
+import GastronomiaGuadix from "../turismo-gastronomico-espana/GastronomiaGuadix";
 import GastronomiaHondarribia from "../turismo-gastronomico-espana/GastronomiaHondarribia";
 import GastronomiaHaro from "../turismo-gastronomico-espana/GastronomiaHaro";
 import GastronomiaAlmagro from "../turismo-gastronomico-espana/GastronomiaAlmagro";
@@ -700,6 +701,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "guadix" && <GastronomiaGuadix ciudad />}
         {ciudadSlug === "hondarribia" && <GastronomiaHondarribia ciudad />}
         {ciudadSlug === "haro" && <GastronomiaHaro ciudad />}
         {ciudadSlug === "almagro" && <GastronomiaAlmagro ciudad />}
