@@ -41,7 +41,13 @@ export default async function BuscarPage({ searchParams }: { searchParams: Promi
     <span>Página {resultado.pagina} de {resultado.paginas}</span>
     {resultado.pagina < resultado.paginas && <Link className={estiloLink} href={enlacePagina(grupo, resultado.pagina + 1)}>Siguiente</Link>}
   </nav>;
-  const vacio = (grupo: string, error: boolean) => <p className="mt-4 text-slate-600">{error ? `No hemos podido cargar ${grupo}. Vuelve a intentarlo en unos minutos.` : `No encontramos ${grupo} para esta búsqueda.`}</p>;
+  const vacio = (grupo: string, error: boolean) => <p className="mt-1 text-sm leading-6 text-slate-600">{error ? `No hemos podido cargar ${grupo}. Vuelve a intentarlo en unos minutos.` : `No encontramos ${grupo} para esta búsqueda.`}</p>;
+  const grupos = [
+    { id: "ciudades", etiqueta: "Ciudades", titulo: "Ciudades", descripcion: "ciudades", total: ciudades.total, estado: datos?.ciudades.status },
+    { id: "eventos", etiqueta: "Eventos", titulo: "Eventos próximos y en curso", descripcion: "eventos vigentes", total: eventos.total, estado: datos?.eventos.status },
+    { id: "lugares", etiqueta: "Lugares", titulo: "Lugares", descripcion: "lugares", total: lugares.total, estado: datos?.lugares.status },
+  ];
+  const gruposVacios = grupos.filter(grupo => grupo.total === 0);
   return <main className="min-h-screen bg-[#fff7ed] text-slate-900 px-4 py-10 sm:py-14">
     <div className="mx-auto max-w-5xl">
       <div className={!q ? "relative rounded-[2rem] border border-orange-100 bg-gradient-to-br from-white via-orange-50 to-amber-100/60 p-6 shadow-sm sm:p-9" : ""}>
@@ -53,23 +59,29 @@ export default async function BuscarPage({ searchParams }: { searchParams: Promi
       {!datos ? (q ? <p className="mt-8 rounded-3xl bg-white p-6">Escribe al menos dos letras o números para buscar.</p> : <ExplorarBusqueda />) : <>
         <h2 className="mt-8 text-xl font-bold text-slate-900">Resultados para «{q}»</h2>
         <nav aria-label="Tipos de resultados" className="my-5 flex flex-wrap gap-3">
-          {[["ciudades", "Ciudades", ciudades.total, datos.ciudades.status], ["eventos", "Eventos", eventos.total, datos.eventos.status], ["lugares", "Lugares", lugares.total, datos.lugares.status]].map(([id, label, total, status]) => <a key={id} href={`#${id}`} className="rounded-full border border-orange-200 bg-white px-4 py-2 font-semibold text-slate-700">{label}{status === "fulfilled" ? ` · ${total}` : " · No disponible"}</a>)}
+          {grupos.map(({ id, etiqueta, total, estado }) => <a key={id} href={`#${id}`} className="rounded-full border border-orange-200 bg-white px-4 py-2 font-semibold text-slate-700">{etiqueta}{estado === "fulfilled" ? ` · ${total}` : " · No disponible"}</a>)}
         </nav>
-        <section id="ciudades" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
+        {ciudades.total > 0 && <section id="ciudades" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
           <h2 className="text-2xl font-bold">Ciudades</h2>
           {ciudades.items.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-2">{ciudades.items.map(ciudad => <li key={claveCiudad(ciudad)}><Link className="block rounded-2xl border border-orange-100 p-4 hover:bg-orange-50" href={`/que-hacer/${claveCiudad(ciudad)}`}><h3 className="font-bold text-orange-700">{ciudad}</h3><p className="mt-1 text-sm text-slate-600">Ver agenda, lugares y propuestas de la ciudad →</p></Link></li>)}</ul> : vacio("ciudades", datos.ciudades.status === "rejected")}
           {paginacion("ciudades", ciudades)}
-        </section>
-        <section id="eventos" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
+        </section>}
+        {eventos.total > 0 && <section id="eventos" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
           <h2 className="text-2xl font-bold">Eventos próximos y en curso</h2>
           {eventos.items.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-2">{eventos.items.map(e => <li key={e.id}><Link className="block h-full rounded-2xl border border-orange-100 p-4 hover:bg-orange-50" href={enlaceFicha(`/eventos/${encodeURIComponent(e.slug || e.id)}`, enlacePagina("eventos", eventos.pagina))}><h3 className="font-bold text-orange-700">{e.nombre}</h3><p className="mt-2 text-sm text-slate-700">{nombreCiudad(e.ciudad)} · {fechaAgenda(e.fecha_inicio, e.fecha_fin, datos.hoy)}</p><p className="mt-1 text-sm text-slate-600">{e.ubicacion_detalle}</p><p className="mt-2 text-sm font-semibold">{e.hora_inicio ? `${e.hora_inicio.slice(0, 5)} · ` : ""}{formatearPrecio(e.precio)}</p><span className="mt-3 block text-sm font-semibold text-orange-700">Ver evento →</span></Link></li>)}</ul> : vacio("eventos vigentes", datos.eventos.status === "rejected")}
           {paginacion("eventos", eventos)}
-        </section>
-        <section id="lugares" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
+        </section>}
+        {lugares.total > 0 && <section id="lugares" className="mt-6 scroll-mt-28 rounded-3xl bg-white p-6">
           <h2 className="text-2xl font-bold">Lugares</h2>
           {lugares.items.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-2">{lugares.items.map(l => <li key={l.id}><Link className="block rounded-2xl border border-orange-100 p-4 hover:bg-orange-50" href={enlaceFicha(`/lugar/${encodeURIComponent(l.slug || l.id)}`, enlacePagina("lugares", lugares.pagina))}><h3 className="font-bold text-orange-700">{l.nombre}</h3><p className="mt-2 text-sm text-slate-600">{nombreCiudad(l.ciudad)}</p><span className="mt-3 block text-sm font-semibold text-orange-700">Ver lugar →</span></Link></li>)}</ul> : vacio("lugares", datos.lugares.status === "rejected")}
           {paginacion("lugares", lugares)}
-        </section>
+        </section>}
+        {gruposVacios.length > 0 && <div className="mt-6 divide-y divide-orange-100 rounded-3xl bg-white px-5">
+          {gruposVacios.map(grupo => <section key={grupo.id} id={grupo.id} className="scroll-mt-28 py-4">
+            <h2 className="text-base font-bold">{grupo.titulo}</h2>
+            {vacio(grupo.descripcion, grupo.estado === "rejected")}
+          </section>)}
+        </div>}
         <p className="mt-6 text-slate-600">¿No encuentras lo que buscas? Prueba con otra palabra o explora <Link className={estiloLink} href="/eventos">la agenda y sus filtros</Link>.</p>
       </>}
     </div>
