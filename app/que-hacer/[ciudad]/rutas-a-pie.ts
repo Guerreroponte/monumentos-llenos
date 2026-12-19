@@ -1,3 +1,4 @@
+import RutaHondarribia from "./RutaHondarribia";
 import RutaHaro from "./RutaHaro";
 import RutaAlmagro from "./RutaAlmagro";
 import RutaLerma from "./RutaLerma";
@@ -68,6 +69,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["hondarribia", { ciudad: "Hondarribia", Componente: RutaHondarribia }],
   ["haro", { ciudad: "Haro", Componente: RutaHaro }],
   ["almagro", { ciudad: "Almagro", Componente: RutaAlmagro }],
   ["lerma", { ciudad: "Lerma", Componente: RutaLerma }],

@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"hondarribia": {
+  "intro": "Descubre Hondarribia combinando el casco amurallado con La Marina. Esta propuesta reúne cinco lugares con su ficha y un paseo por libre. Elige las visitas interiores según la apertura del día y deja tiempo para comer sin prisas.",
+  "sections": [
+    [
+      "Entrar al casco antiguo",
+      "Comienza en la [Puerta de Santa María](/lugar/puerta-santa-maria-hondarribia) y continúa por Nagusi Kalea. Lleva calzado adecuado para el empedrado y evita detenerte en los accesos más estrechos."
+    ],
+    [
+      "La iglesia y la Plaza de Armas",
+      "Acércate a la [iglesia de la Asunción y del Manzano](/lugar/iglesia-asuncion-manzano-hondarribia). Puedes prolongar la parada por la Plaza de Armas y ver el exterior del antiguo castillo de Carlos V, hoy Parador; la ruta no incluye acceso al hotel."
+    ],
+    [
+      "Puertas y plazas",
+      "Continúa hacia la [Puerta de San Nicolás](/lugar/puerta-san-nicolas-hondarribia) y la [Plaza de Gipuzkoa](/lugar/plaza-gipuzkoa-hondarribia). Consulta el trazado a pie antes de bajar a La Marina y elige los accesos que mejor encajen contigo."
+    ],
+    [
+      "Terminar en La Marina",
+      "La [iglesia de Santa María Magdalena](/lugar/iglesia-santa-maria-magdalena-hondarribia) cierra el recorrido. Reserva tiempo para pasear y elegir dónde comer; las visitas y consumiciones se organizan por separado."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Hondarribia · casco antiguo",
+      "https://hondarribiaturismo.com/el-casco-antiguo-de-hondarribia/"
+    ],
+    [
+      "Turismo de Hondarribia · Santa María Magdalena",
+      "https://hondarribiaturismo.com/santa-maria-magdalena/"
+    ],
+    [
+      "Bidasoa Turismo · dónde comer",
+      "https://www.bidasoaturismo.com/donde-comer-hondarribia/"
+    ]
+  ]
+},
 "haro": {
   "intro": "Haro permite combinar un paseo desde la Vega con las plazas y las calles del casco histórico. Esta propuesta enlaza cuatro lugares y deja espacio para una pausa gastronómica por libre. Elige las visitas interiores según la apertura del día y adapta la subida final a tu movilidad.",
   "sections": [
