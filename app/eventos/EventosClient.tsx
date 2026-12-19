@@ -317,6 +317,15 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
 
   const botonFecha = (activo: boolean) => `min-h-11 rounded-full border px-2 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm ${activo ? "border-[#ea580c] bg-[#ea580c] text-white" : "border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#fff7ed]"}`;
 
+  const botonCambiarFiltros = (
+    <button type="button" aria-controls="filtros-eventos" onClick={() => {
+      document.getElementById("filtros-eventos")?.focus({ preventScroll: true });
+      scrollToSection("filtros-eventos");
+    }} className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600">
+      <span aria-hidden="true">↑</span> Cambiar ciudad o fecha
+    </button>
+  );
+
   return (
     <main className="min-h-screen bg-[#fffaf3] text-[#1f2937]">
       <section className="mx-auto max-w-7xl px-4 pb-5 pt-7 md:px-6 lg:px-8">
@@ -333,7 +342,7 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
         </div>
       </section>
 
-      <section aria-label="Filtros de eventos" className="mx-auto max-w-7xl px-4 pb-7 md:px-6 lg:px-8">
+      <section id="filtros-eventos" tabIndex={-1} aria-label="Filtros de eventos" className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-7 md:px-6 lg:px-8">
         <div className="rounded-3xl border border-[#e5e7eb] bg-white p-4 shadow-sm md:p-5">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
             <SelectorCiudad etiqueta="Ciudad" ciudades={ciudadesDisponibles}
@@ -398,11 +407,14 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
         className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-16 md:px-6 lg:px-8"
       >
         <div className="mb-5">
-          <h2 className="text-2xl font-bold text-[#334155]">
-            {colaboradorId
-              ? `Eventos de ${nombreColaborador || "este colaborador"}`
-              : "Todos los eventos y planes"}
-          </h2>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <h2 className="text-2xl font-bold text-[#334155]">
+              {colaboradorId
+                ? `Eventos de ${nombreColaborador || "este colaborador"}`
+                : "Todos los eventos y planes"}
+            </h2>
+            {botonCambiarFiltros}
+          </div>
           <p className="mt-1 text-sm text-[#64748b]">
             {fechaSeleccionada || periodo ? "Planes con sesión confirmada para las fechas elegidas." : "Primero los eventos que empiezan hoy y próximamente; después, los que ya están en curso."}
           </p>
@@ -547,6 +559,7 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
             ) : <span aria-disabled="true" className="rounded-full border border-orange-200 bg-white px-5 py-2 font-semibold opacity-40">Siguiente →</span>}
           </nav>
         )}
+        <div className="mt-6 flex justify-center">{botonCambiarFiltros}</div>
       </section>
 
     </main>
