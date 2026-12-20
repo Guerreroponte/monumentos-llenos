@@ -1,3 +1,4 @@
+import DestinoGastronomico from "./DestinoGastronomico";
 import GastronomiaArcos from "./GastronomiaArcos";
 import GastronomiaGuadix from "./GastronomiaGuadix";
 import GastronomiaHondarribia from "./GastronomiaHondarribia";
@@ -134,9 +135,11 @@ export default function GuiaGastronomica() {
         <section id="experiencias" className="mt-14 scroll-mt-28">
           <h2 className={h2}>{experiencias.length} experiencias de turismo gastronómico en España</h2>
           <p className={`${parrafo} max-w-3xl`}>Esta selección combina ciudades peninsulares y dos propuestas canarias centradas en el origen de los ingredientes. No pretende ordenar «las mejores» experiencias de España: reúne maneras distintas de explorar su gastronomía. Las fichas estaban publicadas al revisarlas; las plazas para una fecha concreta se consultan en el calendario de reserva.</p>
+          <p className="mt-4 text-sm leading-6 text-slate-600">Abre un destino para consultar su propuesta. Puedes abrir varios apartados para comparar.</p>
           <div className="mt-8 space-y-6">
             {experiencias.map((e, i) => (
-              <section id={e.id} key={e.id} aria-labelledby={`${e.id}-titulo`} className="scroll-mt-28 rounded-3xl border border-orange-200 bg-white p-6 sm:p-8">
+              <DestinoGastronomico id={e.id} key={e.id} ciudad={e.ciudad} tipo={e.tipo}>
+              <section id={e.id} aria-labelledby={`${e.id}-titulo`} className="scroll-mt-28 rounded-3xl border border-orange-200 bg-white p-6 sm:p-8">
                 <p className="text-xs font-bold uppercase tracking-widest text-orange-800">{String(i + 1).padStart(2, "0")} · {e.tipo}</p>
                 <h3 id={`${e.id}-titulo`} className="mt-3 text-2xl font-bold leading-snug">{e.titulo}</h3>
                 <p className="mt-3 text-sm font-medium text-slate-600">{e.duracion} · {e.idioma}</p>
@@ -199,6 +202,7 @@ export default function GuiaGastronomica() {
                 {e.id === "granada" && <p className="mt-2 text-sm leading-6 text-slate-600">Si GetYourGuide abre una lista de resultados, selecciona «Granada: ruta de tapas - todo incluido», de Food Lover Tour Andalucia.</p>}
                 {e.id === "cordoba" && <p className="mt-2 text-sm leading-6 text-slate-600">Si GetYourGuide abre una lista de resultados, selecciona «Córdoba: tarde de cata de vino local», de Ontdek Córdoba.</p>}
               </section>
+              </DestinoGastronomico>
             ))}
           </div>
         </section>
@@ -216,44 +220,44 @@ export default function GuiaGastronomica() {
           </figure>
         </div>
 
-        <GastronomiaLorca />
-        <GastronomiaPuerto />
-        <GastronomiaMiranda />
-        <GastronomiaSiguenza />
-        <GastronomiaTudela />
-        <GastronomiaTarazona />
-        <GastronomiaCalatayud />
-        <GastronomiaEstella />
-        <GastronomiaAlmazan />
-        <GastronomiaArcos />
-        <GastronomiaGuadix />
-        <GastronomiaHondarribia />
-        <GastronomiaHaro />
-        <GastronomiaAlmagro />
-        <GastronomiaLerma />
-        <GastronomiaOlite />
-        <GastronomiaRequena />
-        <GastronomiaAllariz />
-        <GastronomiaMondonedo />
-        <GastronomiaViveiro />
-        <GastronomiaMonforteDeLemos />
-        <GastronomiaTui />
-        <GastronomiaRibadavia />
-        <GastronomiaBetanzos />
-        <GastronomiaMontilla />
-        <GastronomiaEstepa />
-        <GastronomiaAntequera />
-        <GastronomiaLucena />
-        <GastronomiaPriegoDeCordoba />
-        <GastronomiaAlcalaLaReal />
-        <GastronomiaMedinaceli />
-        <GastronomiaOsuna />
-        <GastronomiaCiudadRodrigo />
-        <GastronomiaEcija />
-        <GastronomiaCarmona />
-        <GastronomiaManresa />
-        <GastronomiaCaceres />
-        <GastronomiaDaroca />
+        <DestinoGastronomico id="lorca" ciudad="Lorca"><GastronomiaLorca /></DestinoGastronomico>
+        <DestinoGastronomico id="el-puerto-de-santa-maria" ciudad="El Puerto de Santa María"><GastronomiaPuerto /></DestinoGastronomico>
+        <DestinoGastronomico id="miranda-de-ebro" ciudad="Miranda de Ebro"><GastronomiaMiranda /></DestinoGastronomico>
+        <DestinoGastronomico id="siguenza" ciudad="Sigüenza"><GastronomiaSiguenza /></DestinoGastronomico>
+        <DestinoGastronomico id="tudela" ciudad="Tudela"><GastronomiaTudela /></DestinoGastronomico>
+        <DestinoGastronomico id="tarazona" ciudad="Tarazona"><GastronomiaTarazona /></DestinoGastronomico>
+        <DestinoGastronomico id="calatayud" ciudad="Calatayud"><GastronomiaCalatayud /></DestinoGastronomico>
+        <DestinoGastronomico id="estella-lizarra" ciudad="Estella-Lizarra"><GastronomiaEstella /></DestinoGastronomico>
+        <DestinoGastronomico id="almazan" ciudad="Almazán"><GastronomiaAlmazan /></DestinoGastronomico>
+        <DestinoGastronomico id="arcos-de-la-frontera" ciudad="Arcos de la Frontera"><GastronomiaArcos /></DestinoGastronomico>
+        <DestinoGastronomico id="guadix" ciudad="Guadix"><GastronomiaGuadix /></DestinoGastronomico>
+        <DestinoGastronomico id="hondarribia" ciudad="Hondarribia"><GastronomiaHondarribia /></DestinoGastronomico>
+        <DestinoGastronomico id="haro" ciudad="Haro"><GastronomiaHaro /></DestinoGastronomico>
+        <DestinoGastronomico id="almagro" ciudad="Almagro"><GastronomiaAlmagro /></DestinoGastronomico>
+        <DestinoGastronomico id="lerma" ciudad="Lerma"><GastronomiaLerma /></DestinoGastronomico>
+        <DestinoGastronomico id="olite" ciudad="Olite"><GastronomiaOlite /></DestinoGastronomico>
+        <DestinoGastronomico id="requena" ciudad="Requena"><GastronomiaRequena /></DestinoGastronomico>
+        <DestinoGastronomico id="allariz" ciudad="Allariz"><GastronomiaAllariz /></DestinoGastronomico>
+        <DestinoGastronomico id="mondonedo" ciudad="Mondoñedo"><GastronomiaMondonedo /></DestinoGastronomico>
+        <DestinoGastronomico id="viveiro" ciudad="Viveiro"><GastronomiaViveiro /></DestinoGastronomico>
+        <DestinoGastronomico id="monforte-de-lemos" ciudad="Monforte de Lemos"><GastronomiaMonforteDeLemos /></DestinoGastronomico>
+        <DestinoGastronomico id="tui" ciudad="Tui"><GastronomiaTui /></DestinoGastronomico>
+        <DestinoGastronomico id="ribadavia" ciudad="Ribadavia"><GastronomiaRibadavia /></DestinoGastronomico>
+        <DestinoGastronomico id="betanzos" ciudad="Betanzos"><GastronomiaBetanzos /></DestinoGastronomico>
+        <DestinoGastronomico id="montilla" ciudad="Montilla"><GastronomiaMontilla /></DestinoGastronomico>
+        <DestinoGastronomico id="estepa" ciudad="Estepa"><GastronomiaEstepa /></DestinoGastronomico>
+        <DestinoGastronomico id="antequera" ciudad="Antequera"><GastronomiaAntequera /></DestinoGastronomico>
+        <DestinoGastronomico id="lucena" ciudad="Lucena"><GastronomiaLucena /></DestinoGastronomico>
+        <DestinoGastronomico id="priego-de-cordoba" ciudad="Priego de Córdoba"><GastronomiaPriegoDeCordoba /></DestinoGastronomico>
+        <DestinoGastronomico id="alcala-la-real" ciudad="Alcalá la Real"><GastronomiaAlcalaLaReal /></DestinoGastronomico>
+        <DestinoGastronomico id="medinaceli" ciudad="Medinaceli"><GastronomiaMedinaceli /></DestinoGastronomico>
+        <DestinoGastronomico id="osuna" ciudad="Osuna"><GastronomiaOsuna /></DestinoGastronomico>
+        <DestinoGastronomico id="ciudad-rodrigo" ciudad="Ciudad Rodrigo"><GastronomiaCiudadRodrigo /></DestinoGastronomico>
+        <DestinoGastronomico id="ecija" ciudad="Écija"><GastronomiaEcija /></DestinoGastronomico>
+        <DestinoGastronomico id="carmona" ciudad="Carmona"><GastronomiaCarmona /></DestinoGastronomico>
+        <DestinoGastronomico id="manresa" ciudad="Manresa"><GastronomiaManresa /></DestinoGastronomico>
+        <DestinoGastronomico id="caceres" ciudad="Cáceres"><GastronomiaCaceres /></DestinoGastronomico>
+        <DestinoGastronomico id="daroca" ciudad="Daroca"><GastronomiaDaroca /></DestinoGastronomico>
 
         <section id="escapadas" className="mt-14 scroll-mt-28 max-w-3xl">
           <h2 className={h2}>Cómo organizar una escapada gastronómica sin llenarla de reservas</h2>
