@@ -74,19 +74,35 @@ export default function QueHacerPage({ ciudadesDisponibles, ciudadesConRuta, err
   const [busqueda, setBusqueda] = useState("");
   const [soloRutas, setSoloRutas] = useState(false);
   const [busquedaGuias, setBusquedaGuias] = useState("");
+  const [guiasAbiertas, setGuiasAbiertas] = useState(false);
+  const [guiaActiva, setGuiaActiva] = useState(-1);
   const palabrasBuscadas = normalizarBusqueda(busquedaGuias).split(" ").filter(Boolean);
   const guiasVisibles = (soloRutas ? guiasConRuta : guias).filter((ciudad) => {
     const palabrasCiudad = normalizarBusqueda(ciudad).split(" ");
     return palabrasBuscadas.every((palabra) => palabrasCiudad.some((termino) => termino.startsWith(palabra)));
   });
 
+  const opcionesGuias = guiasVisibles.slice(0, 8);
+  const mostrarSugerenciasGuias = guiasAbiertas && palabrasBuscadas.length > 0 && opcionesGuias.length > 0;
+
+  function elegirGuia(ciudad: string) {
+    setBusquedaGuias(ciudad);
+    campoBusquedaGuias.current?.focus({ preventScroll: true });
+    setGuiasAbiertas(false);
+    setGuiaActiva(-1);
+  }
+
   function limpiarBusquedaGuias() {
     setBusquedaGuias("");
     campoBusquedaGuias.current?.focus({ preventScroll: true });
+    setGuiasAbiertas(false);
+    setGuiaActiva(-1);
   }
 
   function mostrarRutas() {
     setBusquedaGuias("");
+    setGuiasAbiertas(false);
+    setGuiaActiva(-1);
     setSoloRutas(true);
     tituloGuias.current?.focus({ preventScroll: true });
     tituloGuias.current?.scrollIntoView({ block: "start" });
@@ -294,34 +310,82 @@ export default function QueHacerPage({ ciudadesDisponibles, ciudadesConRuta, err
           <p className="mt-3 text-slate-600">
             Ideas de rutas, visitas y consejos prácticos para combinar con tu próximo plan.
           </p>
-          <div className="mt-5 rounded-2xl border border-orange-200 bg-white p-4 sm:p-5">
+          <div className="mt-5 rounded-2xl border border-orange-200 bg-white p-4 sm:p-5" onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setGuiasAbiertas(false);
+              setGuiaActiva(-1);
+            }
+          }}>
             <label htmlFor="buscar-guias" className="block font-semibold text-slate-900">Buscar en las guías</label>
             <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div className="relative min-w-0 flex-1">
               <input
                 ref={campoBusquedaGuias}
                 id="buscar-guias"
                 type="search"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded={mostrarSugerenciasGuias}
+                aria-activedescendant={mostrarSugerenciasGuias && guiaActiva >= 0 ? `guia-opcion-${guiaActiva}` : undefined}
                 value={busquedaGuias}
-                onChange={(event) => setBusquedaGuias(event.target.value)}
-                placeholder="Ej.: Arcos, Betanzos o Málaga"
+                onChange={(event) => { setBusquedaGuias(event.target.value); setGuiasAbiertas(true); setGuiaActiva(-1); }}
+                onFocus={() => { setGuiasAbiertas(true); setGuiaActiva(-1); }}
+                onClick={() => setGuiasAbiertas(true)}
+                onKeyDown={(event) => {
+                  if (event.nativeEvent.isComposing) return;
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    setGuiasAbiertas(false);
+                    setGuiaActiva(-1);
+                  }
+                  if ((event.key === "ArrowDown" || event.key === "ArrowUp") && opcionesGuias.length > 0 && palabrasBuscadas.length > 0) {
+                    event.preventDefault();
+                    setGuiasAbiertas(true);
+                    setGuiaActiva((indice) => {
+                      if (!mostrarSugerenciasGuias) return event.key === "ArrowDown" ? 0 : opcionesGuias.length - 1;
+                      return event.key === "ArrowDown" ? (indice + 1) % opcionesGuias.length : (indice <= 0 ? opcionesGuias.length : indice) - 1;
+                    });
+                  }
+                  if (event.key === "Enter" && mostrarSugerenciasGuias) {
+                    event.preventDefault();
+                    elegirGuia(opcionesGuias[guiaActiva >= 0 ? guiaActiva : 0]);
+                  }
+                }}
+                placeholder="Ej.: Arcos, Betanzos o Cádiz"
                 autoComplete="off"
                 spellCheck={false}
                 maxLength={100}
                 aria-describedby="buscar-guias-ayuda"
-                aria-controls="lista-guias"
-                className="min-h-12 min-w-0 flex-1 rounded-xl border border-orange-200 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
+                aria-controls={mostrarSugerenciasGuias ? "sugerencias-guias" : undefined}
+                className="min-h-12 w-full min-w-0 rounded-xl border border-orange-200 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
               />
+              {mostrarSugerenciasGuias && (
+                <ul id="sugerencias-guias" role="listbox" aria-label="Ciudades con guía que coinciden" className="relative z-30 mt-2 max-h-64 touch-pan-y overflow-y-auto overscroll-contain rounded-xl border border-orange-200 bg-white p-1 shadow-lg sm:absolute sm:left-0 sm:right-0 sm:top-full">
+                  {opcionesGuias.map((ciudad, indice) => (
+                    <li key={ciudad} role="presentation">
+                      <button type="button" role="option" id={`guia-opcion-${indice}`} tabIndex={-1} aria-selected={guiaActiva === indice}
+                        ref={(element) => { if (element && guiaActiva === indice) element.scrollIntoView({ block: "nearest" }); }}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => elegirGuia(ciudad)}
+                        className={`block min-h-11 w-full rounded-lg px-4 py-3 text-left text-base font-semibold text-slate-900 hover:bg-orange-50 ${guiaActiva === indice ? "bg-orange-100" : ""}`}>
+                        {ciudad}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              </div>
               {busquedaGuias.length > 0 && (
                 <button type="button" onClick={limpiarBusquedaGuias} className="min-h-11 shrink-0 rounded-xl px-4 py-2 text-sm font-bold text-orange-800 underline underline-offset-4 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
                   Limpiar búsqueda
                 </button>
               )}
             </div>
-            <p id="buscar-guias-ayuda" className="mt-2 text-sm text-slate-600">Filtra por ciudad, con o sin tildes.</p>
+            <p id="buscar-guias-ayuda" className="mt-2 text-sm text-slate-600">Escribe una ciudad y elige una sugerencia, con o sin tildes.</p>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-orange-200 bg-white px-3 text-sm font-semibold text-slate-900">
-              <input type="checkbox" checked={soloRutas} onChange={(event) => setSoloRutas(event.target.checked)} className="size-4 accent-orange-700" />
+              <input type="checkbox" checked={soloRutas} onChange={(event) => { setSoloRutas(event.target.checked); setGuiasAbiertas(false); setGuiaActiva(-1); }} className="size-4 accent-orange-700" />
               Solo rutas a pie
             </label>
             <p className="text-sm text-slate-600" role="status" aria-atomic="true">{guiasVisibles.length} {guiasVisibles.length === 1 ? "guía" : "guías"}</p>
