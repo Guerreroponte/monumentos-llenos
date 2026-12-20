@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { normalizarBusqueda } from "@/lib/busqueda";
 
 const guiasDestacadas = ["Castellón de la Plana", "Huelva", "Guadalajara", "Lleida", "Almería", "Cádiz", "Girona", "Tarragona", "Cuenca", "Huesca", "Burgos", "Ávila", "Toledo", "Salamanca"];
 
@@ -64,6 +65,7 @@ function limpiarCiudad(ciudad: string) { return ciudad.replace(/\s+/g, " ").trim
 export default function QueHacerPage({ ciudadesDisponibles, ciudadesConRuta, errorCiudades = false }: { ciudadesDisponibles: string[]; ciudadesConRuta: string[]; errorCiudades?: boolean }) {
   const router = useRouter();
   const tituloGuias = useRef<HTMLHeadingElement>(null);
+  const campoBusquedaGuias = useRef<HTMLInputElement>(null);
   const ciudadesRuta = new Set(ciudadesConRuta.map(slugCiudad));
   const guias = [...guiasDestacadas, ...ciudadesConRuta.filter((ciudad) => !guiasDestacadas.includes(ciudad))]
     .sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
@@ -71,9 +73,20 @@ export default function QueHacerPage({ ciudadesDisponibles, ciudadesConRuta, err
 
   const [busqueda, setBusqueda] = useState("");
   const [soloRutas, setSoloRutas] = useState(false);
-  const guiasVisibles = soloRutas ? guiasConRuta : guias;
+  const [busquedaGuias, setBusquedaGuias] = useState("");
+  const palabrasBuscadas = normalizarBusqueda(busquedaGuias).split(" ").filter(Boolean);
+  const guiasVisibles = (soloRutas ? guiasConRuta : guias).filter((ciudad) => {
+    const palabrasCiudad = normalizarBusqueda(ciudad).split(" ");
+    return palabrasBuscadas.every((palabra) => palabrasCiudad.some((termino) => termino.startsWith(palabra)));
+  });
+
+  function limpiarBusquedaGuias() {
+    setBusquedaGuias("");
+    campoBusquedaGuias.current?.focus({ preventScroll: true });
+  }
 
   function mostrarRutas() {
+    setBusquedaGuias("");
     setSoloRutas(true);
     tituloGuias.current?.focus({ preventScroll: true });
     tituloGuias.current?.scrollIntoView({ block: "start" });
@@ -281,14 +294,45 @@ export default function QueHacerPage({ ciudadesDisponibles, ciudadesConRuta, err
           <p className="mt-3 text-slate-600">
             Ideas de rutas, visitas y consejos prácticos para combinar con tu próximo plan.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="mt-5 rounded-2xl border border-orange-200 bg-white p-4 sm:p-5">
+            <label htmlFor="buscar-guias" className="block font-semibold text-slate-900">Buscar en las guías</label>
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+              <input
+                ref={campoBusquedaGuias}
+                id="buscar-guias"
+                type="search"
+                value={busquedaGuias}
+                onChange={(event) => setBusquedaGuias(event.target.value)}
+                placeholder="Ej.: Arcos, Betanzos o Málaga"
+                autoComplete="off"
+                spellCheck={false}
+                maxLength={100}
+                aria-describedby="buscar-guias-ayuda"
+                aria-controls="lista-guias"
+                className="min-h-12 min-w-0 flex-1 rounded-xl border border-orange-200 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
+              />
+              {busquedaGuias.length > 0 && (
+                <button type="button" onClick={limpiarBusquedaGuias} className="min-h-11 shrink-0 rounded-xl px-4 py-2 text-sm font-bold text-orange-800 underline underline-offset-4 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
+                  Limpiar búsqueda
+                </button>
+              )}
+            </div>
+            <p id="buscar-guias-ayuda" className="mt-2 text-sm text-slate-600">Filtra por ciudad, con o sin tildes.</p>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-orange-200 bg-white px-3 text-sm font-semibold text-slate-900">
               <input type="checkbox" checked={soloRutas} onChange={(event) => setSoloRutas(event.target.checked)} className="size-4 accent-orange-700" />
               Solo rutas a pie
             </label>
-            <p className="text-sm text-slate-600" role="status">{guiasVisibles.length} guías</p>
+            <p className="text-sm text-slate-600" role="status" aria-atomic="true">{guiasVisibles.length} {guiasVisibles.length === 1 ? "guía" : "guías"}</p>
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {guiasVisibles.length === 0 && (
+            <div className="mt-4 rounded-2xl border border-orange-200 bg-white p-5">
+              <p className="font-semibold text-slate-900">No hay {soloRutas ? "rutas a pie" : "guías"} que coincidan con esta búsqueda.</p>
+              <p className="mt-2 text-sm text-slate-600">{soloRutas ? "Prueba con otra ciudad o desmarca «Solo rutas a pie»." : "Prueba con otra ciudad o limpia la búsqueda."}</p>
+            </div>
+          )}
+          <div id="lista-guias" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {guiasVisibles.map((ciudad) => (
               <Link key={ciudad} href={`/que-hacer/${slugCiudad(ciudad)}#guia-local`}
                 className="rounded-2xl border border-orange-200 bg-white p-6 shadow-sm transition hover:border-orange-400 hover:shadow-md">
