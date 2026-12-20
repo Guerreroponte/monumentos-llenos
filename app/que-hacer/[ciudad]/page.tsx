@@ -448,8 +448,8 @@ export default async function CiudadPage({
           >
             🤝 {colaboradoresCiudad.total} {colaboradoresCiudad.total === 1 ? "sala colaboradora" : "salas colaboradoras"}
           </a>}
-          <a href="#guia-local" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-            📖 Guía local
+          <a href={RutaAPie ? "#ruta-a-pie" : "#guia-local"} className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            📖 {RutaAPie ? "Guía y ruta a pie" : "Guía local"}
           </a>
           {tieneGastronomiaCiudad(ciudadSlug) && <a href="#gastronomia" className="rounded-full border border-orange-100 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             🍴 Gastronomía
