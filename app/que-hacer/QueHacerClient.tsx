@@ -99,13 +99,17 @@ export default function QueHacerPage({ ciudadesDisponibles, ciudadesConRuta, err
     setGuiaActiva(-1);
   }
 
-  function mostrarRutas() {
+  function mostrarGuias(conRuta: boolean) {
     setBusquedaGuias("");
     setGuiasAbiertas(false);
     setGuiaActiva(-1);
-    setSoloRutas(true);
+    setSoloRutas(conRuta);
     tituloGuias.current?.focus({ preventScroll: true });
     tituloGuias.current?.scrollIntoView({ block: "start" });
+  }
+
+  function mostrarRutas() {
+    mostrarGuias(true);
   }
 
   const sugerencias = useMemo(() => {
@@ -227,6 +231,25 @@ export default function QueHacerPage({ ciudadesDisponibles, ciudadesConRuta, err
                 </div>
               )}
           </form>
+
+          <nav aria-label="Accesos a guías y rutas" className="mt-4 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => mostrarGuias(false)}
+              className="min-h-11 rounded-full border border-orange-300 bg-white px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"
+            >
+              Todas las guías
+            </button>
+            {guiasConRuta.length > 0 && (
+              <button
+                type="button"
+                onClick={mostrarRutas}
+                className="min-h-11 rounded-full border border-orange-300 bg-white px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"
+              >
+                Rutas a pie
+              </button>
+            )}
+          </nav>
 
           {errorCiudades && (
             <p className="mt-4 text-sm font-medium text-slate-500">
