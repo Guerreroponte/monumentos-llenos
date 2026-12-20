@@ -43,7 +43,7 @@ export default function FiltrosColaboradores({
   }
 
   return (
-    <form action="/colaboradores" method="get" className="mt-8 flex flex-wrap items-end gap-4 rounded-3xl border border-orange-100 bg-white p-5">
+    <form action="/colaboradores" method="get" className="mt-4 flex flex-wrap items-end gap-3 rounded-3xl border border-orange-100 bg-white p-4 md:mt-8 md:gap-4 md:p-5">
       <div className="relative min-w-0 w-full sm:w-auto sm:flex-1"
         onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) setAbierto(false);

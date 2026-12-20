@@ -325,7 +325,7 @@ export default async function ColaboradoresPage({
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-white text-slate-900">
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-20">
         <Link
           href="/"
           className="inline-flex rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:text-orange-600"
@@ -333,23 +333,26 @@ export default async function ColaboradoresPage({
           ← Volver al inicio
         </Link>
 
-        <div className="mt-8 max-w-4xl">
+        <div className="mt-5 max-w-4xl md:mt-8">
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-orange-600">
             Comunidad colaboradora
           </p>
 
-          <h1 className="mt-3 text-4xl font-extrabold leading-tight text-slate-900 md:text-6xl">
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight text-slate-900 md:text-6xl">
             {ciudadSeleccionada ? `Colaboradores en ${ciudadVisible}` : `${todosColaboradores.length + entidades.length} colaboradores que ayudan a mover planes reales`}
           </h1>
 
-          <p className="mt-6 text-lg leading-8 text-slate-600">
+          <p className="mt-3 text-base leading-6 text-slate-600 md:hidden">
+            Encuentra salas, medios y proyectos por nombre o ciudad y consulta su programación.
+          </p>
+          <p className="mt-6 hidden text-lg leading-8 text-slate-600 md:block">
             Salas, entidades, instituciones, medios, proyectos, promotoras y espacios que comparten
             programación, recomendaciones, sorteos o eventos destacados para que
             más personas descubran música y planes con ambiente.
           </p>
         </div>
 
-        <div className="mt-12"><h2 className="text-2xl font-extrabold">Salas, medios y proyectos</h2><p className="mt-2 text-sm text-slate-600">Filtra los colaboradores de programación por nombre o ciudad.</p></div>
+        <div className="mt-6 md:mt-12"><h2 className="text-xl font-extrabold md:text-2xl">Salas, medios y proyectos</h2><p className="mt-2 hidden text-sm text-slate-600 md:block">Filtra los colaboradores de programación por nombre o ciudad.</p></div>
         <FiltrosColaboradores
           key={JSON.stringify([nombreBuscado, ciudadVisible])}
           opciones={todosColaboradores.map(({ id, nombre, ciudad }) => ({ id, nombre, ciudad }))}
@@ -366,21 +369,21 @@ export default async function ColaboradoresPage({
         )}
 
         {colaboradoresMusicales.length > 0 && (
-          <section className="mt-12">
+          <section className="mt-8 md:mt-12">
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600">
                 🎵 Colaboradores musicales
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
+              <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
                 Espacios y organizaciones donde la música sucede
               </h2>
-              <p className="mt-3 text-base leading-7 text-slate-600">
+              <p className="mt-3 hidden text-base leading-7 text-slate-600 md:block">
                 Salas, ciclos, festivales, promotoras e instituciones que comparten
                 conciertos y programación con la comunidad de Lugares Llenos.
               </p>
             </div>
 
-            <div className="mt-7 grid gap-5 md:grid-cols-3">
+            <div className="mt-5 grid gap-5 md:mt-7 md:grid-cols-3">
               {colaboradoresMusicales.map((colaborador) => (
                 <ColaboradorCard
                   key={colaborador.id}
@@ -401,21 +404,21 @@ export default async function ColaboradoresPage({
         )}
 
         {mediosYProyectos.length > 0 && (
-          <section className="mt-16">
+          <section className="mt-10 md:mt-16">
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600">
                 📰 Medios y proyectos colaboradores
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
+              <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
                 Comunidades que impulsan y recomiendan música
               </h2>
-              <p className="mt-3 text-base leading-7 text-slate-600">
+              <p className="mt-3 hidden text-base leading-7 text-slate-600 md:block">
                 Medios, comunidades y proyectos que dan visibilidad a artistas,
                 festivales, salas y nuevas propuestas musicales.
               </p>
             </div>
 
-            <div className="mt-7 grid gap-5 md:grid-cols-3">
+            <div className="mt-5 grid gap-5 md:mt-7 md:grid-cols-3">
               {mediosYProyectos.map((colaborador) => (
                 <ColaboradorCard
                   key={colaborador.id}
