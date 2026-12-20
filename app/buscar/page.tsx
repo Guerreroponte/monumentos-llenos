@@ -48,6 +48,7 @@ export default async function BuscarPage({ searchParams }: { searchParams: Promi
     { id: "lugares", etiqueta: "Lugares", titulo: "Lugares", descripcion: "lugares", total: lugares.total, estado: datos?.lugares.status },
   ];
   const gruposVacios = grupos.filter(grupo => grupo.total === 0);
+  const sinResultados = grupos.every(grupo => grupo.estado === "fulfilled" && grupo.total === 0);
   return <main className="min-h-screen bg-[#fff7ed] text-slate-900 px-4 py-10 sm:py-14">
     <div className="mx-auto max-w-5xl">
       <div className={!q ? "relative rounded-[2rem] border border-orange-100 bg-gradient-to-br from-white via-orange-50 to-amber-100/60 p-6 shadow-sm sm:p-9" : ""}>
@@ -56,7 +57,17 @@ export default async function BuscarPage({ searchParams }: { searchParams: Promi
       <p className="mb-6 mt-3 text-slate-600">Eventos, lugares y ciudades en una sola búsqueda. Puedes escribir con o sin tildes.</p>
       <BusquedaGlobalForm key={q} consulta={q} />
       </div>
-      {!datos ? (q ? <p className="mt-8 rounded-3xl bg-white p-6">Escribe al menos dos letras o números para buscar.</p> : <ExplorarBusqueda />) : <>
+      {!datos ? (q ? <p className="mt-8 rounded-3xl bg-white p-6">Escribe al menos dos letras o números para buscar.</p> : <ExplorarBusqueda />) : sinResultados ? (
+        <section aria-labelledby="busqueda-sin-resultados" className="mt-8 rounded-3xl border border-orange-100 bg-white p-6 shadow-sm">
+          <h2 id="busqueda-sin-resultados" className="break-words text-xl font-bold text-slate-900">No encontramos resultados para «{q}»</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-600">Prueba con otro nombre o ciudad, o continúa explorando.</p>
+          <nav aria-label="Alternativas a la búsqueda" className="mt-5 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+            <Link href="/que-hacer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Explorar ciudades</Link>
+            <Link href="/eventos" className="inline-flex min-h-11 items-center justify-center rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-bold text-orange-800 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Ver eventos</Link>
+            <Link href="/buscar" className="inline-flex min-h-11 items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-orange-700 underline underline-offset-4 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Limpiar búsqueda</Link>
+          </nav>
+        </section>
+      ) : <>
         <h2 className="mt-8 text-xl font-bold text-slate-900">Resultados para «{q}»</h2>
         <nav aria-label="Tipos de resultados" className="my-5 flex flex-wrap gap-3">
           {grupos.map(({ id, etiqueta, total, estado }) => <a key={id} href={`#${id}`} className="rounded-full border border-orange-200 bg-white px-4 py-2 font-semibold text-slate-700">{etiqueta}{estado === "fulfilled" ? ` · ${total}` : " · No disponible"}</a>)}
