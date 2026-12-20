@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"arcos-de-la-frontera": {
+  "intro": "Recorre el casco antiguo de Arcos de la Frontera combinando patrimonio y miradores. Este paseo por libre enlaza cinco lugares y termina junto a la Puerta de Matrera. Elige las visitas interiores según sus aperturas y deja margen para las cuestas, las paradas y el regreso.",
+  "sections": [
+    [
+      "Comenzar en Santa María y el Cabildo",
+      "Sitúate junto a la [basílica de Santa María](/lugar/basilica-santa-maria-asuncion-arcos-frontera). Antes de salir, decide si quieres añadir una visita interior y organiza el paseo alrededor de la apertura confirmada."
+    ],
+    [
+      "El Mayorazgo y San Pedro",
+      "Continúa hacia el [Palacio del Mayorazgo](/lugar/palacio-mayorazgo-arcos-frontera) y la [iglesia de San Pedro](/lugar/iglesia-san-pedro-arcos-frontera). Puedes hacer las paradas exteriores o reservar más tiempo para patios, exposiciones y templos, según lo que esté disponible."
+    ],
+    [
+      "Una pausa en Abades",
+      "El [mirador de Abades](/lugar/mirador-abades-arcos-frontera) permite detenerse antes del último tramo. Lleva calzado adecuado para el empedrado y evita bloquear las calles más estrechas al hacer fotografías."
+    ],
+    [
+      "Terminar en Matrera y organizar el regreso",
+      "La [Puerta de Matrera](/lugar/puerta-matrera-arcos-frontera) cierra el recorrido. La ruta no es circular: calcula la subida de vuelta antes de fijar la hora de una comida o de otra visita. Las entradas, consumiciones y compras se organizan por separado."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Arcos · paseo monumental",
+      "https://www.turismoarcos.es/arcos-en-2-dias/"
+    ],
+    [
+      "Turismo de Arcos · miradores",
+      "https://www.turismoarcos.es/rincones-y-miradores/"
+    ],
+    [
+      "Turismo de Arcos · gastronomía",
+      "https://www.turismoarcos.es/gastronomia/"
+    ]
+  ]
+},
 "guadix": {
   "intro": "Combina el casco histórico de Guadix con sus miradores y el barrio de las cuevas. Esta propuesta por libre enlaza cinco lugares y permite elegir las visitas interiores según sus aperturas. Reserva tiempo para las cuestas, las paradas y una comida sin prisas.",
   "sections": [
