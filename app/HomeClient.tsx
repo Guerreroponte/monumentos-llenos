@@ -2081,6 +2081,12 @@ ${url}`;
             <SelectorCiudad etiqueta="Ciudad en el mapa" ciudades={ciudadesMapa}
               valor={busquedaCiudad} onChange={seleccionarCiudadLugar} />
           </div>
+          <a
+            href="#resultados-lugares"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-3 text-sm font-bold text-orange-800 shadow-sm transition hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 sm:w-auto"
+          >
+            Ver estos lugares en lista <span aria-hidden="true">↑</span>
+          </a>
           {(busquedaNombre || busquedaCiudad) && (
             <button type="button" onClick={() => { setBusquedaNombre(""); seleccionarCiudadLugar(""); }} className="min-h-11 rounded-xl border border-orange-200 bg-white px-4 text-sm font-semibold text-orange-800 hover:bg-orange-50">
               Limpiar filtros
