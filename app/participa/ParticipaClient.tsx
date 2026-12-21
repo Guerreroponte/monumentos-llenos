@@ -637,10 +637,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
 
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                    <label htmlFor="participa-nombre" className="mb-2 block text-sm font-semibold text-[#334155]">
                       ¿Qué plan es? *
                     </label>
                     <input
+                      id="participa-nombre"
                       value={nombre}
                       onChange={(e) => setNombre(e.target.value)}
                       placeholder={
@@ -653,10 +654,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                    <label htmlFor="participa-ciudad" className="mb-2 block text-sm font-semibold text-[#334155]">
                       Ciudad *
                     </label>
                     <input
+                      id="participa-ciudad"
                       value={ciudad}
                       onChange={(e) => setCiudad(e.target.value)}
                       placeholder="Ej: Madrid, Málaga, Bilbao..."
@@ -667,11 +669,12 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
 
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                    <label htmlFor="participa-fecha-inicio" className="mb-2 block text-sm font-semibold text-[#334155]">
                       Fecha de inicio *
                     </label>
                     <input
                       type="date"
+                      id="participa-fecha-inicio"
                       value={fechaInicio}
                       onChange={(e) => {
                         const nuevaFechaInicio = e.target.value;
@@ -691,9 +694,9 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                    <p className="mb-2 block text-sm font-semibold text-[#334155]">
                       ¿Dura varios días?
-                    </label>
+                    </p>
 
                     <label className="flex min-h-[46px] items-center gap-3 rounded-xl border border-[#e2e8f0] bg-white px-4 py-3">
                       <input
@@ -717,12 +720,13 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
 
                   {variosDias && (
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-fecha-fin" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Fecha de fin
                       </label>
                       <input
                         type="date"
                         min={fechaInicio}
+                        id="participa-fecha-fin"
                         value={fechaFin}
                         onChange={(e) => setFechaFin(e.target.value)}
                         className="w-full rounded-xl border border-[#e2e8f0] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#fb923c]"
@@ -731,11 +735,12 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                   )}
 
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                    <label htmlFor="participa-hora-inicio" className="mb-2 block text-sm font-semibold text-[#334155]">
                       Hora aproximada
                     </label>
                     <input
                       type="time"
+                      id="participa-hora-inicio"
                       value={horaInicio}
                       onChange={(e) => setHoraInicio(e.target.value)}
                       className="w-full rounded-xl border border-[#e2e8f0] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#fb923c]"
@@ -743,10 +748,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                   </div>
 
                   <div className={variosDias ? "md:col-span-2" : ""}>
-                    <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                    <label htmlFor="participa-ubicacion" className="mb-2 block text-sm font-semibold text-[#334155]">
                       Zona o sitio concreto
                     </label>
                     <input
+                      id="participa-ubicacion"
                       value={ubicacionDetalle}
                       onChange={(e) => setUbicacionDetalle(e.target.value)}
                       placeholder="Ej: Plaza Nueva, Portixol, Cava Baja..."
@@ -756,10 +762,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                 </div>
 
                 <div className="mt-4">
-                  <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                  <label htmlFor="participa-descripcion" className="mb-2 block text-sm font-semibold text-[#334155]">
                     Cuenta algo útil
                   </label>
                   <textarea
+                    id="participa-descripcion"
                     value={descripcion}
                     onChange={(e) => setDescripcion(e.target.value)}
                     placeholder={categoriaEvento === "grande"
@@ -779,11 +786,12 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                <label htmlFor="participa-fotos" className="mb-2 block text-sm font-semibold text-[#334155]">
                   Foto opcional
                 </label>
 
                 <input
+                  id="participa-fotos"
                   ref={fileInputRef}
                   type="file"
                   accept="image/*"
@@ -822,11 +830,12 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                <label htmlFor="participa-video" className="mb-2 block text-sm font-semibold text-[#334155]">
                   Vídeo opcional
                 </label>
 
                 <input
+                  id="participa-video"
                   ref={videoInputRef}
                   type="file"
                   accept="video/mp4,video/webm,video/quicktime"
@@ -881,10 +890,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                 <div className="space-y-5 rounded-3xl border border-[#e5e7eb] bg-[#fafaf9] p-4 md:p-5">
                   <div className="grid gap-4 md:grid-cols-3">
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-provincia" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Provincia
                       </label>
                       <input
+                        id="participa-provincia"
                         value={provincia}
                         onChange={(e) => setProvincia(e.target.value)}
                         placeholder="Ej: Madrid"
@@ -893,10 +903,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-comunidad" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Comunidad autónoma
                       </label>
                       <input
+                        id="participa-comunidad"
                         value={comunidadAutonoma}
                         onChange={(e) => setComunidadAutonoma(e.target.value)}
                         placeholder="Ej: Comunidad de Madrid"
@@ -905,10 +916,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-subtipo" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Tipo / subtipo
                       </label>
                       <select
+                        id="participa-subtipo"
                         value={subtipo}
                         onChange={(e) => setSubtipo(e.target.value)}
                         className="w-full rounded-xl border border-[#e2e8f0] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#fb923c]"
@@ -924,11 +936,12 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
 
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-hora-fin" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Hora fin
                       </label>
                       <input
                         type="time"
+                        id="participa-hora-fin"
                         value={horaFin}
                         onChange={(e) => setHoraFin(e.target.value)}
                         className="w-full rounded-xl border border-[#e2e8f0] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#fb923c]"
@@ -936,10 +949,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-precio" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Precio
                       </label>
                       <input
+                        id="participa-precio"
                         value={precio}
                         onChange={(e) => setPrecio(e.target.value)}
                         placeholder="Ej: Gratis / 10€ / consumición"
@@ -950,10 +964,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
 
                   <div className="grid gap-4 md:grid-cols-3">
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-ambiente" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Ambiente
                       </label>
                       <input
+                        id="participa-ambiente"
                         value={ambiente}
                         onChange={(e) => setAmbiente(e.target.value)}
                         placeholder="Ej: Tranquilo / medio lleno / bastante ambiente"
@@ -962,10 +977,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-[#334155]">
+                      <label htmlFor="participa-enlace" className="mb-2 block text-sm font-semibold text-[#334155]">
                         Enlace
                       </label>
                       <input
+                        id="participa-enlace"
                         value={enlace}
                         onChange={(e) => setEnlace(e.target.value)}
                         placeholder="https://..."
