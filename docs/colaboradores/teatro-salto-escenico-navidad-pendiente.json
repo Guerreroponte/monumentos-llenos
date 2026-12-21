@@ -1,0 +1,74 @@
+[
+  {
+    "nombre": "El elfo que salvó la Navidad",
+    "fecha": "2026-12-26",
+    "hora": "12:30",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/96-el-elfo-que-salvo-la-navidad.html",
+    "promocion": null,
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "El elfo que salvó la Navidad",
+    "fecha": "2026-12-27",
+    "hora": "12:30",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/96-el-elfo-que-salvo-la-navidad.html",
+    "promocion": null,
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "El elfo que salvó la Navidad",
+    "fecha": "2026-12-28",
+    "hora": "17:00",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/96-el-elfo-que-salvo-la-navidad.html",
+    "promocion": null,
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "El elfo que salvó la Navidad",
+    "fecha": "2026-12-29",
+    "hora": "17:00",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/96-el-elfo-que-salvo-la-navidad.html",
+    "promocion": null,
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "La habitación mágica",
+    "fecha": "2026-12-27",
+    "hora": "17:00",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/55-la-habitacion-magica.html",
+    "promocion": "4×3 de Navidad: cuatro entradas por el precio de tres; consultar condiciones oficiales",
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "La habitación mágica",
+    "fecha": "2026-12-29",
+    "hora": "12:30",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/55-la-habitacion-magica.html",
+    "promocion": "4×3 de Navidad: cuatro entradas por el precio de tres; consultar condiciones oficiales",
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "La noche del gato negro",
+    "fecha": "2026-12-28",
+    "hora": "20:00",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/81-la-noche-del-gato-negro.html",
+    "promocion": null,
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "La noche del gato negro",
+    "fecha": "2026-12-29",
+    "hora": "20:00",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/81-la-noche-del-gato-negro.html",
+    "promocion": null,
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  },
+  {
+    "nombre": "La noche del gato negro",
+    "fecha": "2026-12-30",
+    "hora": "20:00",
+    "url_oficial": "https://www.saltoescenico.es/es/catalogo/c/81-la-noche-del-gato-negro.html",
+    "promocion": null,
+    "estado": "Pendiente de alta mediante el flujo autorizado de programación"
+  }
+]

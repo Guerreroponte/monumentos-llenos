@@ -60,6 +60,7 @@ export const SALAS_DESTACADAS_COLABORADORAS = [
   "Sala OFF Kids",
   "Teatro Zorrilla",
   "Sala Russafa",
+  "Teatro Salto Escénico",
 ];
 
 
