@@ -233,16 +233,6 @@ export default async function ColaboradorPage({
         </div>
 
         <article className="mt-8 overflow-hidden rounded-[34px] border border-orange-100 bg-white shadow-xl shadow-orange-100/70">
-          {colaborador.imagen && (
-            <div className="h-56 overflow-hidden sm:h-72">
-              <img
-                src={colaborador.imagen}
-                alt={colaborador.nombre}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          )}
-
           <div className="p-6 sm:p-8 md:p-10">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
               <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[26px] bg-white text-4xl shadow-md ring-1 ring-orange-100">
@@ -328,6 +318,33 @@ export default async function ColaboradorPage({
             </div>
           </div>
         </article>
+
+        {colaborador.imagen && (
+          <section id="imagenes" aria-labelledby="imagenes-espacio-titulo" className="mt-12 scroll-mt-28">
+            <h2 id="imagenes-espacio-titulo" className="text-3xl font-black tracking-tight text-slate-950">
+              Imágenes del espacio
+            </h2>
+            <figure className="mt-6 max-w-4xl overflow-hidden rounded-[28px] border border-orange-100 bg-white shadow-sm">
+              <a
+                href={colaborador.imagen}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ampliar imagen de ${colaborador.nombre}`}
+                className="block focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-orange-600"
+              >
+                <img
+                  src={colaborador.imagen}
+                  alt={`Imagen del espacio de ${colaborador.nombre}`}
+                  loading="lazy"
+                  className="aspect-[3/2] w-full object-contain"
+                />
+              </a>
+              <figcaption className="px-4 py-3 text-sm text-slate-600">
+                Pulsa la imagen para verla a tamaño completo.
+              </figcaption>
+            </figure>
+          </section>
+        )}
 
         <section id="proximos-eventos" className="mt-12 scroll-mt-28">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

@@ -31,3 +31,9 @@ Fila única de colaboradores creada con slug teatro-salto-escenico, destacado=tr
 El único cambio de código de producción es una línea en SALAS_DESTACADAS_COLABORADORAS: conserva los 51 nombres anteriores en el mismo orden y añade Teatro Salto Escénico como número 52. La copia visible y la copia aria-hidden del chip usan el logo y el slug correctos; la segunda conserva tabindex=-1. Activar el chip con teclado abre la ficha. El filtro por nombre de colaboradores devuelve una sola ficha para Salto Escénico.
 
 Comprobación visual y de navegación en móvil de 360/390 píxeles y PC de 1470: sin desbordamientos, foto y logo cargados, botones a web e Instagram correctos. TypeScript, ESLint de lib/home-data.ts, 100 pruebas existentes y compilación de producción correctos. Se regeneró únicamente la caché de tipos de Next al cambiar desde la rama del borrador; no se modificó el código para resolver tipos de rutas ya retiradas de esa rama.
+
+## Ajuste de ubicación de las imágenes · 21/12/2026
+
+A petición del usuario, la foto de la sala se retira de la tarjeta del listado y de la cabecera de la ficha. Se conserva en una sección interior «Imágenes del espacio», con proporción reservada para evitar saltos al cargar y un enlace para verla a tamaño completo. La imagen sigue almacenada en el mismo campo y URL; no se modifica ninguna fila de Supabase ni el chip de la portada.
+
+La consulta previa confirma que Salto Escénico es el único colaborador con imagen de sala. Se compararon antes y después las fichas de Teatro OFF y Teatro Zorrilla y el listado filtrado por OFF: texto, enlaces, imágenes y posiciones/tamaños idénticos. En Salto, la tarjeta conserva solo el logo; la sección interior carga la imagen original de 3000×2000 y el enlace de ampliación abre esa misma imagen. Sin desbordamiento en móvil de 360/390 píxeles y PC de 1470. Las 100 pruebas existentes, TypeScript y compilación pasan; ESLint no presenta errores.

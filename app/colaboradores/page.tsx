@@ -130,14 +130,6 @@ function ColaboradorCard({
 
   return (
     <article id={`colaborador-${colaborador.id}`} className="scroll-mt-28 overflow-hidden rounded-3xl border border-orange-100 bg-white/95 shadow-lg shadow-orange-100">
-      {colaborador.imagen && (
-        <img
-          src={colaborador.imagen}
-          alt={colaborador.nombre}
-          className="h-44 w-full object-cover"
-        />
-      )}
-
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
