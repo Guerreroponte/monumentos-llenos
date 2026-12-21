@@ -1,3 +1,4 @@
+import GastronomiaLlerena from "../turismo-gastronomico-espana/GastronomiaLlerena";
 import GastronomiaArcos from "../turismo-gastronomico-espana/GastronomiaArcos";
 import GastronomiaGuadix from "../turismo-gastronomico-espana/GastronomiaGuadix";
 import GastronomiaHondarribia from "../turismo-gastronomico-espana/GastronomiaHondarribia";
@@ -702,6 +703,7 @@ export default async function CiudadPage({
           </div>
         </section>}
 
+        {ciudadSlug === "llerena" && <GastronomiaLlerena ciudad />}
         {ciudadSlug === "arcos-de-la-frontera" && <GastronomiaArcos ciudad />}
         {ciudadSlug === "guadix" && <GastronomiaGuadix ciudad />}
         {ciudadSlug === "hondarribia" && <GastronomiaHondarribia ciudad />}

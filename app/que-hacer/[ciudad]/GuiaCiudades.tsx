@@ -2,6 +2,42 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"llerena": {
+  "intro": "Descubre Llerena, en la Campiña Sur de Badajoz, con un paseo por sus puertas, iglesias y plazas. Esta propuesta por libre enlaza cinco lugares del casco histórico y deja margen para añadir el museo y una pausa gastronómica. Elige las visitas interiores según la apertura confirmada del día.",
+  "sections": [
+    [
+      "Empezar en Montemolín y continuar hacia Santiago",
+      "Comienza en la [Puerta de Montemolín](/lugar/puerta-montemolin-llerena), en la plaza del Peso. Continúa hacia la iglesia de Santiago, donde puedes observar sus portadas desde la calle. Lleva calzado cómodo y respeta los accesos de las viviendas."
+    ],
+    [
+      "La Granada y la plaza de España",
+      "Acércate a la [iglesia de Nuestra Señora de la Granada](/lugar/iglesia-nuestra-senora-granada-llerena) y dedica una pausa a la plaza de España y sus soportales. La ruta permite ver los exteriores; si quieres entrar en los templos, confirma antes su apertura y las condiciones de la visita."
+    ],
+    [
+      "Añadir el Museo Histórico",
+      "El Museo Histórico Ciudad de Llerena se encuentra en el antiguo Palacio Episcopal, en la calle Zapatería. Consulta la disponibilidad de sus espacios antes de ajustar el paseo a una visita interior."
+    ],
+    [
+      "Terminar en la Fuente Pellejera y elegir dónde comer",
+      "La [Fuente Pellejera](/lugar/fuente-pellejera-llerena) cierra el recorrido. Desde aquí puedes organizar el regreso y buscar una carta con cocina extremeña. Entradas, comidas y compras se organizan y pagan por separado; comprueba el precio final y las opciones para tus necesidades alimentarias."
+    ]
+  ],
+  "sources": [
+    ["Turismo de Llerena · iglesia de Santiago", "https://turismo.llerena.org/listado/llerena/visita/iglesia-de-santiago-apostol/"],
+    [
+      "Turismo de Llerena · plaza de España",
+      "https://turismo.llerena.org/listado/llerena/visita/plaza-de-espana/"
+    ],
+    [
+      "Turismo de Llerena · Museo Histórico",
+      "https://turismo.llerena.org/listado/llerena/visita/palacio-episcopal-o-casa-prioral-museo-de-llerena/"
+    ],
+    [
+      "Turismo de Llerena · gastronomía",
+      "https://turismo.llerena.org/gastronomia/"
+    ]
+  ]
+},
 "arcos-de-la-frontera": {
   "intro": "Recorre el casco antiguo de Arcos de la Frontera combinando patrimonio y miradores. Este paseo por libre enlaza cinco lugares y termina junto a la Puerta de Matrera. Elige las visitas interiores según sus aperturas y deja margen para las cuestas, las paradas y el regreso.",
   "sections": [
