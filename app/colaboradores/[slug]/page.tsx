@@ -188,7 +188,7 @@ export default async function ColaboradorPage({
 
   const hoy = diaMadrid();
 
-  const { data: eventosData } = await supabase
+  let eventosQuery = supabase
     .from("eventos")
     .select(`
       id,
@@ -206,8 +206,13 @@ export default async function ColaboradorPage({
     .eq("colaborador_id", colaborador.id)
     .eq("reportado", false)
     .or(filtroEventosVigentes(hoy))
-    .order("fecha_inicio", { ascending: true })
-    .limit(24);
+    .order("fecha_inicio", { ascending: true });
+
+  if (colaborador.slug === "teatro-salto-escenico") {
+    eventosQuery = eventosQuery.order("hora_inicio", { ascending: true, nullsFirst: false });
+  }
+
+  const { data: eventosData } = await eventosQuery.limit(24);
 
   const eventos = ((eventosData || []) as Evento[]).filter(e => eventoVigente(e.fecha_inicio, e.fecha_fin, hoy));
   const logo = colaborador.logo_url || colaborador.logo;
