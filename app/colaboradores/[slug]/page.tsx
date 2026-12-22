@@ -386,7 +386,11 @@ export default async function ColaboradorPage({
                         <img
                           src={evento.imagen}
                           alt={`Cartel de ${evento.nombre}`}
-                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                          className={
+                            colaborador.slug === "teatro-salto-escenico"
+                              ? "h-full w-full object-contain"
+                              : "h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                          }
                         />
                       </div>
                     ) : (
