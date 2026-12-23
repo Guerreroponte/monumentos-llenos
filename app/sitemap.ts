@@ -350,6 +350,9 @@ export default async function sitemap(): Promise<
     },
 
     {
+      url: `${baseUrl}/merchandising`,
+    },
+    {
       url: `${baseUrl}/sobre-nosotros`,
     },
 
