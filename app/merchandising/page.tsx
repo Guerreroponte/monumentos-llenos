@@ -1,76 +1,11 @@
 import Link from "next/link";
+import { PRODUCTOS } from "@/supabase/functions/_shared/merchandising-catalogo";
 
 const IMAGEN_COLECCION =
   "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/primeros-modelos.png";
 
-type Producto = {
-  slug: string;
-  nombre: string;
-  color: string;
-  imagen: string;
-};
-
-const CAMISETAS: Producto[] = [
-  {
-    slug: "camiseta-negra",
-    nombre: "Camiseta negra",
-    color: "Black",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-negra.png",
-  },
-  {
-    slug: "camiseta-blanca",
-    nombre: "Camiseta blanca",
-    color: "White",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-blanca.png",
-  },
-  {
-    slug: "camiseta-sand",
-    nombre: "Camiseta sand",
-    color: "Sand",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-sand.png",
-  },
-  {
-    slug: "camiseta-forest-green",
-    nombre: "Camiseta forest green",
-    color: "Forest Green",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-forest-green.png",
-  },
-];
-
-const GORRAS: Producto[] = [
-  {
-    slug: "gorra-negra",
-    nombre: "Gorra negra",
-    color: "Negra",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-negra.png",
-  },
-  {
-    slug: "gorra-beige",
-    nombre: "Gorra beige",
-    color: "Beige",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-beige.png",
-  },
-  {
-    slug: "gorra-verde-botella",
-    nombre: "Gorra verde botella",
-    color: "Verde botella",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-verde-botella.png",
-  },
-  {
-    slug: "gorra-blanca",
-    nombre: "Gorra blanca",
-    color: "Blanca",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-blanca.png",
-  },
-];
+const CAMISETAS = Object.values(PRODUCTOS).filter(producto => producto.tipo === "camiseta");
+const GORRAS = Object.values(PRODUCTOS).filter(producto => producto.tipo === "gorra");
 
 export default function MerchandisingPage() {
   return (
@@ -157,7 +92,7 @@ export default function MerchandisingPage() {
                   </div>
 
                   <span className="inline-flex w-fit shrink-0 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white">
-                    Próximamente
+                    Bajo solicitud
                   </span>
                 </div>
               </div>
@@ -222,12 +157,12 @@ export default function MerchandisingPage() {
               >
                 <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50 via-white to-amber-50 p-3">
                   <span className="absolute left-4 top-4 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-orange-600 shadow-sm">
-                    Próximamente
+                    Bajo solicitud
                   </span>
 
                   <img
                     src={producto.imagen}
-                    alt={`${producto.nombre} de Lugares Llenos`}
+                    alt={`${producto.nombreCorto} de Lugares Llenos`}
                     className="h-full w-full rounded-2xl object-contain transition duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -238,7 +173,7 @@ export default function MerchandisingPage() {
                   </p>
 
                   <h3 className="mt-2 text-xl font-extrabold text-slate-900">
-                    {producto.nombre}
+                    {producto.nombreCorto}
                   </h3>
 
                   <p className="mt-1 text-sm font-semibold text-slate-500">
@@ -247,7 +182,7 @@ export default function MerchandisingPage() {
 
                   <div className="mt-5 flex items-center justify-between border-t border-orange-100 pt-4">
                     <span className="text-sm font-bold text-orange-600">
-                      Ver modelo
+                      Ver modelo y solicitar
                     </span>
 
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-50 font-bold text-orange-600 transition group-hover:bg-orange-600 group-hover:text-white">
@@ -298,12 +233,12 @@ export default function MerchandisingPage() {
               >
                 <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50 via-white to-amber-50 p-3">
                   <span className="absolute left-4 top-4 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-orange-600 shadow-sm">
-                    Próximamente
+                    Bajo solicitud
                   </span>
 
                   <img
                     src={producto.imagen}
-                    alt={`${producto.nombre} de Lugares Llenos`}
+                    alt={`${producto.nombreCorto} de Lugares Llenos`}
                     className="h-full w-full rounded-2xl object-contain transition duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -314,7 +249,7 @@ export default function MerchandisingPage() {
                   </p>
 
                   <h3 className="mt-2 text-xl font-extrabold text-slate-900">
-                    {producto.nombre}
+                    {producto.nombreCorto}
                   </h3>
 
                   <p className="mt-1 text-sm font-semibold text-slate-500">
@@ -323,7 +258,7 @@ export default function MerchandisingPage() {
 
                   <div className="mt-5 flex items-center justify-between border-t border-orange-100 pt-4">
                     <span className="text-sm font-bold text-orange-600">
-                      Ver modelo
+                      Ver modelo y solicitar
                     </span>
 
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-50 font-bold text-orange-600 transition group-hover:bg-orange-600 group-hover:text-white">
@@ -395,17 +330,17 @@ export default function MerchandisingPage() {
           <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-orange-300">
-                Muy pronto
+                Cómo solicitar tu modelo
               </p>
 
               <h2 className="mt-3 text-3xl font-extrabold">
-                Estamos preparando la primera edición
+                Elige tu modelo y déjanos tu solicitud
               </h2>
 
               <p className="mt-4 max-w-2xl leading-7 text-slate-300">
-                Ya puedes descubrir individualmente los ocho primeros modelos.
-                Próximamente compartiremos las tallas, la disponibilidad y toda
-                la información necesaria para conseguirlos.
+                Elige una camiseta o gorra y completa su formulario. Te
+                escribiremos para confirmar disponibilidad, precio y envío.
+                Enviar la solicitud no requiere pago ni confirma un pedido.
               </p>
             </div>
 

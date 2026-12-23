@@ -33,6 +33,13 @@ export default function PoliticaPrivacidadPage() {
               voluntaria al participar en la plataforma, publicar comentarios,
               enviar formularios o contactar con nosotros.
             </p>
+            <p className="mt-3">
+              En las solicitudes de merchandising recogemos tu nombre, correo
+              electrónico, modelo, talla y cantidad solicitada, además del
+              mensaje que quieras añadir. Estos datos se envían por correo al
+              equipo de Lugares Llenos para responder y confirmar disponibilidad,
+              precio y envío; no se realiza ningún cobro desde el formulario.
+            </p>
           </section>
 
           <section>

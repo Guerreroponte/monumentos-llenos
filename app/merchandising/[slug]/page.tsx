@@ -2,173 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-type TipoProducto = "camiseta" | "gorra";
-
-type Producto = {
-  slug: string;
-  nombre: string;
-  nombreCorto: string;
-  color: string;
-  tipo: TipoProducto;
-  imagen: string;
-  descripcion: string;
-  detalles: string[];
-  coloresRelacionados: string;
-};
-
-const PRODUCTOS: Record<string, Producto> = {
-  "camiseta-negra": {
-    slug: "camiseta-negra",
-    nombre: "Camiseta Lugares Llenos Negra",
-    nombreCorto: "Camiseta negra",
-    color: "Negra",
-    tipo: "camiseta",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-negra.png",
-    descripcion:
-      "Camiseta negra de la primera colección oficial de Lugares Llenos. Incluye el logotipo en la parte delantera y una ilustración inspirada en la música en directo en la espalda.",
-    detalles: [
-      "100 % algodón",
-      "Corte unisex",
-      "Logotipo delantero",
-      "Diseño de escenario en la espalda",
-    ],
-    coloresRelacionados: "Negro y blanco",
-  },
-
-  "camiseta-blanca": {
-    slug: "camiseta-blanca",
-    nombre: "Camiseta Lugares Llenos Blanca",
-    nombreCorto: "Camiseta blanca",
-    color: "Blanca",
-    tipo: "camiseta",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-blanca.png",
-    descripcion:
-      "Camiseta blanca de la primera colección oficial de Lugares Llenos. El diseño combina el logotipo naranja en el pecho con un mapa de España y diferentes puntos por descubrir en la espalda.",
-    detalles: [
-      "100 % algodón",
-      "Corte unisex",
-      "Logotipo naranja delantero",
-      "Mapa de España en la espalda",
-    ],
-    coloresRelacionados: "Blanco, negro y naranja",
-  },
-
-  "camiseta-sand": {
-    slug: "camiseta-sand",
-    nombre: "Camiseta Lugares Llenos Sand",
-    nombreCorto: "Camiseta sand",
-    color: "Sand",
-    tipo: "camiseta",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-sand.png",
-    descripcion:
-      "Camiseta color sand de la primera colección oficial de Lugares Llenos. Presenta el logotipo en el pecho y una ilustración minimalista de paisaje, patrimonio y lugares únicos en la espalda.",
-    detalles: [
-      "100 % algodón",
-      "Corte unisex",
-      "Logotipo delantero",
-      "Ilustración de paisaje y patrimonio",
-    ],
-    coloresRelacionados: "Arena y negro",
-  },
-
-  "camiseta-forest-green": {
-    slug: "camiseta-forest-green",
-    nombre: "Camiseta Lugares Llenos Forest Green",
-    nombreCorto: "Camiseta forest green",
-    color: "Forest Green",
-    tipo: "camiseta",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/camiseta-forest-green.png",
-    descripcion:
-      "Camiseta forest green de la primera colección oficial de Lugares Llenos. Incluye el logotipo en la parte delantera y un diseño de ubicación musical en la espalda.",
-    detalles: [
-      "100 % algodón",
-      "Corte unisex",
-      "Logotipo delantero",
-      "Diseño musical en la espalda",
-    ],
-    coloresRelacionados: "Verde botella y beige",
-  },
-
-  "gorra-negra": {
-    slug: "gorra-negra",
-    nombre: "Gorra Lugares Llenos Negra",
-    nombreCorto: "Gorra negra",
-    color: "Negra",
-    tipo: "gorra",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-negra.png",
-    descripcion:
-      "Gorra negra ajustable de la primera colección oficial de Lugares Llenos. Cuenta con el logotipo bordado en el frontal, un pequeño detalle lateral y el nombre de la comunidad en la parte trasera.",
-    detalles: [
-      "Talla única ajustable",
-      "Bordado frontal en 3D",
-      "Detalle bordado lateral",
-      "Lugares Llenos en la parte trasera",
-    ],
-    coloresRelacionados: "Negro y blanco",
-  },
-
-  "gorra-beige": {
-    slug: "gorra-beige",
-    nombre: "Gorra Lugares Llenos Beige",
-    nombreCorto: "Gorra beige",
-    color: "Beige",
-    tipo: "gorra",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-beige.png",
-    descripcion:
-      "Gorra beige ajustable de la primera colección oficial de Lugares Llenos. Un diseño versátil con el logotipo bordado en el frontal, detalle lateral y nombre bordado en la parte trasera.",
-    detalles: [
-      "Talla única ajustable",
-      "Bordado frontal en 3D",
-      "Detalle bordado lateral",
-      "Lugares Llenos en la parte trasera",
-    ],
-    coloresRelacionados: "Beige y negro",
-  },
-
-  "gorra-verde-botella": {
-    slug: "gorra-verde-botella",
-    nombre: "Gorra Lugares Llenos Verde Botella",
-    nombreCorto: "Gorra verde botella",
-    color: "Verde botella",
-    tipo: "gorra",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-verde-botella.png",
-    descripcion:
-      "Gorra verde botella ajustable de la primera colección oficial de Lugares Llenos. Incluye bordado frontal, detalle lateral y el nombre de la comunidad en la parte trasera.",
-    detalles: [
-      "Talla única ajustable",
-      "Bordado frontal en 3D",
-      "Detalle bordado lateral",
-      "Lugares Llenos en la parte trasera",
-    ],
-    coloresRelacionados: "Verde botella y beige",
-  },
-
-  "gorra-blanca": {
-    slug: "gorra-blanca",
-    nombre: "Gorra Lugares Llenos Blanca",
-    nombreCorto: "Gorra blanca",
-    color: "Blanca",
-    tipo: "gorra",
-    imagen:
-      "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/gorra-blanca.png",
-    descripcion:
-      "Gorra blanca ajustable de la primera colección oficial de Lugares Llenos. El bordado naranja aporta el toque característico de la marca en el frontal, el lateral y la parte trasera.",
-    detalles: [
-      "Talla única ajustable",
-      "Bordado frontal en 3D",
-      "Detalle bordado lateral",
-      "Lugares Llenos en la parte trasera",
-    ],
-    coloresRelacionados: "Blanco y naranja",
-  },
-};
+import { PRODUCTOS, obtenerProducto } from "@/supabase/functions/_shared/merchandising-catalogo";
+import SolicitudProducto from "@/components/SolicitudProducto";
 
 type PageProps = {
   params: Promise<{
@@ -188,7 +23,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const producto = PRODUCTOS[slug];
+  const producto = obtenerProducto(slug);
 
   if (!producto) {
     return {
@@ -220,7 +55,7 @@ export default async function ProductoMerchandisingPage({
   params,
 }: PageProps) {
   const { slug } = await params;
-  const producto = PRODUCTOS[slug];
+  const producto = obtenerProducto(slug);
 
   if (!producto) {
     notFound();
@@ -272,6 +107,8 @@ export default async function ProductoMerchandisingPage({
           ← Volver a la colección
         </Link>
 
+        <a href="#solicitud" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">Solicitar este modelo ↓</a>
+
         {/* FICHA PRINCIPAL */}
         <section className="mt-8 overflow-hidden rounded-[2rem] border border-orange-200 bg-white shadow-xl shadow-orange-100">
           <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
@@ -315,58 +152,7 @@ export default async function ProductoMerchandisingPage({
                 {producto.descripcion}
               </p>
 
-              {/* TALLAS */}
-              <div className="mt-8 border-t border-orange-100 pt-7">
-                <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-slate-900">
-                    {esCamiseta ? "Tallas previstas" : "Talla"}
-                  </h2>
-
-                  <span className="text-xs font-semibold text-slate-500">
-                    Próximamente
-                  </span>
-                </div>
-
-                {esCamiseta ? (
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    {["S", "M", "L", "XL", "XXL"].map((talla) => (
-                      <span
-                        key={talla}
-                        className="flex h-12 min-w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-500"
-                      >
-                        {talla}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="mt-4 inline-flex rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-slate-700">
-                    Talla única ajustable
-                  </div>
-                )}
-              </div>
-
-              {/* ESTADO */}
-              <div className="mt-8 rounded-2xl bg-slate-900 p-6 text-white">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">
-                      Estado
-                    </p>
-
-                    <p className="mt-2 text-xl font-extrabold">
-                      Disponible próximamente
-                    </p>
-
-                    <p className="mt-2 text-sm leading-6 text-slate-300">
-                      Estamos preparando la primera edición de la colección.
-                    </p>
-                  </div>
-
-                  <span className="inline-flex w-fit shrink-0 rounded-full bg-orange-400 px-5 py-2.5 text-sm font-extrabold text-slate-950">
-                    Próximamente
-                  </span>
-                </div>
-              </div>
+              <SolicitudProducto slug={producto.slug} nombre={producto.nombreCorto} esCamiseta={esCamiseta} />
             </div>
           </div>
         </section>
@@ -494,9 +280,8 @@ export default async function ProductoMerchandisingPage({
               </h2>
 
               <p className="mt-4 max-w-2xl leading-7 text-slate-300">
-                Muy pronto compartiremos la disponibilidad, las tallas y toda la
-                información necesaria para conseguir los primeros modelos de
-                Lugares Llenos.
+                Puedes solicitar el modelo que te guste desde su ficha. Te
+                responderemos para confirmar disponibilidad, precio y envío.
               </p>
             </div>
 
