@@ -8,7 +8,10 @@ export function regresoContexto(valor?: string | string[]): string | null {
     if (url.origin !== BASE) return null;
     let claves: string[];
     let anclas: string[];
-    if (url.pathname === "/buscar") {
+    if (url.pathname === "/mis-planes") {
+      claves = [];
+      anclas = [];
+    } else if (url.pathname === "/buscar") {
       claves = ["q", "eventos", "lugares", "ciudades"];
       anclas = ["#eventos", "#lugares", "#ciudades"];
     } else if (/^\/que-hacer\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(url.pathname)) {
@@ -43,6 +46,7 @@ export function enlaceFicha(href: string, origen: string): string {
 }
 
 export function etiquetaRegresoContexto(regreso: string): string | null {
+  if (regreso === "/mis-planes") return "Volver a mis planes";
   if (regreso.startsWith("/buscar")) return "Volver a la búsqueda";
   if (regreso.startsWith("/que-hacer/")) return "Volver a la guía de ciudad";
   if (regreso.startsWith("/colaboradores/")) return "Volver a la programación";

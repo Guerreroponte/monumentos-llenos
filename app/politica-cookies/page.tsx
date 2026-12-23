@@ -41,6 +41,15 @@ export default function PoliticaCookiesPage() {
               Son necesarias para el funcionamiento básico de la web y permiten
               navegar correctamente por las distintas secciones del sitio.
             </p>
+            <p className="mt-3">
+              Al pulsar «Guardar plan», la función «Mis planes» almacena en este
+              navegador los identificadores de los eventos elegidos y la fecha
+              en que se guardaron. Se utiliza almacenamiento local para recuperar
+              tu selección, sin crear una cuenta ni sincronizarla entre
+              dispositivos. Puedes quitar cada plan desde «Mis planes» o borrar
+              los datos del sitio en tu navegador. En navegación privada estos
+              datos pueden desaparecer al cerrar la sesión.
+            </p>
           </section>
 
           <section>
@@ -102,7 +111,7 @@ export default function PoliticaCookiesPage() {
           </section>
 
           <p className="pt-4 text-sm text-slate-500">
-            Última actualización: junio de 2026.
+            Última actualización: diciembre de 2026.
           </p>
         </div>
       </div>

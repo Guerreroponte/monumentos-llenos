@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { Heart } from "lucide-react";
+import Link from "next/link";
 
 import { usePathname } from "next/navigation";
 
@@ -21,7 +23,7 @@ export default function HeaderGlobal() {
   const seccion = pathname === "/"
     ? (["#mapa", "#lugares", "#buscador"].includes(hash) ? `/${hash}` : hash === "#participa" ? "/participa" : "/")
     : pathname.startsWith("/lugar/") ? "/#lugares"
-    : ["/eventos", "/que-hacer", "/colaboradores", "/participa", "/buscar"].find(
+    : ["/eventos", "/que-hacer", "/colaboradores", "/participa", "/buscar", "/mis-planes"].find(
       (ruta) => pathname === ruta || pathname.startsWith(`${ruta}/`)
     );
   const actual = (ruta: string) => seccion === ruta ? (ruta.includes("#") ? "location" as const : "page" as const) : undefined;
@@ -47,7 +49,11 @@ export default function HeaderGlobal() {
   return (
     <>
       <div className="border-b border-orange-100 bg-gradient-to-r from-orange-500 to-amber-500 text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-end gap-3 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-end gap-2 px-4 py-2 sm:gap-3 sm:px-6">
+          <Link href="/mis-planes" onClick={cerrarMenuMovil} aria-current={actual("/mis-planes")}
+            className="mr-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-1 text-xs font-bold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-sm">
+            <Heart size={16} aria-hidden="true" />Mis planes
+          </Link>
           <a
             href="mailto:contacto@monumentosllenos.com?subject=Contacto%20desde%20la%20web"
             className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold transition hover:bg-white/25"
@@ -115,7 +121,7 @@ export default function HeaderGlobal() {
               </div>
             </a>
 
-            <nav className="hidden items-center gap-4 text-sm font-semibold text-[#475569] md:flex">
+            <nav className="hidden items-center gap-4 text-sm font-semibold text-[#475569] lg:flex">
               <a href="/" className={estilo("/")} aria-current={actual("/")}>
                 Inicio
               </a>
@@ -150,6 +156,11 @@ export default function HeaderGlobal() {
                 Buscar
               </a>
 
+              <Link href="/mis-planes" aria-label="Mis planes" title="Mis planes" aria-current={actual("/mis-planes")}
+                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange-200 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600${seccion === "/mis-planes" ? " bg-orange-50 text-orange-800" : ""}`}>
+                <Heart size={18} aria-hidden="true" />
+              </Link>
+
               <a
                 href="/participa"
                 className={`rounded-full bg-orange-500 px-4 py-2 text-white transition hover:bg-orange-600${seccion === "/participa" ? " ring-2 ring-orange-800 ring-offset-2" : ""}`}
@@ -161,7 +172,9 @@ export default function HeaderGlobal() {
             <button
               onClick={() => setMenuMovilAbierto(!menuMovilAbierto)}
               aria-label={menuMovilAbierto ? "Cerrar menú" : "Abrir menú"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#fed7aa] bg-white text-[#c2410c] shadow-sm transition hover:bg-[#fff7ed] md:hidden"
+              aria-expanded={menuMovilAbierto}
+              aria-controls={menuMovilAbierto ? "menu-principal-movil" : undefined}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#fed7aa] bg-white text-[#c2410c] shadow-sm transition hover:bg-[#fff7ed] lg:hidden"
             >
               <span className="text-xl leading-none">
                 {menuMovilAbierto ? "✕" : "☰"}
@@ -176,7 +189,7 @@ export default function HeaderGlobal() {
                 onClick={cerrarMenuMovil}
               />
 
-              <div className="absolute left-4 right-4 top-[calc(100%+12px)] z-50 overflow-hidden rounded-[28px] border border-[#f3e8dd] bg-white shadow-2xl md:hidden">
+              <div id="menu-principal-movil" className="absolute left-4 right-4 top-[calc(100%+12px)] z-50 max-h-[calc(100dvh-160px)] overflow-y-auto rounded-[28px] border border-[#f3e8dd] bg-white shadow-2xl lg:hidden">
                 <div className="border-b border-[#f3e8dd] bg-[#fff7ed] px-5 py-4">
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-orange-500">
                     Lugares Llenos
@@ -227,6 +240,10 @@ export default function HeaderGlobal() {
                    aria-current={actual("/eventos")}>
                     Eventos
                   </a>
+
+                  <Link href="/mis-planes" onClick={cerrarMenuMovil} className={estilo("/mis-planes", true)} aria-current={actual("/mis-planes")}>
+                    Mis planes
+                  </Link>
 
                   <a
                     href="/colaboradores"

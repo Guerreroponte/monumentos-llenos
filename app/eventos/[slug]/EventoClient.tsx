@@ -8,6 +8,7 @@ import Link from "next/link";
 import { claveCiudad, nombreCiudad } from "@/lib/ciudad-identidad";
 import VideoEvento from "@/components/VideoEvento";
 import OpcionesTransporte from "@/components/OpcionesTransporte";
+import GuardarPlan from "@/components/GuardarPlan";
 import { enlaceComoLlegarEvento } from "@/lib/eventos-directions";
 import { supabase } from "@/lib/supabase";
 
@@ -593,6 +594,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
                   Cómo llegar ↗
                 </a>
               )}
+              <GuardarPlan id={evento.id} />
               </div>
             </div>
           </div>
