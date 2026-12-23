@@ -38,7 +38,7 @@ export default function PoliticaPrivacidadPage() {
               electrónico, modelo, talla y cantidad solicitada, además del
               mensaje que quieras añadir. Estos datos se envían por correo al
               equipo de Lugares Llenos para responder y confirmar disponibilidad,
-              precio y envío; no se realiza ningún cobro desde el formulario.
+              envío y forma de pago; no se realiza ningún cobro desde el formulario.
             </p>
           </section>
 

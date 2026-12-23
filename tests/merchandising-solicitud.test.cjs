@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { PRODUCTOS, obtenerProducto } = require('../supabase/functions/_shared/merchandising-catalogo.ts');
-const { validarSolicitudMerch, correoSolicitudMerch } = require('../supabase/functions/_shared/merchandising-solicitud.ts');
+const { PRODUCTOS, obtenerProducto, precioProducto } = require('../supabase/functions/_shared/merchandising-catalogo.ts');
+const { validarSolicitudMerch, correoSolicitudMerch, importeSolicitudMerch } = require('../supabase/functions/_shared/merchandising-solicitud.ts');
 const { crearHandlerMerch } = require('../supabase/functions/merchandising-solicitud/handler.ts');
 const solicitud = { solicitudId: '70c42768-2054-4ca1-b72e-96e680b76c3d', producto: 'camiseta-negra', talla: 'M', cantidad: 2, nombre: 'Prueba LLL', email: 'Prueba+merch@example.com', nota: 'Consulta de tallaje', privacidad: true };
 
@@ -111,4 +111,49 @@ test('reintentar el mismo envío utiliza el mismo cuerpo y la misma referencia d
   assert.equal(correos.length, 2);
   assert.deepEqual(correos[0].body, correos[1].body);
   assert.equal(correos[0].init.headers['Idempotency-Key'], correos[1].init.headers['Idempotency-Key']);
+});
+
+test('precios individuales de 30/20 euros y las 32 combinaciones de conjunto cuestan 40 euros', () => {
+  for (const p of Object.values(PRODUCTOS)) {
+    assert.equal(precioProducto(p), p.tipo === 'camiseta' ? 30 : 20);
+    const simple = validarSolicitudMerch({ ...solicitud, producto: p.slug, cantidad: 3 });
+    assert(simple.ok);
+    assert.deepEqual(importeSolicitudMerch(simple.solicitud), { unitario: p.tipo === 'camiseta' ? 30 : 20, total: p.tipo === 'camiseta' ? 90 : 60 });
+    for (const otro of Object.values(PRODUCTOS).filter(o => o.tipo !== p.tipo)) {
+      const pack = validarSolicitudMerch({ ...solicitud, producto: p.slug, complemento: otro.slug, cantidad: 2 });
+      assert(pack.ok);
+      assert.equal(pack.solicitud.talla, 'M');
+      assert.deepEqual(importeSolicitudMerch(pack.solicitud), { unitario: 40, total: 80 });
+      const correo = correoSolicitudMerch(pack.solicitud);
+      assert(correo.subject.includes('Conjunto camiseta + gorra'));
+      for (const texto of [p.nombre, otro.nombre, 'Talla de la camiseta: M', 'Cantidad de conjuntos: 2', 'Precio por conjunto: 40 €', 'Importe de los productos: 80 €', 'Envío: Pendiente de confirmar']) assert(correo.text.includes(texto), texto);
+    }
+  }
+});
+
+test('rechaza conjuntos inválidos y la falta de talla; no admite importes manipulados', () => {
+  for (const cambio of [{ complemento: 'inexistente' }, { complemento: '__proto__' }, { complemento: null }, { complemento: false }, { complemento: 'camiseta-blanca' }, { producto: 'gorra-negra', complemento: 'gorra-beige' }, { producto: 'gorra-negra', complemento: 'camiseta-blanca', talla: '' }, { producto: 'gorra-negra', complemento: 'camiseta-blanca', talla: 'unica' }]) {
+    assert.equal(validarSolicitudMerch({ ...solicitud, ...cambio }).ok, false, JSON.stringify(cambio));
+  }
+  const pack = validarSolicitudMerch({ ...solicitud, complemento: 'gorra-beige', precio: 0, total: 0 });
+  assert(pack.ok);
+  assert.deepEqual(importeSolicitudMerch(pack.solicitud), { unitario: 40, total: 80 });
+  assert(!Object.hasOwn(pack.solicitud, 'precio'));
+});
+
+test('las solicitudes antiguas conservan exactamente su forma normalizada para los reintentos', () => {
+  const esperado = { ...solicitud, email: 'prueba+merch@example.com' };
+  assert.equal(JSON.stringify(validarSolicitudMerch(solicitud).solicitud), JSON.stringify(esperado));
+  assert.equal(JSON.stringify(validarSolicitudMerch({ ...solicitud, complemento: '' }).solicitud), JSON.stringify(esperado));
+});
+
+test('el envío del conjunto conserva ambos modelos y su importe calculado en el servidor', async () => {
+  const e = entorno();
+  const body = { ...solicitud, producto: 'gorra-beige', complemento: 'camiseta-forest-green', talla: 'XL', precio: 1 };
+  assert.equal((await e.handler(e.request(body))).status, 200);
+  const enviado = e.llamadas.find(l => l.url.includes('resend.com')).body;
+  for (const texto of ['Gorra Lugares Llenos Beige', 'Camiseta Lugares Llenos Forest Green', 'Talla de la camiseta: XL', 'Importe de los productos: 80 €']) assert(enviado.text.includes(texto));
+  const invalido = entorno();
+  assert.equal((await invalido.handler(invalido.request({ ...body, talla: '' }))).status, 400);
+  assert.equal(invalido.llamadas.length, 0);
 });

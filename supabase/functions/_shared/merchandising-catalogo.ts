@@ -167,6 +167,11 @@ export const PRODUCTOS: Record<string, Producto> = {
 };
 
 export const TALLAS_CAMISETAS = ["S", "M", "L", "XL", "XXL"] as const;
+export const PRECIOS_MERCH = { camiseta: 30, gorra: 20, conjunto: 40 } as const;
+
+export function precioProducto(producto: Producto): number {
+  return PRECIOS_MERCH[producto.tipo];
+}
 
 export function obtenerProducto(slug: unknown): Producto | null {
   return typeof slug === "string" && Object.hasOwn(PRODUCTOS, slug) ? PRODUCTOS[slug] : null;

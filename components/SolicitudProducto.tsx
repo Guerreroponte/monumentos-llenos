@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { TALLAS_CAMISETAS } from "@/supabase/functions/_shared/merchandising-catalogo";
+import { obtenerProducto, PRODUCTOS, PRECIOS_MERCH, TALLAS_CAMISETAS } from "@/supabase/functions/_shared/merchandising-catalogo";
 import { validarSolicitudMerch } from "@/supabase/functions/_shared/merchandising-solicitud";
 
 export default function SolicitudProducto({ slug, nombre, esCamiseta }: { slug: string; nombre: string; esCamiseta: boolean }) {
@@ -10,6 +10,14 @@ export default function SolicitudProducto({ slug, nombre, esCamiseta }: { slug: 
   const [error, setError] = useState("");
   const [referencia, setReferencia] = useState("");
   const [talla, setTalla] = useState("");
+  const [conjunto, setConjunto] = useState(false);
+  const [complemento, setComplemento] = useState("");
+  const [cantidad, setCantidad] = useState("1");
+  const precioUnitario = conjunto ? PRECIOS_MERCH.conjunto : PRECIOS_MERCH[esCamiseta ? "camiseta" : "gorra"];
+  const numero = Number(cantidad);
+  const importe = Number.isInteger(numero) && numero >= 1 && numero <= 10 ? precioUnitario * numero : null;
+  const modelosComplementarios = Object.values(PRODUCTOS).filter(producto => producto.tipo === (esCamiseta ? "gorra" : "camiseta"));
+  const complementoElegido = obtenerProducto(complemento);
   const anterior = useRef<{ datos: string; id: string } | null>(null);
   const bloqueo = useRef(false);
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -24,10 +32,12 @@ export default function SolicitudProducto({ slug, nombre, esCamiseta }: { slug: 
     if (bloqueo.current) return;
     const form = new FormData(event.currentTarget);
     const datos = {
-      producto: slug, talla: esCamiseta ? talla : "unica", cantidad: Number(form.get("cantidad")),
+      producto: slug, talla: esCamiseta || conjunto ? talla : "unica", cantidad: Number(form.get("cantidad")),
       nombre: String(form.get("nombre") || ""), email: String(form.get("email") || ""),
       nota: String(form.get("nota") || ""), privacidad: form.get("privacidad") === "on",
+      ...(conjunto ? { complemento } : {}),
     };
+    if (conjunto && !complemento) { setError("Elige el otro modelo del conjunto."); errorRef.current?.focus(); return; }
     const clave = JSON.stringify(datos);
     if (anterior.current?.datos !== clave) anterior.current = { datos: clave, id: crypto.randomUUID() };
     const validacion = validarSolicitudMerch({ ...datos, solicitudId: anterior.current.id });
@@ -60,17 +70,31 @@ export default function SolicitudProducto({ slug, nombre, esCamiseta }: { slug: 
   return (
     <section id="solicitud" className="mt-8 scroll-mt-28 border-t border-orange-100 pt-7" aria-labelledby="titulo-solicitud">
       <h2 id="titulo-solicitud" className="text-xl font-extrabold text-slate-900">Solicita este modelo</h2>
-      <p className="mt-2 text-sm leading-6 text-slate-600">Déjanos tu selección y te escribiremos para confirmar disponibilidad, precio y envío. La solicitud no requiere pago ni confirma un pedido.</p>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Déjanos tu selección y te escribiremos para confirmar disponibilidad, envío y forma de pago. La solicitud no requiere pago ni confirma un pedido.</p>
       {referencia ? <div role="status" className="mt-5 rounded-2xl border border-green-200 bg-green-50 p-5 text-green-950">
         <h3 ref={confirmacionRef} tabIndex={-1} className="scroll-mt-28 text-lg font-bold">Solicitud enviada</h3>
-        <p className="mt-2 text-sm leading-6">Hemos enviado tu solicitud de {nombre} al equipo de Lugares Llenos. Nos pondremos en contacto contigo por correo.</p>
+        <p className="mt-2 text-sm leading-6">Hemos enviado tu solicitud de {nombre}{conjunto && complementoElegido ? ` + ${complementoElegido.nombreCorto}` : ""} al equipo de Lugares Llenos. Nos pondremos en contacto contigo por correo.</p>
+        <p className="mt-2 text-sm font-bold">{numero} {conjunto ? (numero === 1 ? "conjunto" : "conjuntos") : (numero === 1 ? "unidad" : "unidades")} · {importe} € en productos. Envío por confirmar.</p>
         <p className="mt-2 break-all text-xs">Referencia: {referencia}</p>
         <Link href="/merchandising" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-green-300 bg-white px-4 py-2 text-sm font-bold">Ver otros modelos →</Link>
       </div> : <form onSubmit={enviar} className="mt-5" aria-busy={enviando}>
         <fieldset disabled={enviando} className="space-y-5">
           <legend className="sr-only">Solicitud de {nombre}</legend>
-          {esCamiseta ? <div>
-            <label htmlFor="merch-talla" className="text-sm font-bold">Talla que buscas <span className="text-orange-700">*</span></label>
+          <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm font-bold leading-6 text-slate-900">
+              <input name="conjunto" type="checkbox" checked={conjunto} onChange={event => { setConjunto(event.target.checked); if (!event.target.checked) setComplemento(""); }} className="mt-1 h-5 w-5 shrink-0 accent-orange-600" />
+              <span>Quiero camiseta + gorra por {PRECIOS_MERCH.conjunto} €<span className="block font-normal text-slate-600">Una camiseta y una gorra. Ahorras {PRECIOS_MERCH.camiseta + PRECIOS_MERCH.gorra - PRECIOS_MERCH.conjunto} € por conjunto.</span></span>
+            </label>
+            {conjunto && <div className="mt-3">
+              <label htmlFor="merch-complemento" className="text-sm font-bold">Elige {esCamiseta ? "la gorra" : "la camiseta"} del conjunto <span className="text-orange-700">*</span></label>
+              <select id="merch-complemento" name="complemento" value={complemento} onChange={event => setComplemento(event.target.value)} required className={campo}>
+                <option value="">Elige un modelo</option>
+                {modelosComplementarios.map(producto => <option key={producto.slug} value={producto.slug}>{producto.nombreCorto}</option>)}
+              </select>
+            </div>}
+          </div>
+          {esCamiseta || conjunto ? <div>
+            <label htmlFor="merch-talla" className="text-sm font-bold">Talla de la camiseta <span className="text-orange-700">*</span></label>
             <select id="merch-talla" name="talla" value={talla} onChange={event => setTalla(event.target.value)} required className={campo}>
               <option value="">Elige una talla</option>
               {TALLAS_CAMISETAS.map(t => <option key={t} value={t}>{t}</option>)}
@@ -78,8 +102,13 @@ export default function SolicitudProducto({ slug, nombre, esCamiseta }: { slug: 
             <p className="mt-1 text-xs leading-5 text-slate-500">Talla y disponibilidad pendientes de confirmación.</p>
           </div> : <p className="rounded-xl bg-orange-50 px-4 py-3 text-sm font-semibold text-slate-800">Talla única ajustable</p>}
           <div>
-            <label htmlFor="merch-cantidad" className="text-sm font-bold">Cantidad <span className="text-orange-700">*</span></label>
-            <input id="merch-cantidad" name="cantidad" type="number" inputMode="numeric" min={1} max={10} step={1} defaultValue={1} required className={campo} />
+            <label htmlFor="merch-cantidad" className="text-sm font-bold">{conjunto ? "Cantidad de conjuntos" : "Cantidad"} <span className="text-orange-700">*</span></label>
+            <input id="merch-cantidad" name="cantidad" type="number" inputMode="numeric" min={1} max={10} step={1} value={cantidad} onChange={event => setCantidad(event.target.value)} required className={campo} />
+          </div>
+          <div className="rounded-xl bg-slate-50 p-4 text-sm leading-6" aria-live="polite" aria-atomic="true">
+            <p>{precioUnitario} € por {conjunto ? "conjunto" : "unidad"}</p>
+            <p className="font-extrabold text-slate-900">Importe de los productos: {importe !== null ? `${importe} €` : "elige una cantidad de 1 a 10"}</p>
+            <p className="text-slate-600">Envío pendiente de confirmar. Sin pago en este formulario.</p>
           </div>
           <div>
             <label htmlFor="merch-nombre" className="text-sm font-bold">Tu nombre <span className="text-orange-700">*</span></label>

@@ -23,7 +23,7 @@ export default function HeaderGlobal() {
   const seccion = pathname === "/"
     ? (["#mapa", "#lugares", "#buscador"].includes(hash) ? `/${hash}` : hash === "#participa" ? "/participa" : "/")
     : pathname.startsWith("/lugar/") ? "/#lugares"
-    : ["/eventos", "/que-hacer", "/colaboradores", "/participa", "/buscar", "/mis-planes"].find(
+    : ["/eventos", "/que-hacer", "/colaboradores", "/participa", "/buscar", "/mis-planes", "/merchandising"].find(
       (ruta) => pathname === ruta || pathname.startsWith(`${ruta}/`)
     );
   const actual = (ruta: string) => seccion === ruta ? (ruta.includes("#") ? "location" as const : "page" as const) : undefined;
@@ -50,10 +50,16 @@ export default function HeaderGlobal() {
     <>
       <div className="border-b border-orange-100 bg-gradient-to-r from-orange-500 to-amber-500 text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-end gap-2 px-4 py-2 sm:gap-3 sm:px-6">
-          <Link href="/mis-planes" onClick={cerrarMenuMovil} aria-current={actual("/mis-planes")}
-            className="mr-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-1 text-xs font-bold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-sm">
-            <Heart size={16} aria-hidden="true" />Mis planes
-          </Link>
+          <div className="mr-auto flex items-center gap-2 sm:gap-3">
+            <Link href="/mis-planes" onClick={cerrarMenuMovil} aria-current={actual("/mis-planes")}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-1 text-xs font-bold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-sm">
+              <Heart size={16} aria-hidden="true" />Mis planes
+            </Link>
+            <Link href="/merchandising" onClick={cerrarMenuMovil} aria-current={actual("/merchandising")}
+              className="hidden min-h-11 items-center rounded-full px-3 text-sm font-bold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:inline-flex">
+              Merchandising
+            </Link>
+          </div>
           <a
             href="mailto:contacto@monumentosllenos.com?subject=Contacto%20desde%20la%20web"
             className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold transition hover:bg-white/25"
@@ -252,6 +258,10 @@ export default function HeaderGlobal() {
                    aria-current={actual("/colaboradores")}>
                     Colaboradores
                   </a>
+
+                  <Link href="/merchandising" onClick={cerrarMenuMovil} className={estilo("/merchandising", true)} aria-current={actual("/merchandising")}>
+                    Merchandising
+                  </Link>
 
                   <a
                     href="/buscar"

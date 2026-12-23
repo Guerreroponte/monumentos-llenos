@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PRODUCTOS } from "@/supabase/functions/_shared/merchandising-catalogo";
+import { PRODUCTOS, precioProducto, PRECIOS_MERCH } from "@/supabase/functions/_shared/merchandising-catalogo";
 
 const IMAGEN_COLECCION =
   "https://kfphmjxhouyfjrdgjbyg.supabase.co/storage/v1/object/public/imagenes/merchandising/primeros-modelos.png";
@@ -100,6 +100,15 @@ export default function MerchandisingPage() {
           </div>
         </section>
 
+        <section className="mt-8 flex flex-col gap-4 rounded-3xl border border-orange-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between" aria-labelledby="titulo-conjunto">
+          <div>
+            <h2 id="titulo-conjunto" className="text-xl font-extrabold text-orange-800">Camiseta + gorra: {PRECIOS_MERCH.conjunto} €</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Combina cualquier camiseta con una gorra y ahorra {PRECIOS_MERCH.camiseta + PRECIOS_MERCH.gorra - PRECIOS_MERCH.conjunto} €. Elige un modelo y añade la otra prenda desde su ficha.</p>
+            <p className="mt-1 text-xs leading-5 text-slate-500">Precios de los productos. Envío pendiente de confirmar.</p>
+          </div>
+          <a href="#camisetas" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">Elegir modelos →</a>
+        </section>
+
         {/* INTRODUCCIÓN */}
         <section className="mt-16">
           <div className="max-w-3xl">
@@ -180,6 +189,8 @@ export default function MerchandisingPage() {
                     Color: {producto.color}
                   </p>
 
+                  <p className="mt-3 text-2xl font-extrabold text-orange-700">{precioProducto(producto)} €</p>
+
                   <div className="mt-5 flex items-center justify-between border-t border-orange-100 pt-4">
                     <span className="text-sm font-bold text-orange-600">
                       Ver modelo y solicitar
@@ -255,6 +266,8 @@ export default function MerchandisingPage() {
                   <p className="mt-1 text-sm font-semibold text-slate-500">
                     Color: {producto.color}
                   </p>
+
+                  <p className="mt-3 text-2xl font-extrabold text-orange-700">{precioProducto(producto)} €</p>
 
                   <div className="mt-5 flex items-center justify-between border-t border-orange-100 pt-4">
                     <span className="text-sm font-bold text-orange-600">
@@ -339,7 +352,7 @@ export default function MerchandisingPage() {
 
               <p className="mt-4 max-w-2xl leading-7 text-slate-300">
                 Elige una camiseta o gorra y completa su formulario. Te
-                escribiremos para confirmar disponibilidad, precio y envío.
+                escribiremos para confirmar disponibilidad, envío y forma de pago.
                 Enviar la solicitud no requiere pago ni confirma un pedido.
               </p>
             </div>

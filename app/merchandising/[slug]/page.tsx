@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { PRODUCTOS, obtenerProducto } from "@/supabase/functions/_shared/merchandising-catalogo";
+import { PRODUCTOS, obtenerProducto, precioProducto } from "@/supabase/functions/_shared/merchandising-catalogo";
 import SolicitudProducto from "@/components/SolicitudProducto";
 
 type PageProps = {
@@ -152,6 +152,9 @@ export default async function ProductoMerchandisingPage({
                 {producto.descripcion}
               </p>
 
+              <p className="mt-4 text-3xl font-extrabold text-orange-700">{precioProducto(producto)} €</p>
+              <p className="mt-1 text-sm text-slate-600">Envío pendiente de confirmar.</p>
+
               <SolicitudProducto slug={producto.slug} nombre={producto.nombreCorto} esCamiseta={esCamiseta} />
             </div>
           </div>
@@ -281,7 +284,7 @@ export default async function ProductoMerchandisingPage({
 
               <p className="mt-4 max-w-2xl leading-7 text-slate-300">
                 Puedes solicitar el modelo que te guste desde su ficha. Te
-                responderemos para confirmar disponibilidad, precio y envío.
+                responderemos para confirmar disponibilidad, envío y forma de pago.
               </p>
             </div>
 
