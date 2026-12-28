@@ -61,6 +61,7 @@ export const SALAS_DESTACADAS_COLABORADORAS = [
   "Teatro Zorrilla",
   "Sala Russafa",
   "Teatro Salto Escénico",
+  "Teatro Tyl Tyl",
 ];
 
 
