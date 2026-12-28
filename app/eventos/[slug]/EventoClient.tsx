@@ -9,6 +9,7 @@ import { claveCiudad, nombreCiudad } from "@/lib/ciudad-identidad";
 import VideoEvento from "@/components/VideoEvento";
 import OpcionesTransporte from "@/components/OpcionesTransporte";
 import GuardarPlan from "@/components/GuardarPlan";
+import BarraAccionesEvento from "@/components/BarraAccionesEvento";
 import { enlaceComoLlegarEvento } from "@/lib/eventos-directions";
 import { supabase } from "@/lib/supabase";
 
@@ -204,6 +205,7 @@ async function resizeImageToBlob(file: File): Promise<Blob> {
 }
 
 export default function EventoPage({ initialData, regreso = "/eventos" }: { initialData: { evento: Evento; comentarios: Comentario[]; colaborador: ColaboradorEvento | null }; regreso?: string }) {
+  const accionesRef = useRef<HTMLDivElement | null>(null);
   const botonPublicarRef = useRef<HTMLButtonElement | null>(null);
   const inputFotoRef = useRef<HTMLInputElement | null>(null);
   const inputVideoRef = useRef<HTMLInputElement | null>(null);
@@ -223,6 +225,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
     : "";
   const colaborador = initialData.colaborador;
   const [hoy, setHoy] = useState<string | null>(null);
+  const mostrarAccion = Boolean(hoy && eventoVigente(evento.fecha_inicio, evento.fecha_fin, hoy) && urlAccion);
   const fase = faseComentariosEvento(evento, hoy);
   const textos = TEXTOS_COMENTARIOS[fase];
   const respuestasRapidas = fase === "hoy" ? COMENTARIOS_RAPIDOS_EVENTO : fase === "despues" ? COMENTARIOS_DESPUES : [];
@@ -579,8 +582,8 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
                   : ""}
               </p>
               {evento.precio && <p className="font-semibold text-slate-800">💶 {formatearPrecio(evento.precio)}</p>}
-              <div className="flex flex-wrap gap-2">
-              {hoy && eventoVigente(evento.fecha_inicio, evento.fecha_fin, hoy) && (evento.fever_url_afiliado?.trim() || evento.enlace?.trim()) && (
+              <div ref={accionesRef} className="flex flex-wrap gap-2">
+              {mostrarAccion && (
                 <a href={urlAccion}
                   target="_blank" rel="noopener noreferrer sponsored"
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">
@@ -1086,6 +1089,9 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
             </div>
           )}
         </div>
+        {mostrarAccion && (
+          <BarraAccionesEvento id={evento.id} url={urlAccion} etiqueta={etiquetaAccion} accionesRef={accionesRef} />
+        )}
       </div>
     </main>
   );
