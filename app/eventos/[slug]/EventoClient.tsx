@@ -644,7 +644,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
               </nav>
             )}
 
-            <p className="mt-5 text-base leading-7 text-[#475569]">
+            <p className="mt-5 whitespace-pre-line break-words text-base leading-7 text-[#475569]">
               {evento.descripcion || "Sin descripción disponible."}
             </p>
 

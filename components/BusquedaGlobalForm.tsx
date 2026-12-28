@@ -35,8 +35,8 @@ export default function BusquedaGlobalForm({ consulta = "", id = "busqueda-globa
 
   return <form ref={form} action="/buscar" method="get" role="search" aria-label="Buscar eventos, lugares y ciudades" onSubmit={() => setAbierto(false)}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) { setAbierto(false); setActivo(-1); } }}
-    className="flex flex-col gap-3 sm:flex-row sm:items-end">
-    <div className="relative min-w-0 flex-1">
+    className="relative flex flex-col gap-3 sm:flex-row sm:items-end">
+    <div className="min-w-0 flex-1">
       <label htmlFor={id} className="mb-2 block text-sm font-bold text-slate-700">Evento, lugar o ciudad</label>
       <input id={id} name="q" type="search" value={texto} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={visible} aria-controls={visible ? listaId : undefined} aria-activedescendant={visible && activo >= 0 ? `${listaId}-${activo}` : undefined}
         onChange={e => { setTexto(e.target.value); setActivo(-1); setAbierto(true); }} onFocus={() => setAbierto(true)}

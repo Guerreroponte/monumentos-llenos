@@ -1052,28 +1052,6 @@ ${url}`;
           </div>
         </div>
 
-        {/* MÉTRICAS COMPACTAS */}
-        <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 sm:pb-8">
-          <div className="grid grid-cols-2 overflow-hidden rounded-[24px] border border-orange-100 bg-white/95 shadow-sm shadow-orange-100/70 lg:grid-cols-4">
-            <div className="border-b border-r border-orange-100 p-3 sm:p-4 lg:border-b-0">
-              <p className="text-3xl font-black tracking-tight text-slate-950">{monumentos.length}</p>
-              <p className="mt-1 text-sm font-bold text-slate-600">📍 Lugares compartidos</p>
-            </div>
-            <div className="border-b border-orange-100 p-3 sm:p-4 lg:border-b-0 lg:border-r">
-              <p className="text-3xl font-black tracking-tight text-slate-950">{totalEventosPublicados}</p>
-              <p className="mt-1 text-sm font-bold text-slate-600">🎟️ Eventos publicados</p>
-            </div>
-            <div className="border-r border-orange-100 p-3 sm:p-4">
-              <p className="text-3xl font-black tracking-tight text-slate-950">{totalFotos}</p>
-              <p className="mt-1 text-sm font-bold text-slate-600">📸 Fotos en la plataforma</p>
-            </div>
-            <div className="p-3 sm:p-4">
-              <p className="text-3xl font-black tracking-tight text-slate-950">{totalComentarios}</p>
-              <p className="mt-1 text-sm font-bold text-slate-600">💬 Experiencias contadas</p>
-            </div>
-          </div>
-        </div>
-
         {/* QUÉ HACER HOY */}
         <section id="hoy-mismo" className="scroll-mt-28 mb-8 border-y border-orange-100 bg-white/70 py-8 md:py-10">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -1156,6 +1134,28 @@ ${url}`;
           </div>
         </section>
 
+        {/* MÉTRICAS COMPACTAS */}
+        <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 sm:pb-8">
+          <div className="grid grid-cols-2 overflow-hidden rounded-[24px] border border-orange-100 bg-white/95 shadow-sm shadow-orange-100/70 lg:grid-cols-4">
+            <div className="border-b border-r border-orange-100 p-3 sm:p-4 lg:border-b-0">
+              <p className="text-3xl font-black tracking-tight text-slate-950">{monumentos.length}</p>
+              <p className="mt-1 text-sm font-bold text-slate-600">📍 Lugares compartidos</p>
+            </div>
+            <div className="border-b border-orange-100 p-3 sm:p-4 lg:border-b-0 lg:border-r">
+              <p className="text-3xl font-black tracking-tight text-slate-950">{totalEventosPublicados}</p>
+              <p className="mt-1 text-sm font-bold text-slate-600">🎟️ Eventos publicados</p>
+            </div>
+            <div className="border-r border-orange-100 p-3 sm:p-4">
+              <p className="text-3xl font-black tracking-tight text-slate-950">{totalFotos}</p>
+              <p className="mt-1 text-sm font-bold text-slate-600">📸 Fotos en la plataforma</p>
+            </div>
+            <div className="p-3 sm:p-4">
+              <p className="text-3xl font-black tracking-tight text-slate-950">{totalComentarios}</p>
+              <p className="mt-1 text-sm font-bold text-slate-600">💬 Experiencias contadas</p>
+            </div>
+          </div>
+        </div>
+
         {/* CONFIANZA RÁPIDA: SALAS COLABORADORAS */}
         <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
           <div className="overflow-hidden rounded-[30px] border border-orange-100 bg-white/90 shadow-sm shadow-orange-100/60">
@@ -1163,7 +1163,7 @@ ${url}`;
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.22em] text-orange-500">🤝 Confían en Lugares Llenos</p>
                 <p className="mt-1 text-base font-black text-slate-900 sm:text-lg">
-                  {SALAS_DESTACADAS_COLABORADORAS.length} colaboradores musicales comparten sus propuestas
+                  {SALAS_DESTACADAS_COLABORADORAS.length} espacios culturales comparten sus propuestas
                 </p>
               </div>
               <Link
@@ -1508,7 +1508,7 @@ ${url}`;
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 p-5">
-            <p className="font-bold text-slate-900">🎵 Descubre nuestros espacios y colaboradores musicales</p>
+            <p className="font-bold text-slate-900">🎵 Descubre nuestros espacios y colaboradores culturales</p>
             <Link href="/colaboradores" className="rounded-full bg-white px-4 py-2 text-sm font-black text-orange-700 shadow-sm transition hover:bg-orange-100">Ver fichas y programación →</Link>
           </div>
 

@@ -18,7 +18,7 @@ export default function DescripcionColaborador({ texto, nombre }: { texto: strin
             <span className="hidden group-open:inline">Leer menos ↑</span>
           </span>
         </summary>
-        <p className={estilo}>{texto}</p>
+        <p className={`whitespace-pre-line break-words ${estilo}`}>{texto}</p>
       </details>
     </div>
   );

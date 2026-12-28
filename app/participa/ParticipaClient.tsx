@@ -449,12 +449,12 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
 
   const tituloFormulario =
     categoriaEvento === "grande"
-      ? "Añadir evento grande"
+      ? "Publicar un evento"
       : "Comparte un plan en pocos pasos";
 
   const descripcionFormulario =
     categoriaEvento === "grande"
-      ? "Ferias, festivales, fiestas potentes o citas grandes que merecen tener su hueco en la web."
+      ? "Conciertos, teatro, actuaciones, ferias y festivales. Indica la fecha, también si se celebra dentro de unas semanas o meses."
       : "No hace falta escribir una reseña perfecta. Pon el plan, la ciudad y algo útil: si hay ambiente, si merece la pena o si conviene ir a otra hora.";
 
   return (
@@ -470,11 +470,11 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
         </div>
 
         <h1 className="text-4xl font-extrabold leading-tight text-[#334155] md:text-5xl">
-          ¿Has visto un plan que merece la pena hoy?
+          ¿Conoces un plan que merece la pena?
         </h1>
 
         <p className="mt-4 max-w-3xl text-base leading-7 text-[#64748b] md:text-lg">
-          Súbelo rápido para que otra persona sepa qué hacer hoy. No hace falta
+          Compártelo para que otra persona prepare su próxima salida. No hace falta
           que sea perfecto: una foto, una frase o una recomendación real ya ayuda.
         </p>
 
@@ -551,13 +551,13 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
             }`}
           >
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#f97316]">
-              🎉 Evento grande
+              🎟️ Evento programado
             </p>
             <h2 className="mt-3 text-2xl font-bold text-[#334155]">
-              Feria, festival o fiesta
+              Concierto, teatro o festival
             </h2>
             <p className="mt-2 text-sm leading-6 text-[#64748b]">
-              Para eventos grandes que atraen gente y merecen aparecer en la web.
+              Publica una actuación, feria o festival con su fecha, recinto y programación. También para próximas semanas o meses.
             </p>
           </button>
 
@@ -614,7 +614,7 @@ export default function ParticipaPage({ fechaInicial }: { fechaInicial: string }
                     : "text-[#2563eb]"
                 }`}
               >
-                {categoriaEvento === "grande" ? "Evento grande" : "Plan rápido"}
+                {categoriaEvento === "grande" ? "Evento programado" : "Plan rápido"}
               </p>
 
               <h2 className="mt-2 text-3xl font-bold text-[#334155]">

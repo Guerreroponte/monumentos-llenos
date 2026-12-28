@@ -1,3 +1,5 @@
+import ListaColaboradores from "./ListaColaboradores";
+import { presentacionColaborador } from "@/lib/colaborador-presentacion";
 import { enlaceFicha } from "@/lib/ficha-navigation";
 import { getEntidades } from "@/lib/entidades-data";
 import EntidadesColaboradoras from "@/components/EntidadesColaboradoras";
@@ -53,40 +55,6 @@ export function generateMetadata(): Metadata {
 }
 
 
-function etiquetaCategoria(categoria: CategoriaColaborador | null) {
-  switch (categoria) {
-    case "medio":
-      return "📰 Medio colaborador";
-    case "proyecto":
-      return "🤝 Proyecto colaborador";
-    case "promotora":
-      return "🎟️ Promotora colaboradora";
-    case "festival":
-      return "🎪 Festival colaborador";
-    case "institucion":
-      return "🏛️ Institución colaboradora";
-    default:
-      return "🎵 Sala colaboradora";
-  }
-}
-
-function iconoPorCategoria(categoria: CategoriaColaborador | null) {
-  switch (categoria) {
-    case "medio":
-      return "📰";
-    case "proyecto":
-      return "🤝";
-    case "promotora":
-      return "🎟️";
-    case "festival":
-      return "🎪";
-    case "institucion":
-      return "🏛️";
-    default:
-      return "🎵";
-  }
-}
-
 async function getProximosEventos(ids: string[], hoy: string) {
   if (!ids.length) return new Map<string, EventoColaborador[]>();
   const eventos: EventoColaborador[] = [];
@@ -125,7 +93,7 @@ function ColaboradorCard({
   hoy: string;
   regreso: string;
 }) {
-  const categoria = colaborador.categoria_colaborador || "sala";
+  const presentacion = presentacionColaborador(colaborador);
   const logo = colaborador.logo_url || colaborador.logo;
 
   return (
@@ -133,7 +101,7 @@ function ColaboradorCard({
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
-            {etiquetaCategoria(categoria)}
+            {presentacion.etiqueta}
           </span>
 
           {colaborador.ciudad && (
@@ -152,7 +120,7 @@ function ColaboradorCard({
                 className="h-full w-full object-contain p-2"
               />
             ) : (
-              colaborador.icono || iconoPorCategoria(categoria)
+              colaborador.icono || presentacion.icono
             )}
           </div>
 
@@ -335,7 +303,7 @@ export default async function ColaboradoresPage({
           </h1>
 
           <p className="mt-3 text-base leading-6 text-slate-600 md:hidden">
-            Encuentra salas, medios y proyectos por nombre o ciudad y consulta su programación.
+            Encuentra salas, teatros, medios y proyectos por nombre o ciudad y consulta su programación.
           </p>
           <p className="mt-6 hidden text-lg leading-8 text-slate-600 md:block">
             Salas, entidades, instituciones, medios, proyectos, promotoras y espacios que comparten
@@ -344,7 +312,7 @@ export default async function ColaboradoresPage({
           </p>
         </div>
 
-        <div className="mt-6 md:mt-12"><h2 className="text-xl font-extrabold md:text-2xl">Salas, medios y proyectos</h2><p className="mt-2 hidden text-sm text-slate-600 md:block">Filtra los colaboradores de programación por nombre o ciudad.</p></div>
+        <div className="mt-6 md:mt-12"><h2 className="text-xl font-extrabold md:text-2xl">Salas, teatros, medios y proyectos</h2><p className="mt-2 hidden text-sm text-slate-600 md:block">Filtra los colaboradores de programación por nombre o ciudad.</p></div>
         <FiltrosColaboradores
           key={JSON.stringify([nombreBuscado, ciudadVisible])}
           opciones={todosColaboradores.map(({ id, nombre, ciudad }) => ({ id, nombre, ciudad }))}
@@ -364,18 +332,18 @@ export default async function ColaboradoresPage({
           <section className="mt-8 md:mt-12">
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600">
-                🎵 Colaboradores musicales
+                🎭 Espacios y programación cultural
               </p>
               <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
-                Espacios y organizaciones donde la música sucede
+                Espacios y organizaciones que acercan la cultura
               </h2>
               <p className="mt-3 hidden text-base leading-7 text-slate-600 md:block">
-                Salas, ciclos, festivales, promotoras e instituciones que comparten
-                conciertos y programación con la comunidad de Lugares Llenos.
+                Salas, teatros, ciclos, festivales, promotoras e instituciones que comparten
+                conciertos, actuaciones y programación con la comunidad de Lugares Llenos.
               </p>
             </div>
 
-            <div className="mt-5 grid gap-5 md:mt-7 md:grid-cols-3">
+            <ListaColaboradores key={regreso}>
               {colaboradoresMusicales.map((colaborador) => (
                 <ColaboradorCard
                   key={colaborador.id}
@@ -391,7 +359,7 @@ export default async function ColaboradoresPage({
                   eventosHref={`/eventos?colaborador=${colaborador.id}`}
                 />
               ))}
-            </div>
+            </ListaColaboradores>
           </section>
         )}
 
@@ -402,7 +370,7 @@ export default async function ColaboradoresPage({
                 📰 Medios y proyectos colaboradores
               </p>
               <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
-                Comunidades que impulsan y recomiendan música
+                Comunidades que impulsan y recomiendan cultura
               </h2>
               <p className="mt-3 hidden text-base leading-7 text-slate-600 md:block">
                 Medios, comunidades y proyectos que dan visibilidad a artistas,
@@ -410,7 +378,7 @@ export default async function ColaboradoresPage({
               </p>
             </div>
 
-            <div className="mt-5 grid gap-5 md:mt-7 md:grid-cols-3">
+            <ListaColaboradores key={regreso}>
               {mediosYProyectos.map((colaborador) => (
                 <ColaboradorCard
                   key={colaborador.id}
@@ -425,7 +393,7 @@ export default async function ColaboradoresPage({
                   }
                 />
               ))}
-            </div>
+            </ListaColaboradores>
           </section>
         )}
 

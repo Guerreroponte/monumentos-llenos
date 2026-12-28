@@ -113,7 +113,7 @@ export default async function ProductoMerchandisingPage({
         <section className="mt-8 overflow-hidden rounded-[2rem] border border-orange-200 bg-white shadow-xl shadow-orange-100">
           <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
             {/* IMAGEN */}
-            <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50 via-white to-amber-50 p-4 sm:p-8 lg:min-h-[650px]">
+            <div className="relative flex min-h-[420px] items-center justify-center self-start overflow-hidden bg-gradient-to-br from-orange-50 via-white to-amber-50 p-4 sm:p-8 lg:min-h-[650px]">
               <div className="absolute left-5 top-5 z-10">
                 <span className="inline-flex rounded-full bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-600 shadow-md backdrop-blur">
                   Colección 01

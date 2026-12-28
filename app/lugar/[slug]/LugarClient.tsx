@@ -344,7 +344,7 @@ ${url}`;
               <h2 className="text-lg font-bold text-slate-900">
                 Sobre este lugar
               </h2>
-              <p className="mt-3 text-base leading-7 text-slate-700">
+              <p className="mt-3 whitespace-pre-line break-words text-base leading-7 text-slate-700">
                 {resumen ||
                   "Este lugar todavía no tiene descripción disponible."}
               </p>

@@ -1,3 +1,4 @@
+import { presentacionColaborador } from "@/lib/colaborador-presentacion";
 import { enlaceFicha, regresoContexto } from "@/lib/ficha-navigation";
 import { formatearPrecio } from "@/lib/precio";
 import type { Metadata } from "next";
@@ -49,40 +50,6 @@ type Evento = {
 };
 
 export const dynamic = "force-dynamic";
-
-function etiquetaCategoria(categoria: CategoriaColaborador | null) {
-  switch (categoria) {
-    case "medio":
-      return "📰 Medio colaborador";
-    case "proyecto":
-      return "🤝 Proyecto colaborador";
-    case "promotora":
-      return "🎟️ Promotora colaboradora";
-    case "festival":
-      return "🎪 Festival colaborador";
-    case "institucion":
-      return "🏛️ Institución colaboradora";
-    default:
-      return "🎵 Sala colaboradora";
-  }
-}
-
-function iconoPorCategoria(categoria: CategoriaColaborador | null) {
-  switch (categoria) {
-    case "medio":
-      return "📰";
-    case "proyecto":
-      return "🤝";
-    case "promotora":
-      return "🎟️";
-    case "festival":
-      return "🎪";
-    case "institucion":
-      return "🏛️";
-    default:
-      return "🎵";
-  }
-}
 
 function formatearFecha(fecha: string | null) {
   if (!fecha) return null;
@@ -216,7 +183,7 @@ export default async function ColaboradorPage({
 
   const eventos = ((eventosData || []) as Evento[]).filter(e => eventoVigente(e.fecha_inicio, e.fecha_fin, hoy));
   const logo = colaborador.logo_url || colaborador.logo;
-  const categoria = colaborador.categoria_colaborador || "sala";
+  const presentacion = presentacionColaborador(colaborador);
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-white text-slate-900">
@@ -248,14 +215,14 @@ export default async function ColaboradorPage({
                     className="h-full w-full object-contain p-3"
                   />
                 ) : (
-                  colaborador.icono || iconoPorCategoria(categoria)
+                  colaborador.icono || presentacion.icono
                 )}
               </div>
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap gap-2">
                   <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-black text-orange-700">
-                    {etiquetaCategoria(categoria)}
+                    {presentacion.etiqueta}
                   </span>
 
                   {colaborador.ciudad && (
@@ -289,7 +256,7 @@ export default async function ColaboradorPage({
                 )}
 
                 {colaborador.descripcion && (
-                  <p className="mt-6 max-w-4xl text-base leading-8 text-slate-600 sm:text-lg">
+                  <p className="mt-6 max-w-4xl whitespace-pre-line break-words text-base leading-8 text-slate-600 sm:text-lg">
                     {colaborador.descripcion}
                   </p>
                 )}

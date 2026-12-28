@@ -7,10 +7,47 @@ const IMAGEN_COLECCION =
 const CAMISETAS = Object.values(PRODUCTOS).filter(producto => producto.tipo === "camiseta");
 const GORRAS = Object.values(PRODUCTOS).filter(producto => producto.tipo === "gorra");
 
+function ImagenColeccion() {
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-orange-100 bg-orange-50 shadow-xl">
+      <div className="absolute left-4 top-4 z-10">
+        <span className="inline-flex rounded-full bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-600 shadow-md backdrop-blur">
+          Colección 01
+        </span>
+      </div>
+
+      <img
+        src={IMAGEN_COLECCION}
+        alt="Primeros modelos de camisetas y gorras de Lugares Llenos"
+        className="h-auto min-h-[340px] w-full object-contain p-3 pt-16 sm:p-5 sm:pt-16"
+      />
+
+      <div className="border-t border-orange-100 bg-white px-6 py-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wide text-orange-600">
+              Primera edición
+            </p>
+
+            <p className="mt-2 max-w-md text-sm leading-6 text-slate-600">
+              Ocho primeros modelos inspirados en la música en directo,
+              los viajes y los lugares únicos de España.
+            </p>
+          </div>
+
+          <span className="inline-flex w-fit shrink-0 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white">
+            Bajo solicitud
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function MerchandisingPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-white text-slate-900">
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-20">
         <Link
           href="/colaboradores"
           className="inline-flex rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:text-orange-600 hover:shadow-md"
@@ -19,8 +56,8 @@ export default function MerchandisingPage() {
         </Link>
 
         {/* HERO PRINCIPAL */}
-        <section className="mt-8 overflow-hidden rounded-[2rem] border border-orange-200 bg-white shadow-xl shadow-orange-100">
-          <div className="grid items-center gap-10 p-7 sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:p-14">
+        <section className="mt-5 overflow-hidden rounded-[2rem] sm:mt-8 border border-orange-200 bg-white shadow-xl shadow-orange-100">
+          <div className="grid items-center gap-10 p-5 sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:p-14">
             <div>
               <div className="flex flex-wrap items-center gap-3">
                 <p className="text-sm font-bold uppercase tracking-[0.25em] text-orange-600">
@@ -37,25 +74,23 @@ export default function MerchandisingPage() {
                 <span className="block text-orange-600">Lugares Llenos</span>
               </h1>
 
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                No es solo merchandising. Es una forma de apoyar una comunidad
-                que descubre música en directo, viajes, cultura y lugares únicos
-                por toda España.
+              <p className="mt-4 max-w-2xl text-base leading-7 sm:mt-6 sm:text-lg sm:leading-8 text-slate-600">
+                Camisetas y gorras para llevar contigo la comunidad de música, viajes y cultura de Lugares Llenos.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
                 <a
                   href="#camisetas"
                   className="rounded-full bg-orange-50 px-4 py-2 text-sm font-bold text-slate-700 ring-1 ring-orange-100 transition hover:bg-orange-100 hover:text-orange-700"
                 >
-                  👕 Camisetas
+                  👕 Camisetas · {PRECIOS_MERCH.camiseta} €
                 </a>
 
                 <a
                   href="#gorras"
                   className="rounded-full bg-orange-50 px-4 py-2 text-sm font-bold text-slate-700 ring-1 ring-orange-100 transition hover:bg-orange-100 hover:text-orange-700"
                 >
-                  🧢 Gorras
+                  🧢 Gorras · {PRECIOS_MERCH.gorra} €
                 </a>
 
                 <span className="rounded-full bg-orange-50 px-4 py-2 text-sm font-bold text-slate-700 ring-1 ring-orange-100">
@@ -64,39 +99,7 @@ export default function MerchandisingPage() {
               </div>
             </div>
 
-            {/* IMAGEN DE LA COLECCIÓN */}
-            <div className="relative overflow-hidden rounded-3xl border border-orange-100 bg-orange-50 shadow-xl">
-              <div className="absolute left-4 top-4 z-10">
-                <span className="inline-flex rounded-full bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-600 shadow-md backdrop-blur">
-                  Colección 01
-                </span>
-              </div>
-
-              <img
-                src={IMAGEN_COLECCION}
-                alt="Primeros modelos de camisetas y gorras de Lugares Llenos"
-                className="h-auto min-h-[340px] w-full object-contain p-3 pt-16 sm:p-5 sm:pt-16"
-              />
-
-              <div className="border-t border-orange-100 bg-white px-6 py-5">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="text-sm font-bold uppercase tracking-wide text-orange-600">
-                      Primera edición
-                    </p>
-
-                    <p className="mt-2 max-w-md text-sm leading-6 text-slate-600">
-                      Ocho primeros modelos inspirados en la música en directo,
-                      los viajes y los lugares únicos de España.
-                    </p>
-                  </div>
-
-                  <span className="inline-flex w-fit shrink-0 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white">
-                    Bajo solicitud
-                  </span>
-                </div>
-              </div>
-            </div>
+            <div className="hidden lg:block"><ImagenColeccion /></div>
           </div>
         </section>
 
@@ -109,27 +112,8 @@ export default function MerchandisingPage() {
           <a href="#camisetas" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">Elegir modelos →</a>
         </section>
 
-        {/* INTRODUCCIÓN */}
-        <section className="mt-16">
-          <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-orange-600">
-              La colección
-            </p>
-
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
-              Diseñada para quienes viven los planes de verdad
-            </h2>
-
-            <p className="mt-4 text-base leading-7 text-slate-600">
-              Una primera colección sencilla, reconocible y conectada con la
-              identidad de Lugares Llenos. Selecciona cualquier modelo para
-              descubrir todos sus detalles.
-            </p>
-          </div>
-        </section>
-
         {/* CAMISETAS */}
-        <section id="camisetas" className="mt-16 scroll-mt-28">
+        <section id="camisetas" className="mt-10 scroll-mt-28 md:mt-16">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="flex items-center gap-3">
@@ -281,6 +265,26 @@ export default function MerchandisingPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* INTRODUCCIÓN */}
+        <section className="mt-16">
+          <div className="mb-10 lg:hidden"><ImagenColeccion /></div>
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-orange-600">
+              La colección
+            </p>
+
+            <h2 className="mt-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
+              Diseñada para quienes viven los planes de verdad
+            </h2>
+
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Una primera colección sencilla, reconocible y conectada con la
+              identidad de Lugares Llenos. Selecciona cualquier modelo para
+              descubrir todos sus detalles.
+            </p>
           </div>
         </section>
 
