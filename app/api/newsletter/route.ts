@@ -16,17 +16,24 @@ function page(title: string, detail: string, status = 200) {
   });
 }
 
-function configured() {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+function edgeAuth(req: Request): Record<string, string> | null {
+  if (process.env.NODE_ENV === "development" && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return { Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}` };
+  }
+  const oidc = req.headers.get("x-vercel-oidc-token") ?? process.env.VERCEL_OIDC_TOKEN;
+  const gateway = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!oidc || !gateway) return null;
+  return { Authorization: `Bearer ${gateway}`, "x-lll-newsletter-oidc": oidc };
 }
 
-async function edge(values: object) {
-  if (!configured()) return new Response(null, { status: 503 });
+async function edge(req: Request, values: object) {
+  const auth = edgeAuth(req);
+  if (!auth || !process.env.NEXT_PUBLIC_SUPABASE_URL) return new Response(null, { status: 503 });
   const result = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/newsletter-alta`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+      ...auth,
     },
     body: JSON.stringify(values),
     cache: "no-store",
@@ -38,11 +45,10 @@ async function edge(values: object) {
 const expired = () => page("Este enlace ya no está disponible", "<p>Puede haber caducado o haberse utilizado.</p>", 410);
 
 export async function GET(req: Request) {
-  if (!configured()) return json(503);
   const fields = new URL(req.url).searchParams;
   if (fields.get("estado") === "1") {
     try {
-      const probe = await edge({ action: "health" });
+      const probe = await edge(req, { action: "health" });
       return json(probe.ok ? 200 : 503);
     } catch { return json(503); }
   }
@@ -64,7 +70,7 @@ export async function POST(req: Request) {
       const input = JSON.parse(body);
       if (input?.website) return json(202);
       if (typeof input?.email !== "string" || input.email.length > 254 || input.consent !== true) return json(422);
-      const result = await edge({ action: "alta", email: input.email });
+      const result = await edge(req, { action: "alta", email: input.email });
       return json([202, 422, 429, 502].includes(result.status) ? result.status : 503);
     } catch { return json(503); }
   }
@@ -74,7 +80,7 @@ export async function POST(req: Request) {
   const token = values.get("token");
   if (!(action === "confirmar" || action === "baja") || !token || !HEX.test(token)) return expired();
   try {
-    const result = await edge({ action, token });
+    const result = await edge(req, { action, token });
     if (result.status === 410) return expired();
     if (result.ok) {
       if (action === "baja") return page("Baja completada", "<p>Ya no recibirás la newsletter de Lugares Llenos.</p>");

@@ -1,3 +1,31 @@
+import { createRemoteJWKSet, jwtVerify } from "npm:jose@6.1.3";
+
+const VERCEL_TEAM = "lugares-ll-enos";
+const VERCEL_PROJECT = "monumentos-llenos";
+const VERCEL_ISSUERS = ["https://oidc.vercel.com/" + VERCEL_TEAM, "https://oidc.vercel.com"];
+const oidcKeys = VERCEL_ISSUERS.map(issuer => createRemoteJWKSet(new URL(issuer + "/.well-known/jwks"), { timeoutDuration: 2500 }));
+async function deploymentEnvironment(req) {
+  const credential = req.headers.get("x-lll-newsletter-oidc");
+  if (!credential || credential.length > 7000) return null;
+  for (let i = 0; i < VERCEL_ISSUERS.length; i++) {
+    try {
+      const { payload } = await jwtVerify(credential, oidcKeys[i], {
+        algorithms: ["RS256"], issuer: VERCEL_ISSUERS[i], audience: "https://vercel.com/" + VERCEL_TEAM,
+        requiredClaims: ["sub", "exp", "nbf", "iat", "deployment_id"],
+      });
+      const { environment } = payload;
+      if ((environment === "production" || environment === "preview") &&
+          payload.project_id === "prj_dpo1CC69P8mECtXoJc5GBeSOdA39" &&
+          payload.owner_id === "team_wEnAXZpZ4gt1FNxeveS83HR6" &&
+          payload.sub === `owner:${VERCEL_TEAM}:project:${VERCEL_PROJECT}:environment:${environment}`) {
+        return environment;
+      }
+      return null;
+    } catch { /* Fail closed; try the other official issuer mode. */ }
+  }
+  return null;
+}
+
 const SITE = "https://www.monumentosllenos.com";
 const CONTACT = "contacto@monumentosllenos.com";
 const FROM = "Lugares Llenos <noreply@monumentosllenos.com>";
@@ -15,9 +43,10 @@ Deno.serve(async (req) => {
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const url = Deno.env.get("SUPABASE_URL");
   const resend = Deno.env.get("RESEND_API_KEY");
-  if (req.method !== "POST" || !key || req.headers.get("authorization") !== `Bearer ${key}`) {
-    return response(404);
-  }
+  if (req.method !== "POST" || !key) return response(404);
+  const localAdmin = req.headers.get("authorization") === `Bearer ${key}`;
+  const deployment = localAdmin ? "local" : await deploymentEnvironment(req);
+  if (!deployment) return response(404);
   if (!url || !resend) return response(503);
   const body = await req.text();
   if (body.length > 1024) return response(413);
@@ -49,6 +78,7 @@ Deno.serve(async (req) => {
     let input;
     try { input = JSON.parse(body); } catch { return response(400); }
     if (input?.action === "health") return response(200, { ready: true });
+    if (deployment === "preview") return response(404);
     if (input?.action === "alta") {
       const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
       if (email.length > 254 || !emailPattern.test(email)) return response(422);
