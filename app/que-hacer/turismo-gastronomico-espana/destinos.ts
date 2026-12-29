@@ -2,6 +2,7 @@ import { claveCiudad } from "@/lib/ciudad-identidad";
 import { experiencias } from "./experiencias";
 
 export const destinosPorLibre = [
+  { id: "talavera-de-la-reina", ciudad: "Talavera de la Reina" },
   { id: "san-cristobal-de-la-laguna", ciudad: "San Cristóbal de La Laguna" },
   { id: "llerena", ciudad: "Llerena" },
   { id: "arcos-de-la-frontera", ciudad: "Arcos de la Frontera" },

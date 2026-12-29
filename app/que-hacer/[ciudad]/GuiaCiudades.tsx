@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"talavera-de-la-reina": {
+  "intro": "Descubre Talavera de la Reina con un paseo que combina cerámica, jardines y casco histórico. Esta propuesta por libre enlaza cinco lugares, desde la Basílica del Prado hasta la Plaza del Pan. Elige las visitas interiores según sus aperturas y deja tiempo para comer antes de un concierto o una función.",
+  "sections": [
+    [
+      "La Basílica y los Jardines del Prado",
+      "Empieza en la [Basílica de Nuestra Señora del Prado](/lugar/basilica-nuestra-senora-prado-talavera) y continúa por los [Jardines del Prado](/lugar/jardines-prado-talavera-reina). Observa la cerámica del templo, las fuentes y el mobiliario del parque. La entrada a espacios de culto debe ajustarse a las celebraciones del día."
+    ],
+    [
+      "El tramo de muralla de Carnicerías",
+      "Continúa hacia las [Murallas y Torres Albarranas](/lugar/murallas-torres-albarranas-talavera-carnicerias), en la calle Carnicerías. La parada permite contemplar el conjunto desde el paseo exterior; subir a una torre o entrar en un recinto arqueológico requiere confirmar una visita específica."
+    ],
+    [
+      "Comprender la tradición de la cerámica",
+      "El [Museo Ruiz de Luna](/lugar/museo-ceramica-ruiz-luna-talavera) ayuda a conectar los azulejos que ves en las calles con la historia de los talleres. Consulta sus horarios y condiciones antes de reservar tiempo para las salas. Las entradas y compras no están incluidas en la ruta."
+    ],
+    [
+      "Terminar en La Colegial y elegir dónde comer",
+      "Acércate a [Santa María la Mayor](/lugar/iglesia-santa-maria-mayor-colegial-talavera) y a la Plaza del Pan. Puedes terminar aquí con una pausa gastronómica. Para prolongar el paseo hacia el Tajo, comprueba los accesos del día: esta propuesta no necesita cruzar el Puente Viejo o Romano."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Talavera · rutas",
+      "https://turismotalavera.com/rutas-en-talavera-de-la-reina.htm"
+    ],
+    [
+      "Turismo municipal · monumentos",
+      "https://turismotalavera.com/que-ver-en-talavera-de-la-reina.htm"
+    ],
+    [
+      "Turismo de Castilla-La Mancha",
+      "https://www.turismocastillalamancha.es/es/destinos/encanto-rural/toledo/talavera-de-la-reina"
+    ]
+  ]
+},
 "san-cristobal-de-la-laguna": {
   "intro": "San Cristóbal de La Laguna permite unir patrimonio, cultura y cocina canaria en un paseo por el casco histórico. Esta propuesta enlaza cinco lugares entre la Concepción y la Casa Lercaro. Puedes añadir la Plaza del Adelantado antes o después del recorrido, y reservar los interiores según la apertura confirmada del día.",
   "sections": [
