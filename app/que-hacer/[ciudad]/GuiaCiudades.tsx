@@ -19,7 +19,7 @@ const guias = {
     ],
     [
       "Añadir el CITBA si tienes más tiempo",
-      "Como ampliación fuera de las cinco paradas, el [CITBA y la antigua fábrica de harinas La Única](https://www.aytobaneza.es/turismo-y-ocio/museos/) permiten conocer la historia de la ciudad y parte de su patrimonio industrial. Confirma la apertura con la Oficina de Turismo antes de organizar la visita. Esta extensión no está incluida en el mapa del paseo."
+      "Como ampliación fuera de las cinco paradas, el CITBA y la antigua fábrica de harinas La Única permiten conocer la historia de la ciudad y parte de su patrimonio industrial. Confirma la apertura con la Oficina de Turismo antes de organizar la visita. Esta extensión no está incluida en el mapa del paseo."
     ]
   ],
   "sources": [
