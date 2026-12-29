@@ -1,3 +1,4 @@
+import RutaLaLaguna from "./RutaLaLaguna";
 import RutaLlerena from "./RutaLlerena";
 import RutaArcos from "./RutaArcos";
 import RutaGuadix from "./RutaGuadix";
@@ -72,6 +73,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["san-cristobal-de-la-laguna", { ciudad: "San Cristóbal de La Laguna", Componente: RutaLaLaguna }],
   ["llerena", { ciudad: "Llerena", Componente: RutaLlerena }],
   ["arcos-de-la-frontera", { ciudad: "Arcos de la Frontera", Componente: RutaArcos }],
   ["guadix", { ciudad: "Guadix", Componente: RutaGuadix }],

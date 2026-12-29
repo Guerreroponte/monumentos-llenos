@@ -2,6 +2,45 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"san-cristobal-de-la-laguna": {
+  "intro": "San Cristóbal de La Laguna permite unir patrimonio, cultura y cocina canaria en un paseo por el casco histórico. Esta propuesta enlaza cinco lugares entre la Concepción y la Casa Lercaro. Puedes añadir la Plaza del Adelantado antes o después del recorrido, y reservar los interiores según la apertura confirmada del día.",
+  "sections": [
+    [
+      "Empezar en la Concepción y seguir por La Carrera",
+      "Comienza junto a la [iglesia de la Concepción](/lugar/iglesia-concepcion-la-laguna). Sigue por Obispo Rey Redondo, conocida como calle de La Carrera, hasta el [Teatro Leal](/lugar/teatro-leal-la-laguna). La ruta propone sus exteriores; las visitas al templo, la torre y la sala del teatro tienen condiciones diferentes."
+    ],
+    [
+      "La Catedral y la plaza de los Remedios",
+      "Haz una pausa ante la [Catedral](/lugar/catedral-san-cristobal-la-laguna). Si quieres entrar, consulta la visita cultural y la modalidad con torre antes de organizar el resto del día. El paseo no incorpora ninguna de esas entradas."
+    ],
+    [
+      "Las casas de la calle San Agustín",
+      "Acércate a la [Casa Salazar](/lugar/casa-salazar-la-laguna) y a la [Casa Lercaro](/lugar/museo-historia-casa-lercaro-la-laguna). Observa sus portadas y elige si quieres terminar con las colecciones del Museo de Historia y Antropología de Tenerife. No confundas esta sede con la Casa de Carta, situada fuera de este paseo."
+    ],
+    [
+      "Una pausa para comer y continuar con tu evento",
+      "Busca una carta de cocina canaria o una dulcería y deja tiempo para comer sin apurar el horario de una función. El Mercado Municipal puede ser una ampliación del paseo; no es una de las cinco paradas. Consulta los eventos de esta página para confirmar la dirección y las entradas de cada plan."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de La Laguna · patrimonio",
+      "https://turismo.aytolalaguna.es/la-laguna-historica/"
+    ],
+    [
+      "Catedral · visita cultural",
+      "https://lalagunacatedral.com/visita-cultural/"
+    ],
+    [
+      "Museos de Tenerife · Casa Lercaro",
+      "https://www.museosdetenerife.org/mha-museo-de-historia-y-antropologia/museo/casa-lercaro/"
+    ],
+    [
+      "Turismo municipal · vida local y gastronomía",
+      "https://turismo.aytolalaguna.es/la-laguna-urbana/"
+    ]
+  ]
+},
 "llerena": {
   "intro": "Descubre Llerena, en la Campiña Sur de Badajoz, con un paseo por sus puertas, iglesias y plazas. Esta propuesta por libre enlaza cinco lugares del casco histórico y deja margen para añadir el museo y una pausa gastronómica. Elige las visitas interiores según la apertura confirmada del día.",
   "sections": [
