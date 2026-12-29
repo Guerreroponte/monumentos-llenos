@@ -15,6 +15,7 @@ import { alternativasPorCiudad, leerBusquedaLugares, paginasVisibles } from "@/l
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { Clock, MapPin, Ticket } from "lucide-react";
 import { eventoVigente, diaMadrid, fechaAgenda } from "@/lib/agenda-ui";
 import AccesosRapidos from "@/components/AccesosRapidos";
 import { useRouter } from "next/navigation";
@@ -818,15 +819,12 @@ ${url}`;
   const renderPaginacion = monumentosFiltrados.length > LUGARES_POR_PAGINA;
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#fffaf5] text-slate-900">
+    <main className="min-h-screen overflow-hidden bg-[#fbfaf8] text-slate-900">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden border-b border-orange-100/80 bg-gradient-to-b from-amber-50 via-orange-50/80 to-[#fffaf5]">
-        <div className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-orange-300/20 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 top-24 -z-10 h-96 w-96 rounded-full bg-amber-300/20 blur-3xl" />
-
+      <section className="relative isolate overflow-hidden border-b border-[#e7e5e0] bg-[#fbfaf8]">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-6 pt-5 sm:gap-8 sm:px-6 sm:pb-8 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10">
           <div>
-            <div className="hidden sm:inline-flex flex-wrap items-center gap-2 rounded-full border border-orange-200 bg-white/90 px-4 py-2 text-sm font-bold text-orange-700 shadow-sm backdrop-blur">
+            <div className="hidden sm:inline-flex flex-wrap items-center gap-2 rounded-full border border-[#e7e5e0] bg-white px-4 py-2 text-sm font-bold text-slate-600">
               <span>🔥 Planes reales</span>
               <span className="text-orange-300">•</span>
               <span>📸 Fotos de la comunidad</span>
@@ -836,10 +834,10 @@ ${url}`;
 
             <h1 className="mt-0 max-w-3xl text-4xl sm:mt-6 font-black leading-[1.04] tracking-[-0.04em] text-slate-950 sm:text-5xl md:text-5xl">
               <span className="sm:hidden">Encuentra tu<br />
-                <span className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 bg-clip-text text-transparent">próximo plan.</span>
+                <span className="text-[#c2410c]">próximo plan.</span>
               </span>
               <span className="hidden sm:inline">Qué hacer hoy y qué sitio
-                <span className="block bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 bg-clip-text text-transparent">
+                <span className="block text-[#c2410c]">
                   merece la pena de verdad.
                 </span>
               </span>
@@ -862,10 +860,10 @@ ${url}`;
               <label htmlFor="ciudad-home" className="mb-2 block text-lg font-black text-slate-950">
                 ¿En qué ciudad buscas plan?
               </label>
-              <div className="flex flex-col gap-2 rounded-3xl border border-orange-200 bg-white p-2 shadow-sm focus-within:ring-2 focus-within:ring-orange-300 sm:flex-row sm:items-center sm:rounded-full">
+              <div className="flex flex-col gap-2 rounded-[20px] border border-[#e7e5e0] bg-white p-2 shadow-sm shadow-slate-900/5 focus-within:ring-2 focus-within:ring-orange-300 sm:flex-row sm:items-center sm:rounded-full">
                 <div ref={buscadorCiudadRef} className="relative min-w-0 flex-1">
                   <div className="flex items-center gap-2 px-3">
-                  <span aria-hidden="true" className="text-xl text-orange-500">📍</span>
+                  <MapPin size={20} aria-hidden="true" className="shrink-0 text-slate-400" />
                   <input
                     ref={inputCiudadRef}
                     id="ciudad-home"
@@ -943,7 +941,7 @@ ${url}`;
                     </ul>
                   )}
                 </div>
-                <button type="submit" className="min-h-[52px] w-full shrink-0 rounded-full sm:w-auto bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3 text-sm font-black text-white transition hover:from-orange-600 hover:to-amber-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
+                <button type="submit" className="min-h-[52px] w-full shrink-0 rounded-full sm:w-auto bg-[#c2410c] px-5 py-3 text-sm font-black text-white transition hover:bg-[#9a3412] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
                   Ver planes →
                 </button>
               </div>
@@ -964,10 +962,10 @@ ${url}`;
             <AccesosRapidos ciudad={ciudadesDisponiblesHero.find((ciudad) => normalizarTexto(ciudad) === normalizarTexto(ciudadHero)) || ""} />
 
             <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
-              <a href="#hoy-mismo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:from-orange-600 hover:to-amber-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+              <a href="#hoy-mismo" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e7e5e0] bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
                 <span aria-hidden="true">🔥</span> Ver qué hacer hoy
               </a>
-              <a href="#asi-estan-los-planes" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
+              <a href="#asi-estan-los-planes" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e7e5e0] bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
                 <span aria-hidden="true">📸</span> Fotos reales
               </a>
               <Link href="/participa" className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-bold text-slate-700 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
@@ -983,8 +981,6 @@ ${url}`;
           </div>
 
           <div className="relative hidden lg:block">
-            <div className="absolute -inset-6 -z-10 rounded-[42px] bg-gradient-to-br from-orange-200/50 via-amber-100/30 to-rose-100/50 blur-2xl" />
-
             {heroItemsVisibles.length > 0 ? (
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {heroItemsVisibles.map((item, index) => {
@@ -995,7 +991,7 @@ ${url}`;
                     <Link
                       key={`hero-${index}-${item.id}`}
                       href={enlaceFicha(item.href, regresoInicio())}
-                      className={`group relative overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-xl shadow-orange-100/70 transition hover:-translate-y-0.5 ${
+                      className={`group relative overflow-hidden rounded-[20px] border border-[#e7e5e0] bg-white shadow-sm shadow-slate-900/5 transition hover:-translate-y-0.5 ${
                         index === 0 ? "col-span-2 aspect-[16/9]" : "aspect-square"
                       }`}
                     >
@@ -1014,7 +1010,7 @@ ${url}`;
                         <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-extrabold text-slate-800 shadow-sm backdrop-blur">
                           {esEventoFuturo ? (item.fecha_inicio && item.fecha_inicio < diaMadrid() ? "🗓️ En curso" : "🗓️ Próximo plan") : "📸 Foto real"}
                         </span>
-                        <span className="rounded-full bg-orange-500/95 px-3 py-1 text-[11px] font-extrabold text-white shadow-sm backdrop-blur">
+                        <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-extrabold text-slate-800 shadow-sm backdrop-blur">
                           {esEventoFuturo
                             ? `🎟️ ${item.tipo || "Evento"}`
                             : item.origen === "foto-lugar"
@@ -1053,7 +1049,7 @@ ${url}`;
         </div>
 
         {/* QUÉ HACER HOY */}
-        <section id="hoy-mismo" className="scroll-mt-28 mb-8 border-y border-orange-100 bg-white/70 py-8 md:py-10">
+        <section id="hoy-mismo" className="scroll-mt-28 mb-8 border-y border-[#e7e5e0] bg-white py-8 md:py-10">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-3xl">
@@ -1077,7 +1073,7 @@ ${url}`;
                       <Link
                         key={evento.id}
                         href={hrefEvento}
-                        className={`group grid-cols-[88px_minmax(0,1fr)] overflow-hidden rounded-[24px] border border-orange-100 bg-white shadow-sm transition hover:border-orange-200 hover:shadow-lg ${index >= 3 && !mostrarTodosHoy ? "hidden md:block" : "grid md:block"}`}
+                        className={`group grid-cols-[88px_minmax(0,1fr)] overflow-hidden rounded-[20px] border border-[#e7e5e0] bg-white shadow-sm shadow-slate-900/5 transition hover:border-slate-300 hover:shadow-md ${index >= 3 && !mostrarTodosHoy ? "hidden md:block" : "grid md:block"}`}
                       >
                         {evento.imagen ? (
                           <div className="relative h-full min-h-32 overflow-hidden md:h-48 md:min-h-0 bg-slate-100">
@@ -1093,17 +1089,17 @@ ${url}`;
 
                         <div className="min-w-0 p-4 md:p-5">
                           <div className="flex flex-wrap gap-2">
-                            {evento.tipo && <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-extrabold text-orange-700">{evento.tipo}</span>}
+                            {evento.tipo && <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600">{evento.tipo}</span>}
                             <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600 md:inline-flex">{getTextoComentariosEvento(totalComentariosEvento)}</span>
                           </div>
                           <h3 className="mt-2 line-clamp-2 text-base md:mt-4 md:text-xl font-black leading-tight text-slate-950">{evento.nombre}</h3>
                           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold text-slate-600">
-                            <p>📍 {evento.ciudad}</p>
-                            <p>🕒 {evento.hora_inicio?.slice(0, 5) || "Horario por confirmar"}</p>
-                            <p className="w-full break-words leading-6">🎟️ {formatearPrecio(evento.precio)}</p>
+                            <p className="inline-flex items-center gap-1.5"><MapPin size={14} aria-hidden="true" className="shrink-0" />{evento.ciudad}</p>
+                            <p className="inline-flex items-center gap-1.5"><Clock size={14} aria-hidden="true" className="shrink-0" />{evento.hora_inicio?.slice(0, 5) || "Horario por confirmar"}</p>
+                            <p className="flex w-full items-start gap-1.5 break-words leading-6"><Ticket size={14} aria-hidden="true" className="mt-[5px] shrink-0" />{formatearPrecio(evento.precio)}</p>
                           </div>
                           <p className="mt-4 hidden text-sm leading-6 text-slate-600 md:line-clamp-3">{evento.descripcion || "Plan publicado para hoy en la comunidad."}</p>
-                          <div className="mt-3 inline-flex min-h-6 items-center gap-2 md:mt-5 text-sm font-black text-orange-600">Ver evento <span className="transition group-hover:translate-x-1">→</span></div>
+                          <div className="mt-3 inline-flex min-h-6 items-center gap-2 md:mt-5 text-sm font-black text-[#c2410c]">Ver evento <span className="transition group-hover:translate-x-1">→</span></div>
                         </div>
                       </Link>
                     );
@@ -1136,7 +1132,7 @@ ${url}`;
 
         {/* MÉTRICAS COMPACTAS */}
         <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 sm:pb-8">
-          <div className="grid grid-cols-2 overflow-hidden rounded-[24px] border border-orange-100 bg-white/95 shadow-sm shadow-orange-100/70 lg:grid-cols-4">
+          <div className="grid grid-cols-2 overflow-hidden rounded-[20px] border border-[#e7e5e0] bg-white shadow-sm shadow-slate-900/5 lg:grid-cols-4">
             <div className="border-b border-r border-orange-100 p-3 sm:p-4 lg:border-b-0">
               <p className="text-3xl font-black tracking-tight text-slate-950">{monumentos.length}</p>
               <p className="mt-1 text-sm font-bold text-slate-600">📍 Lugares compartidos</p>
@@ -1158,7 +1154,7 @@ ${url}`;
 
         {/* CONFIANZA RÁPIDA: SALAS COLABORADORAS */}
         <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
-          <div className="overflow-hidden rounded-[30px] border border-orange-100 bg-white/90 shadow-sm shadow-orange-100/60">
+          <div className="overflow-hidden rounded-[20px] border border-[#e7e5e0] bg-white shadow-sm shadow-slate-900/5">
             <div className="flex flex-col gap-4 border-b border-orange-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.22em] text-orange-500">🤝 Confían en Lugares Llenos</p>
@@ -2196,7 +2192,7 @@ ${url}`;
           </a>
         </div>
 
-        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-white/30 bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3.5 font-black text-white shadow-2xl shadow-orange-300/60 transition hover:-translate-y-0.5 hover:scale-[1.02] focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-transparent bg-[#c2410c] px-5 py-3.5 font-black text-white shadow-lg shadow-slate-900/10 transition hover:bg-[#9a3412] focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 [&::-webkit-details-marker]:hidden">
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-lg leading-none transition-transform duration-200 group-open:rotate-45">
             ＋
           </span>

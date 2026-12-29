@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Heart } from "lucide-react";
+import { Heart, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
 
 import { usePathname } from "next/navigation";
@@ -48,23 +48,23 @@ export default function HeaderGlobal() {
 
   return (
     <>
-      <div className="border-b border-orange-100 bg-gradient-to-r from-orange-500 to-amber-500 text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-end gap-2 px-4 py-2 sm:gap-3 sm:px-6">
+      <div className="border-b border-[#e7e5e0] bg-[#f5f4f1] text-slate-600">
+        <div className="mx-auto flex max-w-6xl items-center justify-end gap-1 px-4 py-0.5 sm:gap-3 sm:px-6">
           <div className="mr-auto flex items-center gap-2 sm:gap-3">
             <Link href="/mis-planes" onClick={cerrarMenuMovil} aria-current={actual("/mis-planes")}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-1 text-xs font-bold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-sm">
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-1 text-xs font-bold hover:bg-slate-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 sm:px-3 sm:text-sm">
               <Heart size={16} aria-hidden="true" />Mis planes
             </Link>
             <Link href="/merchandising" onClick={cerrarMenuMovil} aria-current={actual("/merchandising")}
-              className="hidden min-h-11 items-center rounded-full px-3 text-sm font-bold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:inline-flex">
+              className="hidden min-h-11 items-center rounded-full px-3 text-sm font-bold hover:bg-slate-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 lg:inline-flex">
               Merchandising
             </Link>
           </div>
           <a
             href="mailto:contacto@monumentosllenos.com?subject=Contacto%20desde%20la%20web"
-            className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold transition hover:bg-white/25"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 py-1.5 text-sm font-semibold transition hover:bg-slate-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 sm:px-3"
           >
-            ✉️ Contacto
+            <Mail size={16} aria-hidden="true" /> Contacto
           </a>
 
           <a
@@ -72,7 +72,7 @@ export default function HeaderGlobal() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook de Lugares Llenos"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-all hover:scale-110 hover:bg-white/25"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
           >
             <span className="text-base font-black leading-none">f</span>
           </a>
@@ -82,7 +82,7 @@ export default function HeaderGlobal() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de Lugares Llenos"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-all hover:scale-110 hover:bg-white/25"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -103,8 +103,8 @@ export default function HeaderGlobal() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-[#f3e8dd] bg-[#fffaf3]/95 backdrop-blur-md">
-        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+      <header className="sticky top-0 z-50 border-b border-[#e7e5e0] bg-white/95 backdrop-blur-md">
+        <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
           <div className="flex items-center justify-between">
             <a
               href="/"
@@ -118,7 +118,7 @@ export default function HeaderGlobal() {
               />
 
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-orange-500">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-slate-500">
                   Comunidad real
                 </p>
                 <p className="text-xl font-bold text-[#c2410c]">
@@ -169,7 +169,7 @@ export default function HeaderGlobal() {
 
               <a
                 href="/participa"
-                className={`rounded-full bg-orange-500 px-4 py-2 text-white transition hover:bg-orange-600${seccion === "/participa" ? " ring-2 ring-orange-800 ring-offset-2" : ""}`}
+                className={`rounded-full bg-[#c2410c] px-4 py-2 text-white transition hover:bg-[#9a3412]${seccion === "/participa" ? " ring-2 ring-orange-800 ring-offset-2" : ""}`}
                aria-current={actual("/participa")}>
                 Participa
               </a>
@@ -180,11 +180,9 @@ export default function HeaderGlobal() {
               aria-label={menuMovilAbierto ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={menuMovilAbierto}
               aria-controls={menuMovilAbierto ? "menu-principal-movil" : undefined}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#fed7aa] bg-white text-[#c2410c] shadow-sm transition hover:bg-[#fff7ed] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 lg:hidden"
             >
-              <span className="text-xl leading-none">
-                {menuMovilAbierto ? "✕" : "☰"}
-              </span>
+              {menuMovilAbierto ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>
 
@@ -275,7 +273,7 @@ export default function HeaderGlobal() {
                     <a
                       href="/participa"
                       onClick={cerrarMenuMovil}
-                      className={`block rounded-full bg-orange-500 px-4 py-3 text-center text-base font-bold text-white transition hover:bg-orange-600${seccion === "/participa" ? " ring-2 ring-orange-800 ring-offset-2" : ""}`}
+                      className={`block rounded-full bg-[#c2410c] px-4 py-3 text-center text-base font-bold text-white transition hover:bg-[#9a3412]${seccion === "/participa" ? " ring-2 ring-orange-800 ring-offset-2" : ""}`}
                      aria-current={actual("/participa")}>
                       Participa
                     </a>
