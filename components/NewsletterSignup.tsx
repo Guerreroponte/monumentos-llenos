@@ -44,7 +44,7 @@ export default function NewsletterSignup() {
   return (
     <section aria-labelledby="newsletter-planes" className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-4 text-slate-900 sm:p-6">
       <h2 id="newsletter-planes" className="text-xl font-bold">5 buenos planes cada domingo</h2>
-      <p className="mt-1 text-sm text-slate-700">Estamos preparando la primera edición. Apúntate para recibirla cuando esté lista.</p>
+      <p className="mt-1 text-sm text-slate-700">Cada domingo, cinco planes para la semana que empieza al día siguiente, de lunes a domingo. Apúntate para recibir la primera edición cuando esté lista.</p>
       <form className="mt-3 space-y-3" method="post" action="/api/newsletter" onSubmit={submit}>
         <label className="block text-sm font-medium" htmlFor="newsletter-email">Tu correo electrónico</label>
         <div className="flex flex-col gap-2 sm:flex-row">
