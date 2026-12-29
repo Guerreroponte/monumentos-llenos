@@ -10,6 +10,7 @@ import VideoEvento from "@/components/VideoEvento";
 import OpcionesTransporte from "@/components/OpcionesTransporte";
 import GuardarPlan from "@/components/GuardarPlan";
 import BarraAccionesEvento from "@/components/BarraAccionesEvento";
+import DescripcionEvento from "@/components/DescripcionEvento";
 import { enlaceComoLlegarEvento } from "@/lib/eventos-directions";
 import { supabase } from "@/lib/supabase";
 
@@ -647,9 +648,7 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
               </nav>
             )}
 
-            <p className="mt-5 whitespace-pre-line break-words text-base leading-7 text-[#475569]">
-              {evento.descripcion || "Sin descripción disponible."}
-            </p>
+            <DescripcionEvento texto={evento.descripcion || "Sin descripción disponible."} />
 
             {evento.video_url?.trim() && (
               <section className="mt-7 overflow-hidden rounded-3xl border border-[#e5e7eb] bg-[#0f172a] shadow-sm">
