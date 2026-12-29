@@ -4,6 +4,7 @@ import { formatearPrecio } from "@/lib/precio";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SelectorCiudad from "@/components/SelectorCiudad";
 import Link from "next/link";
+import { CalendarDays, MapPin } from "lucide-react";
 import { claveCiudad } from "@/lib/ciudad-identidad";
 import type { EventoUI } from "@/lib/eventos-data";
 import { leerFiltrosEventos, normalizarColaborador } from "@/lib/eventos-filters";
@@ -463,22 +464,25 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
               <Link
                 key={evento.id}
                 href={`/eventos/${evento.slug}?volver=${encodeURIComponent(hrefPagina(paginaActual))}`}
-                className="group block overflow-hidden rounded-3xl border border-[#e5e7eb] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="group grid grid-cols-[88px_minmax(0,1fr)] overflow-hidden rounded-[20px] border border-[#e7e5e0] bg-white shadow-sm transition hover:shadow-md md:block md:rounded-3xl md:border-[#e5e7eb] md:hover:-translate-y-1 md:hover:shadow-lg"
               >
+                <div className="relative min-h-40 overflow-hidden md:h-44 md:min-h-0">
                 <img
                   src={evento.imagen}
                   alt={evento.nombre}
                   loading="lazy"
-                  className="h-44 w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-cover md:static md:h-44"
                 />
+                </div>
 
-                <div className="p-5">
-                  <div className="mb-2 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-[#fff7ed] px-3 py-1 text-xs font-bold text-[#ea580c]">
-                      {evento.subtipo || evento.tipo}
+                <div className="min-w-0 p-3 md:p-5">
+                  <div className="mb-2 flex flex-wrap gap-1.5 md:gap-2">
+                    <span className="min-w-0 max-w-full rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-4 text-slate-600 md:bg-[#fff7ed] md:px-3 md:py-1 md:text-xs md:font-bold md:text-[#ea580c]">
+                      <span className="line-clamp-1 md:hidden">{evento.tipo}</span>
+                      <span className="hidden md:inline">{evento.subtipo || evento.tipo}</span>
                     </span>
 
-                    <span className="rounded-full bg-[#f8fafc] px-3 py-1 text-xs font-bold text-[#475569]">
+                    <span className="hidden rounded-full bg-[#f8fafc] px-3 py-1 text-xs font-bold text-[#475569] md:inline">
                       {evento.ciudad}
                     </span>
 
@@ -497,31 +501,40 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
 
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#334155]">
+                  <h3 className="line-clamp-2 text-base font-bold leading-5 text-[#334155] md:line-clamp-none md:text-lg md:leading-7">
                     {evento.nombre}
                   </h3>
 
                   <p className="mt-2 text-sm text-[#64748b]">
+                    <CalendarDays aria-hidden="true" className="mr-1 inline h-3.5 w-3.5 align-[-2px] md:hidden" />
                     {textoFechaEvento(evento)}
                     {textoHoraEvento(evento) ? ` · ${textoHoraEvento(evento)}` : ""}
                   </p>
 
+                  <p className="mt-1 flex items-start gap-1.5 text-sm leading-5 text-slate-600 md:hidden">
+                    <MapPin aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span className="min-w-0 line-clamp-2">
+                      {evento.ciudad}{evento.ubicacionDetalle ? ` · ${evento.ubicacionDetalle}` : ""}
+                    </span>
+                  </p>
+
                   {evento.ubicacionDetalle && (
-                    <p className="mt-2 line-clamp-2 text-sm text-[#64748b]">
+                    <p className="mt-2 hidden text-sm text-[#64748b] md:line-clamp-2">
                       📍 {evento.ubicacionDetalle}
                     </p>
                   )}
 
-                  <p className="mt-3 line-clamp-2 text-sm font-semibold text-[#334155]">
+                  <p className="mt-2 break-words text-sm font-bold text-slate-800 md:mt-3 md:line-clamp-2 md:font-semibold md:text-[#334155]">
                     {formatearPrecio(evento.precio)}
                   </p>
                   {evento.comentariosCount > 0 && (
                     <p className="mt-2 text-xs text-[#64748b]">{textoComentarios(evento.comentariosCount)}</p>
                   )}
 
-                  <div className="mt-5">
-                    <span className="inline-flex rounded-full border border-[#fed7aa] px-4 py-2 text-sm font-semibold text-[#ea580c] transition group-hover:bg-[#fff7ed]">
+                  <div className="mt-3 md:mt-5">
+                    <span className="inline-flex min-h-6 items-center gap-1 text-sm font-bold text-[#c2410c] transition md:rounded-full md:border md:border-[#fed7aa] md:px-4 md:py-2 md:font-semibold md:text-[#ea580c] md:group-hover:bg-[#fff7ed]">
                       Ver detalles
+                      <span aria-hidden="true" className="md:hidden">→</span>
                     </span>
                   </div>
                 </div>
