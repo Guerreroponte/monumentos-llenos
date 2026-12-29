@@ -1,4 +1,5 @@
 import DestinoGastronomico from "./DestinoGastronomico";
+import GastronomiaLaLaguna from "./GastronomiaLaLaguna";
 import GastronomiaLlerena from "./GastronomiaLlerena";
 import GastronomiaArcos from "./GastronomiaArcos";
 import GastronomiaGuadix from "./GastronomiaGuadix";
@@ -241,6 +242,7 @@ export default function GuiaGastronomica() {
         <DestinoGastronomico id="requena" ciudad="Requena"><GastronomiaRequena /></DestinoGastronomico>
         <DestinoGastronomico id="allariz" ciudad="Allariz"><GastronomiaAllariz /></DestinoGastronomico>
         <DestinoGastronomico id="mondonedo" ciudad="Mondoñedo"><GastronomiaMondonedo /></DestinoGastronomico>
+        <DestinoGastronomico id="san-cristobal-de-la-laguna" ciudad="San Cristóbal de La Laguna"><GastronomiaLaLaguna /></DestinoGastronomico>
         <DestinoGastronomico id="viveiro" ciudad="Viveiro"><GastronomiaViveiro /></DestinoGastronomico>
         <DestinoGastronomico id="monforte-de-lemos" ciudad="Monforte de Lemos"><GastronomiaMonforteDeLemos /></DestinoGastronomico>
         <DestinoGastronomico id="tui" ciudad="Tui"><GastronomiaTui /></DestinoGastronomico>
