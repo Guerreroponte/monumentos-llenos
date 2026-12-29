@@ -4,6 +4,7 @@ import { formatearPrecio } from "@/lib/precio";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SelectorCiudad from "@/components/SelectorCiudad";
 import Link from "next/link";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { CalendarDays, MapPin } from "lucide-react";
 import { claveCiudad } from "@/lib/ciudad-identidad";
 import type { EventoUI } from "@/lib/eventos-data";
@@ -573,6 +574,7 @@ export default function EventosPage({ initialData, initialFilters, ciudadesLugar
           </nav>
         )}
         <div className="mt-6 flex justify-center">{botonCambiarFiltros}</div>
+      {!colaboradorId && paginaActual === 1 && <NewsletterSignup />}
       </section>
 
     </main>

@@ -89,6 +89,18 @@ export default function PoliticaPrivacidadPage() {
             </p>
           </section>
 
+          <section id="newsletter" className="scroll-mt-24">
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">Newsletter de Lugares Llenos</h2>
+            <p>
+              Usamos tu correo, la fecha de solicitud y la confirmación para gestionar
+              tu suscripción y enviarte la newsletter si das tu consentimiento. Resend
+              presta el servicio de envío y Supabase aloja el registro de suscripciones.
+              Puedes retirarlo en cualquier momento mediante el enlace de baja o
+              escribiendo a contacto@monumentosllenos.com. El enlace de confirmación
+              caduca en 24 horas.
+            </p>
+          </section>
+
           <section>
             <h2 className="text-3xl font-bold text-slate-900 mb-4">
               7. Seguridad
