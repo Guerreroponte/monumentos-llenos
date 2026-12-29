@@ -1,3 +1,4 @@
+import RutaTalavera from "./RutaTalavera";
 import RutaLaLaguna from "./RutaLaLaguna";
 import RutaLlerena from "./RutaLlerena";
 import RutaArcos from "./RutaArcos";
@@ -73,6 +74,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["talavera-de-la-reina", { ciudad: "Talavera de la Reina", Componente: RutaTalavera }],
   ["san-cristobal-de-la-laguna", { ciudad: "San Cristóbal de La Laguna", Componente: RutaLaLaguna }],
   ["llerena", { ciudad: "Llerena", Componente: RutaLlerena }],
   ["arcos-de-la-frontera", { ciudad: "Arcos de la Frontera", Componente: RutaArcos }],
