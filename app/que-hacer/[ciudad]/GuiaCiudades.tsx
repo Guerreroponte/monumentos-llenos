@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"la-baneza": {
+  "intro": "Descubre La Bañeza con un paseo por el centro que enlaza iglesias, capillas y la Plaza Mayor. Esta propuesta por libre combina cinco paradas y una pausa para conocer la cocina bañezana. Puedes añadir el CITBA si dispones de más tiempo, organizando las visitas interiores según su apertura.",
+  "sections": [
+    [
+      "Empezar junto a San Salvador",
+      "Comienza en la [iglesia de San Salvador](/lugar/iglesia-san-salvador-la-baneza), vinculada al origen histórico de la ciudad y a la Vía de la Plata. Contempla el ábside y la portada desde el exterior. Si quieres entrar, adapta el paseo a la apertura del templo y a sus celebraciones."
+    ],
+    [
+      "Las capillas y la Semana Santa bañezana",
+      "Continúa por la [capilla de las Angustias](/lugar/capilla-cofradia-angustias-soledad-la-baneza) y después por la [capilla de Jesús Nazareno](/lugar/capilla-cofradia-jesus-nazareno-la-baneza), sede del Museo Imaginero. Ambas permiten acercarse al patrimonio procesional de la ciudad. La ruta propone sus exteriores; consulta con sus responsables las visitas a los interiores."
+    ],
+    [
+      "Santa María y la Plaza Mayor",
+      "Sigue hacia la [iglesia de Santa María](/lugar/iglesia-santa-maria-la-baneza) y termina ante el [Ayuntamiento](/lugar/ayuntamiento-plaza-mayor-la-baneza). Recorre el entorno de la Plaza Mayor, observa sus edificios y reserva una pausa para las alubias, la cocina local o los imperiales. Las comidas y visitas se organizan por separado."
+    ],
+    [
+      "Añadir el CITBA si tienes más tiempo",
+      "Como ampliación fuera de las cinco paradas, el CITBA y la antigua fábrica de harinas La Única permiten conocer la historia de la ciudad y parte de su patrimonio industrial. Confirma la apertura con la Oficina de Turismo antes de organizar la visita. Esta extensión no está incluida en el mapa del paseo."
+    ]
+  ],
+  "sources": [
+    [
+      "Ayuntamiento de La Bañeza · patrimonio",
+      "https://www.aytobaneza.es/turismo-y-ocio/monumentos/"
+    ],
+    [
+      "Ayuntamiento · CITBA",
+      "https://www.aytobaneza.es/turismo-y-ocio/museos/"
+    ],
+    [
+      "Turismo municipal · gastronomía",
+      "https://www.turismolabaneza.es/gastronomia"
+    ]
+  ]
+},
 "talavera-de-la-reina": {
   "intro": "Descubre Talavera de la Reina con un paseo que combina cerámica, jardines y casco histórico. Esta propuesta por libre enlaza cinco lugares, desde la Basílica del Prado hasta la Plaza del Pan. Elige las visitas interiores según sus aperturas y deja tiempo para comer antes de un concierto o una función.",
   "sections": [
