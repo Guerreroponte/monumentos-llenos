@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"irun": {
+  "intro": "Descubre Irun con un paseo por el centro que combina la memoria romana de Oiasso, sus plazas y la arquitectura histórica. Esta propuesta por libre enlaza cinco lugares y una pausa para conocer la cocina del Bidasoa. Organiza las visitas interiores según su apertura y deja margen para llegar a tu evento.",
+  "sections": [
+    [
+      "Santa Elena y la memoria romana",
+      "Empieza junto a la [ermita de Santa Elena](/lugar/ermita-santa-elena-necropolis-irun), donde se conserva una necrópolis relacionada con Oiasso. El paseo permite contemplar el exterior. Para conocer los restos arqueológicos del interior, consulta y organiza la visita guiada con el Museo Romano Oiasso."
+    ],
+    [
+      "La plaza y la arquitectura civil",
+      "Continúa hacia el [Ayuntamiento de Irun](/lugar/ayuntamiento-plaza-san-juan-harria-irun), ante la Plaza San Juan Harria. Observa su fachada y sigue hasta el [Palacio de Arbelaiz](/lugar/palacio-arbelaiz-irun), en la calle de la Iglesia. Estas dos paradas proponen contemplar los edificios desde el espacio público."
+    ],
+    [
+      "El Juncal y el Museo Oiasso",
+      "Acércate a la [iglesia de Santa María del Juncal](/lugar/iglesia-santa-maria-juncal-irun) y termina junto al [Museo Romano Oiasso](/lugar/museo-romano-oiasso-irun). El templo mantiene actividad religiosa; el museo tiene horarios y tarifas propios. Si quieres visitar las termas, consulta las modalidades disponibles antes de organizar el día."
+    ],
+    [
+      "Una pausa gastronómica en el Bidasoa",
+      "Elige una parada de pintxos o una comida según la carta y los horarios. Las visitas, entradas y consumiciones se organizan por separado. La Ruta del Pintxo Romano tiene programación propia vinculada a Dies Oiassonis; comprueba la edición vigente. Una salida al monte San Marcial o a Plaiaundi requiere ampliar la planificación y no forma parte de estas cinco paradas."
+    ]
+  ],
+  "sources": [
+    [
+      "Ayuntamiento de Irun · patrimonio histórico",
+      "https://www.irun.org/es/turismo-ciudad/turismo-ven-irun/cultura/patrimonio-historico"
+    ],
+    [
+      "Museo Oiasso · museo y colecciones",
+      "https://www.oiasso.com/es/museo/el-museo"
+    ],
+    [
+      "Museo Oiasso · Santa Elena",
+      "https://www.oiasso.com/es/ciudad-romana/necropolis-santa-elena"
+    ],
+    [
+      "Ayuntamiento · Palacio de Arbelaiz",
+      "https://www.irun.org/es/entidades-servicios/25-edificios-significativos-palacio-de-arbelaiz?iden=4611"
+    ],
+    [
+      "Turismo del Bidasoa · gastronomía",
+      "https://www.bidasoaturismo.com/donde-comer-en-irun/"
+    ]
+  ]
+},
 "santa-cruz-de-tenerife": {
   "intro": "Descubre Santa Cruz de Tenerife con un paseo entre el frente marítimo, La Recova y los jardines del centro. Esta propuesta por libre enlaza cinco lugares y una pausa para conocer la cocina canaria. Organiza los interiores según su apertura y reserva tiempo para las compras, el descanso o un evento.",
   "sections": [
