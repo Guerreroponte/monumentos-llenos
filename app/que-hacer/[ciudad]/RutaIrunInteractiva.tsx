@@ -13,7 +13,7 @@ const MapaRuta = dynamic(() => import("./MapaRutaIrun"), {
 
 // Los nombres evitan que la geocodificación inversa seleccione edificios contiguos.
 const consultasGoogle = [
-  "Ermita de Santa Elena, Ermita Karrika 2, Irun",
+  "Ama Xantalen Baselizako Museoa/Museo Ermita de Santa Elena, Ermita Karrika 2, Irun",
   "Ayuntamiento de Irun, San Juan Harria, Irun",
   "Palacio de Arbelaiz, Iglesia 8, Irun",
   "Iglesia de Santa María del Juncal, Irun",
