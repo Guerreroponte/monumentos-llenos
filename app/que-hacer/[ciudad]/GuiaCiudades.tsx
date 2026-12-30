@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"santa-cruz-de-tenerife": {
+  "intro": "Descubre Santa Cruz de Tenerife con un paseo entre el frente marítimo, La Recova y los jardines del centro. Esta propuesta por libre enlaza cinco lugares y una pausa para conocer la cocina canaria. Organiza los interiores según su apertura y reserva tiempo para las compras, el descanso o un evento.",
+  "sections": [
+    [
+      "Empezar junto al Auditorio",
+      "Comienza ante el [Auditorio de Tenerife Adán Martín](/lugar/auditorio-tenerife-adan-martin-santa-cruz) y observa su arquitectura desde el frente marítimo. Puedes recorrer el exterior antes de entrar en el centro. Si quieres una visita guiada o asistir a un concierto, comprueba la programación y reserva por separado."
+    ],
+    [
+      "La Recova y el casco histórico",
+      "Continúa hasta el [Mercado de Nuestra Señora de África](/lugar/mercado-nuestra-senora-africa-santa-cruz), conocido como La Recova. Sus patios y puestos invitan a una pausa para descubrir el producto local. Acércate después a la [iglesia de la Concepción](/lugar/iglesia-concepcion-santa-cruz-tenerife). Elige una salida matinal si quieres encontrar actividad en el mercado y confirma la apertura del templo."
+    ],
+    [
+      "Plazas y jardines del centro",
+      "Sigue hacia la [Plaza de España](/lugar/plaza-espana-santa-cruz-tenerife) y su entorno junto a la Plaza de la Candelaria. Termina en el [Parque García Sanabria](/lugar/parque-garcia-sanabria-santa-cruz), entre vegetación y esculturas al aire libre. Deja tiempo para descansar antes de volver a las calles del centro."
+    ],
+    [
+      "Una pausa canaria y visitas por separado",
+      "Completa el paseo con papas arrugadas, mojos, gofio o pescado según la carta del día. Las comidas, compras y entradas se organizan por separado. El itinerario recorre el centro de Santa Cruz; una salida a Las Teresitas o Anaga requiere otra planificación y no está incluida en estas cinco paradas."
+    ]
+  ],
+  "sources": [
+    [
+      "Auditorio de Tenerife · información y visitas",
+      "https://www.auditoriodetenerife.com/es/informacion/"
+    ],
+    [
+      "Turismo de Tenerife · La Recova",
+      "https://www.webtenerife.com/que-hacer/ocio/compras/mercados/mercado-nuestra-senora-de-africa/"
+    ],
+    [
+      "Turismo de Tenerife · centro histórico",
+      "https://www.webtenerife.com/que-visitar/lugares-historicos/centros-historicos/centro-historico-de-santa-cruz/"
+    ],
+    [
+      "Turismo de Tenerife · Parque García Sanabria",
+      "https://www.webtenerife.com/que-visitar/jardines-y-parques/parque-garcia-sanabria/"
+    ],
+    [
+      "Turismo de Tenerife · gastronomía y mercados",
+      "https://www.webtenerife.com/elblog/2026/10/guia-de-gastronomia-vino-y-mercados-locales-de-tenerife"
+    ]
+  ]
+},
 "la-baneza": {
   "intro": "Descubre La Bañeza con un paseo por el centro que enlaza iglesias, capillas y la Plaza Mayor. Esta propuesta por libre combina cinco paradas y una pausa para conocer la cocina bañezana. Puedes añadir el CITBA si dispones de más tiempo, organizando las visitas interiores según su apertura.",
   "sections": [
