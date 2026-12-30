@@ -1,3 +1,4 @@
+import RutaSantaCruz from "./RutaSantaCruz";
 import RutaLaBaneza from "./RutaLaBaneza";
 import RutaTalavera from "./RutaTalavera";
 import RutaLaLaguna from "./RutaLaLaguna";
@@ -75,6 +76,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["santa-cruz-de-tenerife", { ciudad: "Santa Cruz de Tenerife", Componente: RutaSantaCruz }],
   ["la-baneza", { ciudad: "La Bañeza", Componente: RutaLaBaneza }],
   ["talavera-de-la-reina", { ciudad: "Talavera de la Reina", Componente: RutaTalavera }],
   ["san-cristobal-de-la-laguna", { ciudad: "San Cristóbal de La Laguna", Componente: RutaLaLaguna }],
