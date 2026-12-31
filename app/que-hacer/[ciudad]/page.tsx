@@ -1,3 +1,4 @@
+import GastronomiaVillena from "../turismo-gastronomico-espana/GastronomiaVillena";
 import GastronomiaIrun from "../turismo-gastronomico-espana/GastronomiaIrun";
 import GastronomiaSantaCruz from "../turismo-gastronomico-espana/GastronomiaSantaCruz";
 import GastronomiaLaBaneza from "../turismo-gastronomico-espana/GastronomiaLaBaneza";
@@ -719,6 +720,7 @@ export default async function CiudadPage({
         {ciudadSlug === "requena" && <GastronomiaRequena ciudad />}
         {ciudadSlug === "allariz" && <GastronomiaAllariz ciudad />}
         {ciudadSlug === "mondonedo" && <GastronomiaMondonedo ciudad />}
+        {ciudadSlug === "villena" && <GastronomiaVillena ciudad />}
         {ciudadSlug === "irun" && <GastronomiaIrun ciudad />}
         {ciudadSlug === "santa-cruz-de-tenerife" && <GastronomiaSantaCruz ciudad />}
         {ciudadSlug === "la-baneza" && <GastronomiaLaBaneza ciudad />}

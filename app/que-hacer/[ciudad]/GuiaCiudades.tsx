@@ -2,6 +2,41 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"villena": {
+  "intro": "Descubre Villena con un paseo por libre que enlaza el Teatro Chapí, las plazas del centro y las iglesias del casco histórico antes de subir al Castillo de la Atalaya. Combina los exteriores con una pausa gastronómica y organiza las visitas interiores según su apertura y las reservas disponibles.",
+  "sections": [
+    [
+      "Teatro Chapí y Plaza de Santiago",
+      "Comienza ante el [Teatro Chapí](/lugar/teatro-chapi-villena), inaugurado en 1925. La parada propone contemplar su exterior; las funciones y las visitas guiadas tienen programación propia. Continúa hasta la [iglesia de Santiago](/lugar/iglesia-santiago-villena), junto a la oficina de turismo, donde puedes consultar las modalidades de visita."
+    ],
+    [
+      "Plaza Mayor y El Rabal",
+      "Desde Santiago, sigue por Teniente Hernández Menor hasta la [Plaza Mayor](/lugar/plaza-mayor-villena). Observa el espacio que fue centro del comercio local y continúa hacia la [iglesia de Santa María](/lugar/iglesia-santa-maria-villena), en El Rabal. El acceso a los templos está sujeto a su apertura y a las celebraciones religiosas."
+    ],
+    [
+      "La subida al Castillo de la Atalaya",
+      "Termina ante el [Castillo de la Atalaya](/lugar/castillo-atalaya-villena). Deja margen para la pendiente y los descansos, lleva calzado cómodo y adapta el paseo al calor. Contemplar su exterior y visitar el recinto son planes distintos: consulta las entradas y las condiciones vigentes antes de subir."
+    ],
+    [
+      "Una pausa gastronómica",
+      "Consulta la sección gastronómica para elegir una comida o una parada breve según la oferta del día. Comprueba los precios y la disponibilidad con cada establecimiento. Las consumiciones y las visitas interiores se pagan y organizan por separado. Deja margen para regresar a tu alojamiento o llegar al próximo evento."
+    ]
+  ],
+  "sources": [
+    [
+      "Villena Turismo · un día en la ciudad",
+      "https://turismovillena.com/portfolio/villena-en-1-dia/"
+    ],
+    [
+      "Villena Turismo · Teatro Chapí",
+      "https://turismovillena.com/portfolio/teatro-chapi/"
+    ],
+    [
+      "Villena Turismo · Castillo de la Atalaya",
+      "https://turismovillena.com/portfolio/castillo-de-atalaya/"
+    ]
+  ]
+},
 "irun": {
   "intro": "Descubre Irun con un paseo por el centro que combina la memoria romana de Oiasso, sus plazas y la arquitectura histórica. Esta propuesta por libre enlaza cinco lugares y una pausa para conocer la cocina del Bidasoa. Organiza las visitas interiores según su apertura y deja margen para llegar a tu evento.",
   "sections": [

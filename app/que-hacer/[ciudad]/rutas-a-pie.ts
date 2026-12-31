@@ -1,3 +1,4 @@
+import RutaVillena from "./RutaVillena";
 import RutaIrun from "./RutaIrun";
 import RutaSantaCruz from "./RutaSantaCruz";
 import RutaLaBaneza from "./RutaLaBaneza";
@@ -77,6 +78,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["villena", { ciudad: "Villena", Componente: RutaVillena }],
   ["irun", { ciudad: "Irun", Componente: RutaIrun }],
   ["santa-cruz-de-tenerife", { ciudad: "Santa Cruz de Tenerife", Componente: RutaSantaCruz }],
   ["la-baneza", { ciudad: "La Bañeza", Componente: RutaLaBaneza }],
