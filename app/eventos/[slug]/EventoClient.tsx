@@ -2,7 +2,7 @@
 
 import { etiquetaRegresoContexto } from "@/lib/ficha-navigation";
 import { formatearPrecio } from "@/lib/precio";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { diaMadrid, eventoVigente, etiquetaEnlace, faseComentariosEvento } from "@/lib/agenda-ui";
 import Link from "next/link";
 import { claveCiudad, nombreCiudad } from "@/lib/ciudad-identidad";
@@ -14,14 +14,9 @@ import DescripcionEvento from "@/components/DescripcionEvento";
 import { enlaceComoLlegarEvento } from "@/lib/eventos-directions";
 import { supabase } from "@/lib/supabase";
 
-export type Comentario = {
-  id: string;
-  texto: string;
-  autor?: string | null;
-  created_at: string;
-  foto?: string | null;
-  video_url?: string | null;
-};
+import ComentariosEvento from "./ComentariosEvento";
+import type { Comentario } from "@/lib/comentarios-hilos";
+export type { Comentario } from "@/lib/comentarios-hilos";
 
 export type ColaboradorEvento = {
   id: string;
@@ -254,20 +249,6 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
   const [comentarioEnviado, setComentarioEnviado] = useState(false);
   const [mensajeCompartir, setMensajeCompartir] = useState("");
 
-  const comentariosOrdenados = useMemo(() => {
-    return [...comentarios].sort((a, b) => {
-      const aTieneMedia = !!a.foto || !!a.video_url;
-      const bTieneMedia = !!b.foto || !!b.video_url;
-
-      if (aTieneMedia && !bTieneMedia) return -1;
-      if (!aTieneMedia && bTieneMedia) return 1;
-
-      return (
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-      );
-    });
-  }, [comentarios]);
-
   useEffect(() => {
     if (!fotoComentario) {
       setPreviewFotoComentario("");
@@ -486,18 +467,6 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
       setEnviandoComentario(false);
     }
   };
-
-  function formatearFechaComentario(fecha: string) {
-    const d = new Date(fecha);
-    if (Number.isNaN(d.getTime())) return "";
-
-    return d.toLocaleDateString("es-ES", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-  }
-
 
   return (
     <main className="min-h-screen bg-[#fffaf3] px-4 py-8 text-[#1f2937]">
@@ -990,104 +959,12 @@ export default function EventoPage({ initialData, regreso = "/eventos" }: { init
           </form>
         </div>
 
-        <div className="mt-6 rounded-3xl border border-[#e5e7eb] bg-white p-6 shadow-sm">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <div>
-              <p className="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-[#ea580c]">
-                🔴 Comentarios recientes del plan
-              </p>
-              <h2 className="text-xl font-bold text-[#334155]">
-                Comentarios del plan
-              </h2>
-            </div>
-
-            <span className="rounded-full bg-[#fff7ed] px-3 py-1 text-xs font-semibold text-[#ea580c]">
-              {comentarios.length} comentario(s)
-            </span>
-          </div>
-
-          {comentarios.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#fed7aa] bg-[#fff7ed] p-4">
-              <p className="text-sm font-semibold text-[#334155]">
-                Todavía no hay comentarios.
-              </p>
-              <p className="mt-1 text-sm leading-6 text-[#64748b]">
-                {textos.ayuda}
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {comentariosOrdenados.map((comentario, index) => (
-                <article
-                  key={comentario.id}
-                  className={`rounded-2xl border p-4 ${
-                    comentario.foto || comentario.video_url
-                      ? "border-[#fed7aa] bg-[#fff7ed]"
-                      : "border-[#f1f5f9] bg-[#fffaf7]"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#334155]">
-                      {comentario.autor?.trim() || "Anónimo"}
-
-                      {comentario.foto && (
-                        <span className="ml-2 rounded-full bg-[#dbeafe] px-2 py-1 text-xs font-bold text-[#1d4ed8]">
-                          📸 Con foto
-                        </span>
-                      )}
-
-                      {comentario.video_url && (
-                        <span className="ml-2 rounded-full bg-[#ede9fe] px-2 py-1 text-xs font-bold text-[#6d28d9]">
-                          🎥 Con vídeo
-                        </span>
-                      )}
-
-                      {index === 0 && (
-                        <span className="ml-2 rounded-full bg-[#fee2e2] px-2 py-1 text-xs font-bold text-[#b91c1c]">
-                          🔥 Destacado
-                        </span>
-                      )}
-
-                      {comentarios.length === 1 && (
-                        <span className="ml-2 rounded-full bg-[#ecfccb] px-2 py-1 text-xs font-bold text-[#3f6212]">
-                          🥇 Primero
-                        </span>
-                      )}
-                    </p>
-
-                    <p className="text-xs text-[#64748b]">
-                      {formatearFechaComentario(comentario.created_at)}
-                    </p>
-                  </div>
-
-                  <p className="mt-2 text-sm leading-6 text-[#475569]">
-                    {comentario.texto}
-                  </p>
-
-                  {comentario.foto && (
-                    <img
-                      src={comentario.foto}
-                      alt="Foto subida en el comentario"
-                      className="mt-3 max-h-[520px] w-full rounded-2xl object-cover"
-                    />
-                  )}
-
-                  {comentario.video_url?.trim() && (
-                    <video
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="mt-3 max-h-[640px] w-full rounded-2xl bg-black object-contain"
-                    >
-                      <source src={comentario.video_url.trim()} />
-                      Tu navegador no puede reproducir este vídeo.
-                    </video>
-                  )}
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
+        <ComentariosEvento
+          eventoId={evento.id}
+          comentarios={comentarios}
+          ayuda={textos.ayuda}
+          onRespuesta={respuesta => setComentarios(prev => [...prev, respuesta])}
+        />
         {mostrarAccion && (
           <BarraAccionesEvento id={evento.id} url={urlAccion} etiqueta={etiquetaAccion} accionesRef={accionesRef} />
         )}
