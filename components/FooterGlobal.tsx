@@ -27,6 +27,32 @@ export default function FooterGlobal() {
               Comunidad colaborativa donde descubrir lugares, monumentos,
               conciertos, salas y planes reales por toda España.
             </p>
+
+            <a
+              href="https://www.cssawards.org/sites/lugares-llenos"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CSS Awards: nominación de Lugares Llenos 2027, Art & Culture (abre en una pestaña nueva)"
+              className="mt-6 flex w-fit max-w-full items-center gap-3.5 rounded-xl transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600"
+            >
+              <img
+                src="/css-awards-nominee.svg"
+                alt="CSS Awards Official Nominee"
+                width={88}
+                height={88}
+                loading="lazy"
+                className="h-[88px] w-[88px] shrink-0 rounded-xl border border-orange-100 bg-white object-contain"
+              />
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-orange-800">
+                  Reconocimiento internacional
+                </p>
+                <p className="mt-1 text-[15px] font-bold leading-snug text-slate-900">
+                  CSS Awards · Nominado 2027
+                </p>
+                <p className="mt-1 text-xs text-slate-600">Art &amp; Culture</p>
+              </div>
+            </a>
           </div>
 
           <div>
