@@ -2,6 +2,57 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"penafiel": {
+  "intro": "Descubre Peñafiel por libre entre la Plaza del Coso, el patrimonio del casco histórico y la cultura de la Ribera del Duero. Combina el paseo por el centro con una pausa gastronómica y, si dispones de más tiempo, organiza por separado la subida al castillo y las visitas interiores.",
+  "sections": [
+    [
+      "El Coso y San Pablo",
+      "Comienza en la [Plaza del Coso](/lugar/plaza-coso-penafiel), reconocible por sus casas tradicionales y balcones de madera. Es un espacio ligado a las celebraciones de la villa; comprueba los accesos cuando haya eventos. Continúa hasta el [Convento de San Pablo](/lugar/convento-san-pablo-penafiel), vinculado al infante don Juan Manuel. Observa los arcos de ladrillo del exterior y consulta las modalidades de visita si quieres entrar."
+    ],
+    [
+      "Santa María y la vida cotidiana de la Ribera",
+      "La [iglesia de Santa María](/lugar/iglesia-santa-maria-museo-arte-sacro-penafiel), en la Plaza de España, alberga el Museo Comarcal de Arte Sacro. Su visita interior requiere comprobar la apertura y las entradas. Continúa hasta la Casa Museo de la Ribera, donde las visitas teatralizadas acercan la vida local de comienzos del siglo XX. Hay que reservar y el Ayuntamiento anuncia cierre desde mediados de diciembre hasta febrero; confirma la fecha de reapertura."
+    ],
+    [
+      "La Torre del Reloj y el castillo como ampliación",
+      "Termina el paseo del centro ante la [Torre del Reloj](/lugar/torre-reloj-penafiel), vestigio de la antigua iglesia de San Esteban visitable solo por fuera. El [Castillo de Peñafiel](/lugar/castillo-penafiel) y su Museo Provincial del Vino quedan en lo alto del cerro, fuera del recorrido de 1,1 km. Para añadirlos, reserva tiempo para la pendiente, el acceso y la visita."
+    ],
+    [
+      "Lechazo, cultura del vino y eventos",
+      "El lechazo asado al horno de leña es una de las especialidades que destaca ACEVIN para Peñafiel. Consulta la oferta y reserva con el establecimiento. El Museo Provincial del Vino permite completar la jornada con la cultura vitivinícola de la comarca. Si coincides con un evento, comprueba su programación, ubicación y condiciones en la ficha antes de organizar el día."
+    ]
+  ],
+  "sources": [
+    [
+      "Ayuntamiento · Plaza del Coso",
+      "https://www.penafiel.es/plaza-del-coso"
+    ],
+    [
+      "Ayuntamiento · San Pablo",
+      "https://www.penafiel.es/el-convento-de-san-pablo"
+    ],
+    [
+      "Ayuntamiento · Museo de Arte Sacro",
+      "https://www.penafiel.es/museo-comarcal-de-arte-sacro"
+    ],
+    [
+      "Ayuntamiento · Casa Museo de la Ribera",
+      "https://www.penafiel.es/casa-museo-de-la-ribera"
+    ],
+    [
+      "Ayuntamiento · Torre del Reloj",
+      "https://www.penafiel.es/torre-del-reloj"
+    ],
+    [
+      "Ayuntamiento · Castillo de Peñafiel",
+      "https://www.penafiel.es/castillo-de-penafiel"
+    ],
+    [
+      "ACEVIN · Peñafiel y gastronomía",
+      "https://www.acevin.es/penafiel"
+    ]
+  ]
+},
 "montblanc": {
   "intro": "Descubre Montblanc con un paseo por libre que enlaza una de las puertas de su muralla, las iglesias del centro, la Plaça Major y el Pont Vell. Combina las paradas exteriores con una pausa de pastelería o cocina local y organiza las visitas interiores según su apertura.",
   "sections": [

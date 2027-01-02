@@ -1,3 +1,4 @@
+import GastronomiaPenafiel from "../turismo-gastronomico-espana/GastronomiaPenafiel";
 import GastronomiaMontblanc from "../turismo-gastronomico-espana/GastronomiaMontblanc";
 import GastronomiaVillena from "../turismo-gastronomico-espana/GastronomiaVillena";
 import GastronomiaIrun from "../turismo-gastronomico-espana/GastronomiaIrun";
@@ -721,6 +722,7 @@ export default async function CiudadPage({
         {ciudadSlug === "requena" && <GastronomiaRequena ciudad />}
         {ciudadSlug === "allariz" && <GastronomiaAllariz ciudad />}
         {ciudadSlug === "mondonedo" && <GastronomiaMondonedo ciudad />}
+        {ciudadSlug === "penafiel" && <GastronomiaPenafiel ciudad />}
         {ciudadSlug === "montblanc" && <GastronomiaMontblanc ciudad />}
         {ciudadSlug === "villena" && <GastronomiaVillena ciudad />}
         {ciudadSlug === "irun" && <GastronomiaIrun ciudad />}
