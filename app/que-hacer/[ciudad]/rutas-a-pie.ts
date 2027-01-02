@@ -1,3 +1,4 @@
+import RutaPenafiel from "./RutaPenafiel";
 import RutaMontblanc from "./RutaMontblanc";
 import RutaVillena from "./RutaVillena";
 import RutaIrun from "./RutaIrun";
@@ -79,6 +80,7 @@ import RutaCardona from "./RutaCardona";
 import RutaAlcoy from "./RutaAlcoy";
 
 export const rutasAPie = new Map([
+  ["penafiel", { ciudad: "Peñafiel", Componente: RutaPenafiel }],
   ["montblanc", { ciudad: "Montblanc", Componente: RutaMontblanc }],
   ["villena", { ciudad: "Villena", Componente: RutaVillena }],
   ["irun", { ciudad: "Irun", Componente: RutaIrun }],
