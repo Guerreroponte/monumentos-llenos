@@ -1,3 +1,4 @@
+import GastronomiaAlcaniz from "./GastronomiaAlcaniz";
 import GastronomiaPenafiel from "./GastronomiaPenafiel";
 import GastronomiaMontblanc from "./GastronomiaMontblanc";
 import GastronomiaVillena from "./GastronomiaVillena";
@@ -249,6 +250,7 @@ export default function GuiaGastronomica() {
         <DestinoGastronomico id="requena" ciudad="Requena"><GastronomiaRequena /></DestinoGastronomico>
         <DestinoGastronomico id="allariz" ciudad="Allariz"><GastronomiaAllariz /></DestinoGastronomico>
         <DestinoGastronomico id="mondonedo" ciudad="Mondoñedo"><GastronomiaMondonedo /></DestinoGastronomico>
+        <DestinoGastronomico id="alcaniz" ciudad="Alcañiz"><GastronomiaAlcaniz /></DestinoGastronomico>
         <DestinoGastronomico id="penafiel" ciudad="Peñafiel"><GastronomiaPenafiel /></DestinoGastronomico>
         <DestinoGastronomico id="montblanc" ciudad="Montblanc"><GastronomiaMontblanc /></DestinoGastronomico>
         <DestinoGastronomico id="villena" ciudad="Villena"><GastronomiaVillena /></DestinoGastronomico>

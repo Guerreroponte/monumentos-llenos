@@ -2,6 +2,53 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"alcaniz": {
+  "intro": "Descubre Alcañiz por libre entre la Plaza de España, la arquitectura del centro y la Glorieta junto al Guadalope. Combina el paseo con cocina del Bajo Aragón y organiza aparte la subida al Castillo de los Calatravos y las visitas guiadas.",
+  "sections": [
+    [
+      "La plaza, la Lonja y el Ayuntamiento",
+      "Comienza en la [Plaza de España](/lugar/plaza-espana-alcaniz). El [Ayuntamiento](/lugar/ayuntamiento-alcaniz), del siglo XVI, y la [Lonja gótica](/lugar/lonja-alcaniz), del XV, permiten comparar dos estilos en unos pocos pasos. Detente ante sus fachadas y arquerías. La propuesta recorre el espacio público; el uso administrativo y las visitas interiores tienen condiciones propias."
+    ],
+    [
+      "Santa María y la ciudad bajo tierra",
+      "Acércate a la [iglesia de Santa María la Mayor](/lugar/iglesia-santa-maria-mayor-alcaniz), de gran volumen barroco y torre medieval conservada. Turismo distingue el acceso a la iglesia de las visitas a la sacristía y la torre. Los pasadizos, la bodega y la nevera añaden otra perspectiva del centro: consulta las visitas y reservas en la oficina municipal de Turismo."
+    ],
+    [
+      "La Glorieta y el castillo como ampliación",
+      "El paseo termina ante la [Fuente de los 72 Caños](/lugar/fuente-72-canos-alcaniz), en la Glorieta de Telmo Lacasa. Para ampliar la jornada, el Castillo de los Calatravos está en la loma de Pui Pinos, fuera de los 700 metros del paseo. La subida tiene pendiente y la visita patrimonial requiere consultar y reservar con Turismo; el servicio hotelero del Parador se organiza por separado."
+    ],
+    [
+      "Sabores del Bajo Aragón y tus eventos",
+      "Busca una torta de pimiento o una torta de alma, o reserva una comida basada en la cocina local. El aceite del Bajo Aragón, el jamón de Teruel y el melocotón de Calanda forman parte de los productos que destaca Turismo municipal. Consulta la temporada y los ingredientes en cada establecimiento. Si combinas el día con un evento, revisa su recinto y horario en la ficha."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo municipal · Plaza de España",
+      "https://turismo.alcaniz.es/es/p/13-plaza-de-espana"
+    ],
+    [
+      "Turismo municipal · Santa María",
+      "https://turismo.alcaniz.es/es/p/14-ex-colegiata-de-santa-maria-la-mayor"
+    ],
+    [
+      "Turismo municipal · Castillo y reservas",
+      "https://turismo.alcaniz.es/es/p/10-castillo-de-la-orden-de-calatrava"
+    ],
+    [
+      "Turismo municipal · Información y visitas",
+      "https://turismo.alcaniz.es/es/p/24-oficina-de-turismo"
+    ],
+    [
+      "Turismo municipal · Gastronomía",
+      "https://turismo.alcaniz.es/es/p/18-gastronomia"
+    ],
+    [
+      "Catálogo Cultural Bajo Aragón · Fuente de los 72 Caños",
+      "https://www.catalogoculturalbajoaragon.es/artistico_monumental/la-fuente-de-los-72-canos-de-la-glorieta/"
+    ]
+  ]
+},
 "penafiel": {
   "intro": "Descubre Peñafiel por libre entre la Plaza del Coso, el patrimonio del casco histórico y la cultura de la Ribera del Duero. Combina el paseo por el centro con una pausa gastronómica y, si dispones de más tiempo, organiza por separado la subida al castillo y las visitas interiores.",
   "sections": [
