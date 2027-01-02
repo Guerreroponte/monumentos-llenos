@@ -2,6 +2,49 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 const guias = {
+"montblanc": {
+  "intro": "Descubre Montblanc con un paseo por libre que enlaza una de las puertas de su muralla, las iglesias del centro, la Plaça Major y el Pont Vell. Combina las paradas exteriores con una pausa de pastelería o cocina local y organiza las visitas interiores según su apertura.",
+  "sections": [
+    [
+      "La muralla y Sant Miquel",
+      "Comienza junto al [Portal de Sant Jordi](/lugar/portal-sant-jordi-montblanc), donde la tradición sitúa el episodio del dragón. Observa la torre desde la calle y continúa hasta la [iglesia de Sant Miquel](/lugar/iglesia-sant-miquel-montblanc), de fachada románica e interior gótico. Para conocer su cubierta de madera policromada o subir a la muralla, consulta las visitas y entradas disponibles."
+    ],
+    [
+      "La Plaça Major y Santa Maria",
+      "Pasea por la [Plaça Major](/lugar/placa-major-montblanc) y observa las fachadas antes de acercarte a la [iglesia de Santa Maria la Major](/lugar/iglesia-santa-maria-major-montblanc). Su gran volumen gótico marca la parte alta del casco histórico. La parada propone el exterior; entrar al templo o visitar el campanario requiere comprobar tarifas, horarios y cierres especiales."
+    ],
+    [
+      "Terminar junto al Francolí",
+      "Sigue hacia el [Pont Vell](/lugar/pont-vell-montblanc), al norte del casco antiguo. El puente medieval formó parte del camino real y permite completar el paseo junto al río Francolí. Utiliza los accesos señalizados y reserva tiempo para las fotografías y el regreso. Esta propuesta no incluye una excursión por la ribera ni a las montañas de Prades."
+    ],
+    [
+      "Una pausa y los eventos de la villa",
+      "Busca merlets, montblanquins o coques en las pastelerías, o reserva una comida si dispones de más tiempo. Las calçotades tienen temporada y requieren consultar disponibilidad con el establecimiento. Si combinas el paseo con Terrània o la Setmana Medieval, revisa la ficha del evento para confirmar fechas, programación, recintos y entradas antes de organizar el día."
+    ]
+  ],
+  "sources": [
+    [
+      "Turismo de Montblanc · Portal de Sant Jordi",
+      "https://www.montblancmedieval.cat/que-hacer/monumentos/militares/portal-de-sant-jordi"
+    ],
+    [
+      "Turismo de Montblanc · Sant Miquel",
+      "https://www.montblancmedieval.cat/que-hacer/monumentos/religiosos/iglesia-de-sant-miquel"
+    ],
+    [
+      "Turismo de Montblanc · Santa Maria",
+      "https://www.montblancmedieval.cat/que-hacer/monumentos/religiosos/iglesia-de-santa-maria?set_language=es"
+    ],
+    [
+      "Turismo de Montblanc · Pont Vell",
+      "https://www.montblancmedieval.cat/que-hacer/monumentos/civiles/pont-vell"
+    ],
+    [
+      "Turismo de la Conca de Barberà · Montblanc",
+      "https://concadebarberaturisme.cat/pobles/montblanc/"
+    ]
+  ]
+},
 "villena": {
   "intro": "Descubre Villena con un paseo por libre que enlaza el Teatro Chapí, las plazas del centro y las iglesias del casco histórico antes de subir al Castillo de la Atalaya. Combina los exteriores con una pausa gastronómica y organiza las visitas interiores según su apertura y las reservas disponibles.",
   "sections": [
